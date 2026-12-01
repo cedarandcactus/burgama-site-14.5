@@ -151,14 +151,15 @@
 }
 
 .hero .heroStatement :global(.modular-button) {
+  border-color: var(--palette-powder);
   color: var(--palette-powder);
-  background: var(--palette-navy);
+  background: transparent;
 }
 
 .hero .heroStatement :global(.modular-button:hover) {
   border-color: var(--palette-powder);
-  color: var(--palette-powder);
-  background: transparent;
+  color: var(--palette-navy);
+  background: var(--palette-powder);
 }
 
 .heroClients {
