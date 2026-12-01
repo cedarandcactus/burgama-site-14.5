@@ -150,6 +150,17 @@
   flex: none;
 }
 
+.hero .heroStatement :global(.modular-button) {
+  color: var(--palette-powder);
+  background: var(--palette-navy);
+}
+
+.hero .heroStatement :global(.modular-button:hover) {
+  border-color: var(--palette-powder);
+  color: var(--palette-powder);
+  background: transparent;
+}
+
 .heroClients {
   position: relative;
   z-index: 1;

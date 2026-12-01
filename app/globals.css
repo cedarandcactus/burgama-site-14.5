@@ -5850,8 +5850,8 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 .studio-page [data-surface='butter'] { --studio-surface: var(--palette-butter); --studio-ink: var(--palette-navy); }
 .studio-page [data-surface='blue-slate'] { --studio-surface: var(--palette-blue-slate); --studio-ink: var(--palette-navy); }
 .studio-page [data-surface='navy'] { --studio-surface: var(--palette-navy); --studio-ink: var(--palette-powder); }
-/* Soft white, not powder: powder on deep blue is under 3:1, soft white is about 5:1. */
-.studio-page [data-surface='blue-mid'] { --studio-surface: var(--palette-blue-mid); --studio-ink: var(--palette-soft-white); }
+/* Match the light-blue ink used on the home hero across matte-blue surfaces. */
+.studio-page [data-surface='blue-mid'] { --studio-surface: var(--palette-blue-mid); --studio-ink: var(--palette-powder); }
 .studio-hero { padding-top: calc(var(--header-clearance) + clamp(40px, 6vw, 96px)); isolation: isolate; }
 .studio-hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
 .studio-hero-background,
@@ -5922,6 +5922,10 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
   font-family: var(--font-cenura), sans-serif; font-size: 20px; font-weight: 400;
   line-height: 1.15; text-decoration: none; text-transform: lowercase;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.studio-page [data-surface='blue-mid'] .studio-actions .pill {
+  color: var(--palette-powder);
+  background: var(--palette-navy);
 }
 .studio-page .studio-heading { max-width: 19ch; margin: 0 0 40px; font-family: var(--font-cenura), sans-serif; font-size: var(--studio-heading); font-weight: var(--type-heading-weight); line-height: var(--type-section-leading); letter-spacing: normal; text-transform: none; text-wrap: balance; }
 

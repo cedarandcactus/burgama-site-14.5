@@ -59,8 +59,9 @@
 .indexLink h2 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); }
 .indexLink p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 .indexPrice { font-weight: 600; white-space: nowrap; }
-.also { display: flex; max-width: 1180px; margin: clamp(40px, 5vw, 72px) auto 0; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.also { display: flex; max-width: 1180px; margin: clamp(40px, 5vw, 72px) auto 0; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; text-align: center; }
 .also p { margin: 0; font-size: var(--type-body-size); font-weight: 600; }
+.also :global(.studio-actions) { justify-content: center; }
 
 @media (hover: hover) {
   .workLink:hover .workImage img { transform: scale(1.03); }
