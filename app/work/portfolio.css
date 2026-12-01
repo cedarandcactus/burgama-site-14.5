@@ -40,18 +40,18 @@ body .portfolio .project-tile-image { position: relative; width: 100%; aspect-ra
 .portfolio-study p { max-width: 43ch; margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 .portfolio-related-link > span { font-size: 14px; line-height: 1.5; }
 .portfolio-browser { display: flex; flex-direction: column; gap: 20px; }
-/* Category chips: centered under the heading in balanced rows, sized like the hero chips (48px, 20px Cenura),
-   outlined like the FAQ items, with a count bubble that pops in on scroll. Selected = rounded navy fill. */
+/* Category chips: centered under the heading in balanced rows, with two palette colors for both states. */
 .portfolio-filters { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: -12px auto clamp(28px, 4vw, 44px); }
 .portfolio-filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; will-change: transform; }
-.portfolio-filter { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px 6px 24px; border: 1.5px solid color-mix(in srgb, var(--palette-navy) 30%, transparent); border-radius: 999px; color: var(--palette-navy); background: transparent; font-family: var(--font-cenura), sans-serif; font-size: 20px; font-weight: 400; line-height: 1.15; text-transform: lowercase; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+.portfolio-filter { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px 6px 24px; border: 1.5px solid transparent; border-radius: 999px; color: var(--palette-navy); background: var(--palette-powder); font-family: var(--font-cenura), sans-serif; font-size: 20px; font-weight: 400; line-height: 1.15; text-transform: lowercase; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
 .portfolio-filter-label { display: block; }
 .portfolio-filter-count { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; color: var(--palette-navy); background: var(--palette-powder); font-family: var(--font-pangram), sans-serif; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; transition: color 180ms ease, background-color 180ms ease; }
 .portfolio-filter[aria-pressed='true'] { border-color: var(--palette-navy); color: var(--palette-powder); background: var(--palette-navy); }
-.portfolio-filter[aria-pressed='true'] .portfolio-filter-count { color: var(--palette-navy); background: var(--palette-blue-slate); }
+.portfolio-filter[aria-pressed='true'] .portfolio-filter-count { color: var(--palette-powder); background: var(--palette-navy); }
 .portfolio-filter:focus-visible { outline: 2px solid var(--palette-navy); outline-offset: 3px; }
+.portfolio-filter[aria-pressed='true']:focus-visible { outline-color: var(--palette-powder); }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-filter[aria-pressed='false']:hover { border-color: var(--palette-navy); background: color-mix(in srgb, var(--palette-navy) 7%, transparent); }
+  .portfolio-filter[aria-pressed='false']:hover { border-color: var(--palette-navy); }
 }
 .portfolio-results { min-width: 0; overflow: clip; overflow-clip-margin: 8px; }
 .portfolio-library { display: flex; flex-direction: column; gap: 12px; }
