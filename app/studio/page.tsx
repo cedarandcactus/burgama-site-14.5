@@ -65,7 +65,7 @@ export default function StudioPage() {
                   alt={person.alt}
                   width={3712}
                   height={4608}
-                  sizes="(max-width: 699px) 100vw, 50vw"
+                  sizes="(max-width: 599px) 340px, (max-width: 959px) 50vw, 340px"
                 />
               </figure>
               <div className={styles.personHeading}>
@@ -77,10 +77,10 @@ export default function StudioPage() {
           ))}
         </ul>
         </div>
-        <SectionRise surface="navy" direction="left" />
+        <SectionRise surface="blue-mid" direction="left" />
       </section>
 
-      <section className="studio-band" data-surface="navy" aria-labelledby="small-title">
+      <section className="studio-band" data-surface="blue-mid" aria-labelledby="small-title">
         <div className="studio-width">
         <Reveal variant="section" className={styles.smallSection}>
           <h2 id="small-title" className="font-serif">

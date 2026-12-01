@@ -30,7 +30,7 @@
 .artwork {
   --art-navy: #011329;
   --art-powder: #afc8f2;
-  --art-yellow: #f8e7a8;
+  --art-yellow: var(--palette-blue-slate);
   --art-cream: var(--palette-soft-white);
   --art-cobalt: #2454ef;
   --art-lilac: var(--palette-blue-slate);

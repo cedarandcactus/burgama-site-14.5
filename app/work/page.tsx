@@ -38,9 +38,9 @@ export default function WorkPage() {
               {featuredProjects.map(project => <ProjectCard key={project.slug} project={project} showcase />)}
             </WorkShowcase>
           </div>
-          <SectionRise surface="navy" direction="left" />
+          <SectionRise surface="blue-mid" direction="left" />
         </section>
-        <section id="studies" className="studio-band" data-surface="navy" aria-labelledby="studies-title">
+        <section id="studies" className="studio-band" data-surface="blue-mid" aria-labelledby="studies-title">
           <div className="studio-width">
             <h2 id="studies-title" className="studio-heading">Strategy, put to work.</h2>
             <div className="portfolio-study-grid">

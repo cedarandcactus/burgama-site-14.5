@@ -11,7 +11,7 @@
 .ideaDeck { max-width: 42ch; margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 @media (min-width: 900px) { .ideaList > li { flex-basis: calc(50% - 24px); max-width: 600px; } }
 .artwork {
-  --art-navy: #011329; --art-powder: #afc8f2; --art-yellow: #f8e7a8; --art-cream: var(--palette-soft-white); --art-cobalt: #2454ef; --art-lilac: var(--palette-blue-slate); --art-seafoam: #b9d6c8; --art-duration: 32s;
+  --art-navy: #011329; --art-powder: #afc8f2; --art-yellow: var(--palette-blue-slate); --art-cream: var(--palette-soft-white); --art-cobalt: #2454ef; --art-lilac: var(--palette-blue-slate); --art-seafoam: #b9d6c8; --art-duration: 32s;
   position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; contain: layout paint; background: var(--art-powder); pointer-events: none;
 }
 .artwork[data-variant="hero"] { aspect-ratio: 16 / 9; }

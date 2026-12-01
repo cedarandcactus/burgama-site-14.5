@@ -5407,7 +5407,9 @@ body:has(.lot-poster) > .mobile-console {
   --palette-powder-frost: rgba(149, 188, 229, .42);
   --palette-blue-slate: #6ea5df;
   --palette-powder-deep: var(--palette-blue-slate);
-  --palette-butter: #ffe493;
+  /* Was #ffe493. Yellow is not in the brand palette, so every yellow accent now uses
+     Blue (#6ea5df), the lighter blue that holds contrast on navy and powder. */
+  --palette-butter: var(--palette-blue-slate);
   --palette-yellow-soft: var(--palette-butter);
   --palette-yellow-deep: var(--palette-butter);
   --palette-soft-white: #f0f0fa;
@@ -5848,7 +5850,8 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 .studio-page [data-surface='butter'] { --studio-surface: var(--palette-butter); --studio-ink: var(--palette-navy); }
 .studio-page [data-surface='blue-slate'] { --studio-surface: var(--palette-blue-slate); --studio-ink: var(--palette-navy); }
 .studio-page [data-surface='navy'] { --studio-surface: var(--palette-navy); --studio-ink: var(--palette-powder); }
-.studio-page [data-surface='blue-mid'] { --studio-surface: var(--palette-blue-mid); --studio-ink: var(--palette-powder); }
+/* Soft white, not powder: powder on deep blue is under 3:1, soft white is about 5:1. */
+.studio-page [data-surface='blue-mid'] { --studio-surface: var(--palette-blue-mid); --studio-ink: var(--palette-soft-white); }
 .studio-hero { padding-top: calc(var(--header-clearance) + clamp(40px, 6vw, 96px)); isolation: isolate; }
 .studio-hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
 .studio-hero-background,

@@ -5,9 +5,8 @@
 .explainCopy { display: flex; min-width: 0; flex-direction: column; gap: 24px; }
 .explainCopy h2 { margin: 0; font-size: var(--type-section-compact-size); font-weight: var(--type-heading-weight); line-height: var(--type-section-leading); text-wrap: balance; }
 .explainCopy > p { max-width: 44ch; margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
-.numbers { display: flex; margin: 8px 0 0; flex-direction: column; }
-.numbers div { display: grid; padding: 14px 0; grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr); align-items: baseline; gap: 16px; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
-.numbers div:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.numbers { display: flex; margin: 8px 0 0; flex-direction: column; gap: 8px; }
+.numbers div { display: grid; padding: 16px 20px; grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr); align-items: baseline; gap: 16px; border-radius: 16px; background: color-mix(in srgb, currentColor 8%, transparent); }
 .numbers dt { font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: 1; }
 .numbers dd { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: 1.4; }
 .explainCopy > .sources { max-width: none; font-size: 12px; line-height: 1.5; opacity: .7; }
@@ -29,9 +28,8 @@
 .steps { display: flex; margin: 0; padding: 0; flex-direction: column; gap: 24px; list-style: none; }
 .steps li { display: flex; gap: 16px; }
 .steps h3 { margin: 4px 0 6px; font-size: 20px; font-weight: 600; line-height: 1.3; }
-.faq { max-width: 800px; margin-inline: auto; }
-.faq details { padding: 20px 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-.faq details:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.faq { display: flex; max-width: 800px; margin-inline: auto; flex-direction: column; gap: 12px; }
+.faq details { padding: 20px 24px; border: 1.5px solid color-mix(in srgb, currentColor 36%, transparent); border-radius: 28px; }
 .faq summary { cursor: pointer; font-size: 20px; font-weight: 600; line-height: 1.35; }
 .faq p { max-width: 62ch; padding-top: 12px; }
 .actions { justify-content: center; }
