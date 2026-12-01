@@ -17,7 +17,7 @@ export function LandingMark() {
 export function LandingFooter() {
   return (
     <footer className={styles.landingFooter}>
-      <p>© {new Date().getFullYear()} Burgama, Austin, Texas</p>
+      <p>© {new Date().getFullYear()} Cedar and Cactus LLC, doing business as Burgama, Austin, Texas</p>
       <nav aria-label="Legal">
         <Link href="/privacy">Privacy</Link>
         <Link href="/cookies">Cookies</Link>

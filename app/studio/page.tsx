@@ -77,10 +77,10 @@ export default function StudioPage() {
           ))}
         </ul>
         </div>
-        <SectionRise surface="navy" direction="left" />
+        <SectionRise surface="blue-mid" direction="left" />
       </section>
 
-      <section className="studio-band" data-surface="navy" aria-labelledby="small-title">
+      <section className="studio-band" data-surface="blue-mid" aria-labelledby="small-title">
         <div className="studio-width">
         <Reveal variant="section" className={styles.smallSection}>
           <h2 id="small-title" className="font-serif">

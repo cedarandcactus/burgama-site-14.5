@@ -40,12 +40,30 @@ body .portfolio .project-tile-image { position: relative; width: 100%; aspect-ra
 .portfolio-study p { max-width: 43ch; margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 .portfolio-related-link > span { font-size: 14px; line-height: 1.5; }
 .portfolio-browser { display: flex; flex-direction: column; gap: 20px; }
-.portfolio-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.portfolio .portfolio-filters .pill { min-height: 32px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--studio-ink); background: transparent; font-family: var(--font-pangram), sans-serif; font-size: 13px; font-weight: 400; line-height: 1.3; }
-.portfolio .portfolio-filters .pill[aria-pressed='true'] { border-color: var(--palette-navy); color: var(--palette-powder); background: var(--palette-navy); }
+/* Category chips: centered under the heading in balanced rows, sized like the hero chips (48px, 20px Cenura),
+   outlined like the FAQ items, with a count bubble that pops in on scroll. Selected = rounded navy fill. */
+.portfolio-filters { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: -12px auto clamp(28px, 4vw, 44px); }
+.portfolio-filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; will-change: transform; }
+.portfolio-filter { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px 6px 24px; border: 1.5px solid color-mix(in srgb, var(--palette-navy) 30%, transparent); border-radius: 999px; color: var(--palette-navy); background: transparent; font-family: var(--font-cenura), sans-serif; font-size: 20px; font-weight: 400; line-height: 1.15; text-transform: lowercase; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+.portfolio-filter-label { display: block; }
+.portfolio-filter-count { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; color: var(--palette-navy); background: var(--palette-powder); font-family: var(--font-pangram), sans-serif; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; transition: color 180ms ease, background-color 180ms ease; }
+.portfolio-filter[aria-pressed='true'] { border-color: var(--palette-navy); color: var(--palette-powder); background: var(--palette-navy); }
+.portfolio-filter[aria-pressed='true'] .portfolio-filter-count { color: var(--palette-navy); background: var(--palette-blue-slate); }
+.portfolio-filter:focus-visible { outline: 2px solid var(--palette-navy); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-filter[aria-pressed='false']:hover { border-color: var(--palette-navy); background: color-mix(in srgb, var(--palette-navy) 7%, transparent); }
+}
 .portfolio-results { min-width: 0; overflow: clip; overflow-clip-margin: 8px; }
-.portfolio-library { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
-.portfolio-library-entry { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; padding-block: 18px; border-bottom: 1px solid var(--rule); color: inherit; background: transparent; text-decoration: none; }
+.portfolio-library { display: flex; flex-direction: column; gap: 12px; }
+.portfolio-library-entry { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 18px 18px 18px 24px; border: 1.5px solid color-mix(in srgb, var(--palette-navy) 22%, transparent); border-radius: 28px; color: inherit; background: transparent; text-decoration: none; will-change: transform; transition: border-color 180ms ease, background-color 180ms ease; }
+.portfolio-library-entry:focus-visible { outline: 2px solid var(--palette-navy); outline-offset: 3px; }
+.portfolio-library-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 0; }
+.portfolio-library-entry .arrow-capsule { --arrow-surface: var(--palette-powder); --arrow-ink: var(--palette-navy); }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-library-entry:hover { border-color: var(--palette-navy); background: color-mix(in srgb, var(--palette-blue-slate) 14%, transparent); }
+  .portfolio-library-entry:hover .arrow-capsule { --arrow-surface: var(--palette-navy); --arrow-ink: var(--palette-powder); }
+  .portfolio-library-entry:hover .arrow-capsule .circular-arrow-icon { transform: translateX(3px); }
+}
 .portfolio-library-copy { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
 .portfolio-library-copy h3 { margin: 0; font-family: var(--font-pangram), sans-serif; font-size: clamp(18px, 1.7vw, 22px); font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
 .portfolio-library-copy > span { display: block; padding: 0; color: var(--palette-navy-raised); font-size: 13px; }
@@ -62,7 +80,8 @@ body .portfolio .project-tile-image { position: relative; width: 100%; aspect-ra
   .portfolio-index .portfolio-showcase-media-space { padding-block: 32px; }
   .portfolio-study-grid,
   .portfolio-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-  .portfolio-library-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 32px; }
+  .portfolio-library-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; padding-left: 28px; }
+  .portfolio-library-meta { justify-content: flex-end; }
   .portfolio-library .archive-categories { justify-content: flex-end; text-align: right; }
 }
 @media (min-width: 1000px) {
@@ -92,4 +111,12 @@ body .portfolio .project-tile-image { position: relative; width: 100%; aspect-ra
   .portfolio .portfolio-filters .pill { transition: none; }
   .portfolio .project-tile-image img,
   .portfolio .project-tile:hover .project-tile-image img { transform: none; transition: none; }
+}
+
+@media (max-width: 699px) {
+  /* On phones the rows merge into one centered wrap so no chip is left alone on a line. */
+  .portfolio-filters { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .portfolio-filter-row { display: contents; }
+  .portfolio-filter { min-height: 42px; gap: 8px; padding-left: 18px; font-size: 17px; }
+  .portfolio-filter-count { min-width: 30px; height: 30px; font-size: 13px; }
 }

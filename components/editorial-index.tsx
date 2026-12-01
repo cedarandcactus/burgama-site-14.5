@@ -4,6 +4,7 @@ import { EditorialArtwork } from '@/components/editorial-artwork'
 import { SectionRise } from '@/components/home/section-rise'
 import { SiteFooter } from '@/components/site-footer'
 import { calculatorPath, calculators } from '@/lib/calculators'
+import { CircularArrowIcon } from '@/components/circular-arrow-icon'
 import { getIdeaReadingTime, ideas } from '@/lib/editorial'
 import styles from './research-index.module.css'
 
@@ -27,7 +28,7 @@ export function EditorialIndex() {
                 <Link href={calculatorPath(calculator.slug)} className={styles.toolLink}>
                   <h3 className="font-serif">{calculator.name}</h3>
                   <p>{calculator.deck}</p>
-                  <span className={styles.toolAction}>open the calculator</span>
+                  <span className={styles.toolAction}>open the calculator<span className={`arrow-capsule ${styles.toolArrow}`} aria-hidden="true"><CircularArrowIcon /></span></span>
                 </Link>
               </li>
             ))}

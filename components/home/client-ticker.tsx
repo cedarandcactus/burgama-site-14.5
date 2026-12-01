@@ -1,38 +1,45 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { homeCurvePath } from '@/lib/home-curve'
 import styles from './client-ticker.module.css'
 
-type ClientLogo = { file: string; name: string; shape: 'wordmark' | 'symbol' | 'script' | 'illustration'; format?: 'svg' | 'webp'; href?: string }
+/*
+  Logo sizes are in footer units: 1 unit = the footer link size, clamp(22px, 2.4vw, 36px).
+  Every logo gets the same area (7.5 square units), so wide wordmarks and square marks
+  read at a similar weight. Area is adjusted by ink coverage (thin or airy marks get up to
+  45% more, dense marks down to 20% less), Cold Cycle gets 30% more, and widths cap at
+  8 units. Values come from each file's trimmed artwork.
+*/
+type ClientLogo = { file: string; name: string; size: [number, number]; format?: 'svg' | 'webp'; href?: string }
 
 const logos: ClientLogo[] = [
-  { file: 'harvest', name: 'Harvest', shape: 'wordmark', href: 'https://www.dateharvest.com/' },
-  { file: 'wagner', name: 'Wagner Wealth Management', shape: 'symbol', href: 'https://www.wagnerwealthtx.com/' },
-  { file: 'avro', name: 'AVRO', shape: 'wordmark', href: 'https://avrolife.com/' },
-  { file: 'cold-cycle', name: 'Cold Cycle Coffee', shape: 'wordmark', href: 'https://www.coldcyclecoffee.com/' },
-  { file: 'sidecar', name: 'Sidecar Spirits', shape: 'script', href: 'https://sidecarspiritsatx.com/' },
-  { file: 'hush-hush-tan', name: 'Hush Hush Tan', shape: 'wordmark', href: 'https://hushhushtan.com/' },
-  { file: 'go2bites', name: 'Go2Bites', shape: 'symbol', href: 'https://go2bites.com/' },
-  { file: 'reclaim', name: 'Reclaim Physical Therapy', shape: 'wordmark', href: 'https://www.reclaimphysicaltherapy.com/' },
-  { file: 'cellinkey', name: 'Cellinkey', shape: 'wordmark', href: 'https://www.cellinkeyskincare.com/' },
-  { file: 'wurqly-cobalt', format: 'svg', name: 'Wurqly', shape: 'wordmark', href: 'https://wurqly.com/' },
-  { file: 'trianon', name: 'Trianon Coffee', shape: 'symbol', href: 'https://www.trianoncoffee.com/' },
-  { file: 'clement', name: 'Clement Senior Solutions', shape: 'wordmark', href: 'https://www.clementseniorsolutions.com/' },
-  { file: 'matchday', name: 'MatchDay', shape: 'wordmark', href: 'https://www.playmatchday.com/' },
-  { file: 'americas-contracting', name: 'Americas Contracting Solutions', shape: 'wordmark', href: 'https://www.americascontractingsolutions.com/' },
-  { file: 'hiking-pony', name: 'Hiking Pony Coffee Co.', shape: 'illustration', href: 'https://hikingpony.com/' },
-  { file: 'colorffles', name: 'Colorffles', shape: 'wordmark', href: 'https://www.colorffles.com/' },
-  { file: 'patent-earth', name: 'Patent Earth', shape: 'wordmark', href: 'https://www.patentearth.com/' },
-  { file: 'smoothsailing', name: 'Smoothsailing Sustainability', shape: 'wordmark', href: 'https://smoothsailingsustainability.com/' },
-  { file: '10-pillar', name: '10 Pillar Productions', shape: 'illustration', href: 'https://www.10pillarproductions.com/' },
-  { file: 'bluebird', name: 'Bluebird Organizing', shape: 'wordmark', href: 'https://www.bluebirdorganizing.net/' },
-  { file: 'cloon', name: 'Cloon', shape: 'symbol', href: 'https://cloon.consulting/' },
-  { file: 'livelihood', name: 'Livelihood', shape: 'wordmark', href: 'https://livelihood.eco/' },
+  { file: 'harvest', name: 'Harvest', size: [5.26, 1.18], href: 'https://www.dateharvest.com/' },
+  { file: 'wagner', name: 'Wagner Wealth Management', size: [2.2, 3.24], href: 'https://www.wagnerwealthtx.com/' },
+  { file: 'avro', name: 'AVRO', size: [4.57, 1.39], href: 'https://avrolife.com/' },
+  { file: 'cold-cycle', name: 'Cold Cycle Coffee', size: [8, 1.02], href: 'https://www.coldcyclecoffee.com/' },
+  { file: 'sidecar', name: 'Sidecar Spirits', size: [4.65, 2.34], href: 'https://sidecarspiritsatx.com/' },
+  { file: 'hush-hush-tan-stacked', name: 'Hush Hush Tan', size: [3.63, 3], href: 'https://hushhushtan.com/' },
+  { file: 'go2bites', name: 'Go2Bites', size: [2.66, 2.66], href: 'https://go2bites.com/' },
+  { file: 'reclaim', name: 'Reclaim Physical Therapy', size: [4.06, 1.63], href: 'https://www.reclaimphysicaltherapy.com/' },
+  { file: 'cellinkey', name: 'Cellinkey', size: [5.38, 1.25], href: 'https://www.cellinkeyskincare.com/' },
+  { file: 'wurqly-cobalt', format: 'svg', name: 'Wurqly', size: [3.54, 1.69], href: 'https://wurqly.com/' },
+  { file: 'trianon', name: 'Trianon Coffee', size: [3.94, 2.76], href: 'https://www.trianoncoffee.com/' },
+  { file: 'clement', name: 'Clement Senior Solutions', size: [6.37, 1.42], href: 'https://www.clementseniorsolutions.com/' },
+  { file: 'matchday', name: 'MatchDay', size: [6.32, 1.18], href: 'https://www.playmatchday.com/' },
+  { file: 'americas-contracting', name: 'Americas Contracting Solutions', size: [7.47, 1.37], href: 'https://www.americascontractingsolutions.com/' },
+  { file: 'hiking-pony-wordmark', name: 'Hiking Pony Coffee Co.', size: [3.35, 3.02], href: 'https://hikingpony.com/' },
+  { file: 'colorffles', name: 'Colorffles', size: [5.93, 1.2], href: 'https://www.colorffles.com/' },
+  { file: 'patent-earth', name: 'Patent Earth', size: [5.83, 1.07], href: 'https://www.patentearth.com/' },
+  { file: 'smoothsailing', name: 'Smoothsailing Sustainability', size: [6.48, 1.52], href: 'https://smoothsailingsustainability.com/' },
+  { file: '10-pillar', name: '10 Pillar Productions', size: [2.01, 3.05], href: 'https://www.10pillarproductions.com/' },
+  { file: 'bluebird', name: 'Bluebird Organizing', size: [6.71, 1.62], href: 'https://www.bluebirdorganizing.net/' },
+  { file: 'cloon', name: 'Cloon', size: [2.45, 2.59], href: 'https://cloon.consulting/' },
+  { file: 'livelihood', name: 'Livelihood', size: [7.28, 0.86], href: 'https://livelihood.eco/' },
 ]
 
 function logoPath(width: number, height: number) {
-  const clearance = width < 700 ? 54 : 64
+  const clearance = width < 700 ? 62 : 84
   return homeCurvePath(width, height - clearance * 2, clearance, 136, true)
 }
 
@@ -130,7 +137,7 @@ export function ClientTicker() {
       const measurement = document.createElementNS('http://www.w3.org/2000/svg', 'path')
       measurement.setAttribute('d', path)
       const pathLength = measurement.getTotalLength()
-      const spacing = width < 700 ? 176 : 224
+      const spacing = width < 700 ? 200 : 300
       const speed = width < 700 ? 30 : 39
       const duration = Math.max(logos.length * spacing, pathLength + spacing) / speed * 1000
       const travelFraction = pathLength / speed * 1000 / duration
@@ -207,7 +214,7 @@ export function ClientTicker() {
       <div ref={windowRef} className={styles.window}>
         <ul ref={groupRef} className={styles.group}>
           {logos.map((logo) => (
-            <li className={`${styles.logo} ${styles[logo.shape]}`} key={logo.file}>
+            <li className={styles.logo} key={logo.file} style={{ '--logo-w': logo.size[0], '--logo-h': logo.size[1] } as CSSProperties}>
               {logo.href ? (
                 <a className={styles.link} href={logo.href} target="_blank" rel="noopener noreferrer" aria-label={`${logo.name} website (opens in a new tab)`}>
                   <span className={styles.artwork} aria-hidden="true" style={{ maskImage: `url('/client-logos/${logo.file}.${logo.format ?? 'webp'}')` }} />

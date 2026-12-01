@@ -1,4 +1,6 @@
 .section {
+  /* One logo unit = the footer link size, so the logos scale with the footer. */
+  --logo-unit: clamp(22px, 2.4vw, 36px);
   color: var(--palette-powder);
   padding-block: 4px 20px;
   overflow: clip;
@@ -13,7 +15,7 @@
 
 .window {
   position: relative;
-  height: calc(var(--home-rise) + 128px);
+  height: calc(var(--home-rise) + 168px);
   overflow: hidden;
 }
 
@@ -31,11 +33,11 @@
 
 .logo {
   display: flex;
-  flex: 0 0 172px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 172px;
-  height: 88px;
+  width: calc(var(--logo-unit) * var(--logo-w) + 8px);
+  height: calc(var(--logo-unit) * var(--logo-h) + 8px);
 }
 
 .link {
@@ -59,8 +61,8 @@
 .artwork {
   display: block;
   flex: none;
-  width: 166px;
-  height: 48px;
+  width: calc(var(--logo-unit) * var(--logo-w));
+  height: calc(var(--logo-unit) * var(--logo-h));
   background: currentColor;
   transform: translate3d(0, var(--ticker-drift, 0px), 0);
   will-change: transform;
@@ -70,9 +72,6 @@
   mask-mode: alpha;
 }
 
-.symbol .artwork { width: 64px; height: 64px; }
-.script .artwork { width: 138px; height: 60px; }
-.illustration .artwork { width: 69px; height: 78px; }
 
 .section[data-animated='true'] .group {
   overflow: visible;
@@ -90,10 +89,8 @@
 
 @media (max-width: 699px) {
   .section { padding-block: 0 16px; }
-  .window { height: calc(var(--home-rise) + 108px); }
+  .window { height: calc(var(--home-rise) + 124px); }
   .group { gap: 44px; }
-  .logo { flex-basis: 132px; width: 132px; height: 72px; }
-  .artwork { max-width: 126px; max-height: 64px; }
 }
 
 @supports not (offset-path: path('M 0 0 L 1 1')) {

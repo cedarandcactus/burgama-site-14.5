@@ -338,7 +338,7 @@ export function SiteFooter({ enquiryHeading, afterEnquiry }: { enquiryHeading?: 
                 </span>
               </address>
               <div className={styles.bottomLegal}>
-                <p>© 2026 burgama</p>
+                <p>© {new Date().getFullYear()} Cedar and Cactus LLC, doing business as Burgama</p>
                 <nav className={styles.legalLinks} aria-label="Policies and FAQ">
                   <Link href="/cookies">Cookies</Link>
                   <Link href="/privacy">Privacy</Link>
