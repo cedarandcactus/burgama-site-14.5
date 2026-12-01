@@ -65,7 +65,7 @@ export default function StudioPage() {
                   alt={person.alt}
                   width={3712}
                   height={4608}
-                  sizes="(max-width: 599px) 340px, (max-width: 959px) 50vw, 340px"
+                  sizes="(max-width: 699px) 100vw, 50vw"
                 />
               </figure>
               <div className={styles.personHeading}>

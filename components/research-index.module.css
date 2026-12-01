@@ -50,6 +50,12 @@
 .toolLink:focus-visible { outline: 2px solid var(--palette-navy); outline-offset: 4px; }
 .toolLink h3 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); text-wrap: balance; }
 .toolLink p { margin: 0; font-size: var(--type-body-size); line-height: var(--type-body-leading); color: inherit; }
-.toolAction { margin-top: auto; padding-top: 8px; color: var(--palette-butter); font-size: 15px; font-weight: 600; }
+/* Same stroke as the menu button; the arrow bubble matches the arrow capsules used across the site. */
+.toolAction { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 48px; margin-top: auto; padding: 6px 6px 6px 22px; border: 1.5px solid currentColor; border-radius: 999px; color: var(--palette-powder); font-family: var(--font-cenura), sans-serif; font-size: 19px; line-height: 1.15; text-transform: lowercase; transition: color 180ms ease, background-color 180ms ease; }
+.toolArrow { --arrow-surface: var(--palette-powder); --arrow-ink: var(--palette-navy); }
 @media (min-width: 900px) { .toolList { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-@media (hover: hover) and (pointer: fine) { .toolLink:hover .toolAction { text-decoration: underline; text-underline-offset: .2em; } }
+@media (hover: hover) and (pointer: fine) {
+  .toolLink:hover .toolAction { color: var(--palette-navy); background: var(--palette-powder); }
+  .toolLink:hover .toolArrow { --arrow-surface: var(--palette-navy); --arrow-ink: var(--palette-powder); }
+  .toolLink:hover .toolArrow :global(.circular-arrow-icon) { transform: translateX(3px); }
+}
