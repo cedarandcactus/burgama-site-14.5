@@ -5924,8 +5924,9 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 .studio-page [data-surface='blue-mid'] .studio-actions .pill {
+  border-color: var(--palette-powder);
   color: var(--palette-powder);
-  background: var(--palette-navy);
+  background: transparent;
 }
 .studio-page .studio-heading { max-width: 19ch; margin: 0 0 40px; font-family: var(--font-cenura), sans-serif; font-size: var(--studio-heading); font-weight: var(--type-heading-weight); line-height: var(--type-section-leading); letter-spacing: normal; text-transform: none; text-wrap: balance; }
 
@@ -5942,6 +5943,11 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 }
 @media (hover: hover) and (pointer: fine) {
   .studio-page .studio-actions .pill:hover { color: var(--studio-ink); background: transparent; border-color: currentColor; }
+}
+.studio-page [data-surface='blue-mid'] .studio-actions .pill:hover {
+  border-color: var(--palette-powder);
+  color: var(--palette-navy);
+  background: var(--palette-powder);
 }
 @media (prefers-reduced-motion: reduce) {
   .studio-page .studio-actions .pill { transition: none; }

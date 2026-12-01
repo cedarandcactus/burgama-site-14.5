@@ -12,13 +12,6 @@ function getCategories(project: Entry) {
   return [getWorkFilter(project) as string]
 }
 
-/* Split the chips into rows that hold the same number (or one fewer), so the centered block reads as balanced. */
-function balancedRows<T>(items: T[], perRow: number) {
-  const rows = Math.max(1, Math.ceil(items.length / perRow))
-  const size = Math.ceil(items.length / rows)
-  return Array.from({ length: rows }, (_, index) => items.slice(index * size, index * size + size)).filter(row => row.length)
-}
-
 export function WorkIndex({ projects }: { projects: Entry[] }) {
   const resultsId = useId()
   const [category, setCategory] = useState<string | null>(null)
@@ -35,7 +28,6 @@ export function WorkIndex({ projects }: { projects: Entry[] }) {
     { value: null, label: 'all work', count: entries.length },
     ...categories.map(name => ({ value: name, label: name, count: counts.get(name) ?? 0 })),
   ]
-  const chipRows = balancedRows(chips, 5)
 
   // Filter change: the list height eases to its new size and the rows fade back in.
   useLayoutEffect(() => {
@@ -116,12 +108,10 @@ export function WorkIndex({ projects }: { projects: Entry[] }) {
 
   return <div ref={browserRef} className="portfolio-browser">
     <div role="group" aria-label="Filter work by category" className="portfolio-filters">
-      {chipRows.map((row, rowIndex) => <div key={rowIndex} className="portfolio-filter-row" data-work-item>
-        {row.map(chip => <button key={chip.label} type="button" aria-pressed={activeCategory === chip.value} aria-controls={resultsId} className="portfolio-filter" onClick={() => selectCategory(chip.value)}>
-          <span className="portfolio-filter-label" data-work-copy>{chip.label}</span>
-          <span className="portfolio-filter-count" data-work-pop>{chip.count}<span className="sr-only"> projects</span></span>
-        </button>)}
-      </div>)}
+      {chips.map(chip => <button key={chip.label} type="button" aria-pressed={activeCategory === chip.value} aria-controls={resultsId} className="portfolio-filter" data-work-item onClick={() => selectCategory(chip.value)}>
+        <span className="portfolio-filter-label" data-work-copy>{chip.label}</span>
+        <span className="portfolio-filter-count" data-work-pop>{chip.count}<span className="sr-only"> projects</span></span>
+      </button>)}
     </div>
     <div id={resultsId} ref={resultsRef} className="portfolio-results" aria-live="polite">
       <div ref={libraryRef} className="portfolio-library">
