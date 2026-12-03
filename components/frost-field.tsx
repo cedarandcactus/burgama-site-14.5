@@ -72,7 +72,7 @@ const STEP = 26
  * both the light and dark cases, so the type reads as one consistent material
  * across the whole site rather than re-colouring per section.
  */
-const LABEL = 'color-mix(in srgb, white 90%, transparent)'
+const LABEL = 'var(--palette-powder)'
 
 export function FrostFieldProvider() {
   /*

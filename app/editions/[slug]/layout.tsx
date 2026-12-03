@@ -10,7 +10,7 @@ export async function generateViewport({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const idea = getIdea(slug)
   const technical = idea && getEditorialDirection(idea).style === 'technical'
-  return { themeColor: technical ? '#011329' : '#f0f0eb', colorScheme: technical ? 'dark' : 'light' }
+  return { themeColor: technical ? '#001328' : '#95bce5', colorScheme: technical ? 'dark' : 'light' }
 }
 
 export default function ArticleLayout({ children }: { children: React.ReactNode }) {

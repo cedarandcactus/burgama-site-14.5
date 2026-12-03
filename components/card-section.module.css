@@ -1,5 +1,5 @@
 .section { --home-rise: clamp(80px, 10vw, 144px); --card-pill-border: 1.5px; --card-pill-radius: 999px; width: 100%; color: var(--palette-powder); background: var(--palette-powder-deep); font-family: var(--font-pangram), sans-serif; }
-.body { padding-block: clamp(96px, 12vw, 180px); background: var(--palette-navy); }
+.body { --action-ink: var(--palette-powder); --action-surface: var(--palette-navy); padding-block: clamp(96px, 12vw, 180px); background: var(--palette-navy); }
 .inner { width: 100%; max-width: calc(var(--section-content-max) + 2 * var(--section-gutter)); box-sizing: border-box; margin-inline: auto; padding-inline: var(--section-gutter); }
 .head { text-align: center; margin-bottom: clamp(40px, 5vw, 72px); }
 .section .heading { max-width: none; margin: 0; color: inherit; font-family: var(--font-cenura), sans-serif; font-size: clamp(40px, 5vw, 72px); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }

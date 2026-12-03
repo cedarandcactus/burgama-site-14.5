@@ -485,10 +485,10 @@
   text-align: left;
   color: inherit;
   font-family: var(--font-pangram), sans-serif;
-  font-size: 14px;
+  font-size: inherit;
   font-style: normal;
-  font-weight: 300;
-  line-height: 1.4;
+  font-weight: inherit;
+  line-height: inherit;
   text-transform: none;
 }
 
@@ -563,8 +563,8 @@
   gap: 12px 24px;
   padding-top: 20px;
   font-size: 14px;
-  font-weight: 300;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .bottomRow p,
@@ -582,7 +582,7 @@
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
-  gap: 12px;
+  gap: 2px 12px;
 }
 
 .legalLinks :is(a, button) {
@@ -594,7 +594,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 24px;
 }
 
 .legalLinks :is(a, button):is(:hover, :focus-visible) {
@@ -744,10 +744,10 @@
     flex-wrap: nowrap;
     gap: 2px;
     padding-top: 16px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
+    letter-spacing: normal;
+    line-height: 1.4;
     text-align: left;
     white-space: nowrap;
   }
@@ -758,7 +758,7 @@
     font-size: inherit;
     font-weight: inherit;
     letter-spacing: inherit;
-    line-height: 1.2;
+    line-height: inherit;
     white-space: nowrap;
   }
 
@@ -773,7 +773,7 @@
     align-items: stretch;
     gap: 4px;
     font-weight: inherit;
-    line-height: 1.2;
+    line-height: inherit;
     white-space: normal;
   }
 
@@ -784,7 +784,7 @@
   }
 
   .legalLinks :is(a, button) {
-    min-height: 44px;
+    min-height: 24px;
   }
 }
 

@@ -41,7 +41,6 @@ export function EditorialArtwork({ visual }: { visual: IdeaVisual }) {
           <textPath ref={textRef} href={`#${curveId}`} startOffset="50%">{subjects[visual]}</textPath>
         </text>
       </svg>
-      <span className={`${styles.artworkSignature} font-serif`}>burgama</span>
     </div>
   )
 }

@@ -115,7 +115,7 @@ video[data-background-video]::-webkit-media-controls-enclosure {
   --portfolio-short: .4s;
   --portfolio-medium: .8s;
   --portfolio-long: 1.2s;
-  --publication-paper: #f0f0eb;
+  --publication-paper: var(--palette-powder);
   --publication-ink: var(--palette-navy);
   --publication-field: var(--palette-powder);
   --publication-muted: #45516a;
@@ -509,7 +509,7 @@ video[data-background-video]::-webkit-media-controls-enclosure {
     two different label colours depending on the route. This is the resting
     value; the provider republishes the identical thing per field.
   */
-  --frost-label: color-mix(in srgb, white 90%, transparent);
+  --frost-label: var(--palette-powder);
   --frost-dur: 400ms;
 }
 
@@ -3515,7 +3515,7 @@ body {
 /* LOT_2046 flyer: fused rounded bars, black ink on paper white. */
 .lot-poster {
   --poster-ink: #000000;
-  --poster-paper: #ffffff;
+  --poster-paper: var(--palette-powder);
   --poster-w: min(440px, 88vw);
   --poster-overlap: calc(var(--poster-w) * -0.03);
   --poster-radius: calc(var(--poster-w) * 0.062);
@@ -5427,7 +5427,10 @@ body:has(.lot-poster) > .mobile-console {
   --palette-butter: var(--palette-blue-slate);
   --palette-yellow-soft: var(--palette-butter);
   --palette-yellow-deep: var(--palette-butter);
-  --palette-soft-white: #f0f0fa;
+  /* Compatibility alias: white is not part of the Burgama UI palette. */
+  --palette-soft-white: var(--palette-blue-slate);
+  --action-ink: var(--palette-powder);
+  --action-surface: var(--palette-navy);
   --palette-legal-black: #000000;
   --palette-blue-mid: #326a9f;
   --palette-soft-coral: var(--palette-blue-mid);
@@ -5437,14 +5440,14 @@ body:has(.lot-poster) > .mobile-console {
   --brand-yellow: var(--palette-butter);
   --brand-yellow-soft: var(--palette-yellow-soft);
   --brand-yellow-deep: var(--palette-yellow-deep);
-  --brand-white: var(--palette-soft-white);
+  --brand-white: var(--palette-powder);
   --kinetic-hero-bg: var(--palette-navy);
   --kinetic-hero-ink: var(--palette-soft-white);
   --kinetic-hero-ease: cubic-bezier(.65, 0, .35, 1);
   --paper: var(--palette-navy);
   --paper-raised: var(--palette-navy-raised);
   --paper-sunk: var(--palette-navy);
-  --ink: var(--palette-soft-white);
+  --ink: var(--palette-powder);
   --ink-soft: var(--palette-powder);
   --ink-mid: var(--palette-powder-deep);
   --panel: var(--palette-navy-raised);
@@ -5930,9 +5933,21 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 .studio-meta p { margin: 0; }
 .studio-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-/* The outline standard wins over older page-specific solid CTA treatments. */
-#main .pill,
-#main .pill:is(:hover, :focus-visible, :active) {
+/* Declare the pair at each surface so inherited custom properties resolve locally. */
+.studio-hero, .studio-band {
+  --action-ink: var(--studio-ink);
+  --action-surface: var(--studio-surface);
+}
+#studio-introduction, [data-inline-enquiry], [data-landing-page] {
+  --action-ink: var(--palette-navy);
+  --action-surface: var(--palette-powder);
+}
+[data-field-page] {
+  --action-ink: var(--field-ink);
+  --action-surface: var(--field-bg);
+}
+
+#main .pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5948,19 +5963,30 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
   text-align: center;
   text-decoration: none;
   white-space: normal;
-  transition: opacity 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
-#main .pill { align-self: center; }
-#main .pill:hover { opacity: .8; }
+#main .pill { align-self: center; color: var(--action-ink); }
+#main .pill:is(:focus-visible, :active):not(:disabled) {
+  border-color: var(--action-ink);
+  background: var(--action-ink);
+  color: var(--action-surface);
+  opacity: 1;
+}
+#main .pill:hover:not(:disabled) {
+  border-color: var(--action-ink);
+  background: var(--action-ink);
+  color: var(--action-surface);
+  opacity: 1;
+}
 #main .studio-actions { justify-content: center; }
 
 /* Legacy modules include descendant underlines as well as link underlines. */
 html body a, html body a *, html body button { text-decoration-line: none !important; }
-html body a:not(:has(img, video)):hover { opacity: .85; }
+html body a:hover { opacity: 1; }
 html body a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 #main .category-cluster, #main .project-category-pills { justify-content: center; }
-#main .category-cluster .cat, #main .project-category-pills li, .brand-category {
+#main .category-cluster .cat, #main .project-category-pills li, #main .archive-categories span, .brand-category {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5969,12 +5995,20 @@ html body a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
   margin: 0;
   padding: 7px 16px;
   border-radius: var(--control-radius);
-  color: var(--label-ink);
-  background: var(--label-surface);
+  color: var(--action-surface);
+  background: var(--action-ink);
+  border: 1px solid var(--action-ink);
+  transition: color 180ms ease, background-color 180ms ease;
   font: 500 14px/1.4 var(--font-pangram), sans-serif;
   text-align: center;
 }
-@media (prefers-reduced-motion: reduce) { #main .pill { transition: none; } }
+#main a:is(:hover, :focus-visible) :is(.brand-category, .cat, .project-category-pills li, .archive-categories span) {
+  color: var(--action-ink);
+  background: var(--action-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  #main .pill, #main .brand-category, #main .cat, #main .project-category-pills li { transition: none; }
+}
 .studio-page .studio-actions .pill {
   display: inline-flex; align-items: center; justify-content: center;
   width: auto; max-width: 100%; min-height: 48px; padding: 8px 24px;

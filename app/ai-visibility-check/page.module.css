@@ -2,13 +2,12 @@
   AI visibility check landing page (ChatGPT ads).
 
   Burgama brand guide v1.0:
-  - Navy on soft white for reading. Powder is the one extra color, with one
-    job: the form field, so the action is the brightest block on the page
-    (navy on powder is an approved pairing).
+  - Navy on slate blue for reading, with powder-blue form fields.
+    White and off-white are excluded; see the user-confirmed rules in AGENTS.md.
   - Cenura once for the leading heading, Pangram for everything after it.
   - Sentence case. Text sits on the page, not in cards.
   - Wordmark alone on this opening page (no symbol + name lockup), navy on
-    soft white, at least 180px wide, with clear space.
+    slate blue, at least 180px wide, with clear space.
   - The red error text is the only off-palette color: form errors must be
     unmistakable.
 */
@@ -298,7 +297,7 @@
 .textLink { font-size: 18px; }
 .bookingTitle { font-family: var(--font-sans); margin: 16px 0 0; font-size: 24px; font-weight: 600; line-height: 1.25; }
 .booking { grid-area: booking; width: 100%; max-width: 1040px; }
-.bookingFrame { display: block; width: 100%; height: 720px; border: 0; border-radius: 16px; background: var(--soft-white, #f0f0fa); }
+.bookingFrame { display: block; width: 100%; height: 720px; border: 0; border-radius: 16px; background: var(--palette-powder); }
 @media (max-width: 860px) { .bookingFrame { height: 1040px; } }
 
 /* "Rather talk now?" secondary booking link */

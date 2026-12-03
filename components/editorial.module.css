@@ -125,5 +125,5 @@
 }
 @media print {
   .related, .footer { display: none; }
-  .publication { --paper: #fff !important; --ink: #111 !important; --muted: #444 !important; padding: 0; }
+  .publication { --paper: var(--palette-powder) !important; --ink: #111 !important; --muted: #444 !important; padding: 0; }
 }
