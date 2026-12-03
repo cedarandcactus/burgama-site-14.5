@@ -95,6 +95,21 @@ video[data-background-video]::-webkit-media-controls-enclosure {
 :root {
   --section-content-max: 1200px;
   --section-gutter: clamp(24px, 4.3vw, 72px);
+  --section-space: clamp(64px, 8vw, 112px);
+  --section-heading-gap: clamp(32px, 4vw, 56px);
+  --content-reading-max: 720px;
+  --content-form-max: calc(var(--section-content-max) * .75);
+  --content-faq-max: calc(var(--section-content-max) * .8);
+  --card-radius: 24px;
+  --card-padding: clamp(24px, 3vw, 40px);
+  --card-gap: 24px;
+  --control-stroke: 1.5px;
+  --control-radius: 999px;
+  --control-height: 48px;
+  --control-padding: 10px 24px;
+  --control-type: 20px;
+  --label-surface: var(--palette-powder-deep);
+  --label-ink: var(--palette-navy);
   --portfolio-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --portfolio-ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
   --portfolio-short: .4s;
@@ -5816,7 +5831,7 @@ body .case-media-frame img,
 /* Interior studio pages share the homepage geometry without changing its composition. */
 .studio-page {
   --home-rise: clamp(48px, 14vw, 80px);
-  --studio-space: clamp(64px, 8vw, 128px);
+  --studio-space: var(--section-space);
   --studio-heading: var(--type-section-compact-size);
   --studio-prose: var(--type-lead-size);
   --studio-ink: var(--palette-navy);
@@ -5829,8 +5844,8 @@ body .case-media-frame img,
 
 body:has(.cyan-header) #main:has(.studio-page) { padding-top: 0; }
 html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powder); }
-.studio-width { width: min(calc(100% - 2 * var(--page-gutter)), 1440px); margin-inline: auto; }
-.studio-reading { width: min(calc(100% - 2 * var(--page-gutter)), 720px); margin-inline: auto; }
+.studio-width { width: min(calc(100% - 2 * var(--section-gutter)), var(--section-content-max)); margin-inline: auto; }
+.studio-reading { width: min(calc(100% - 2 * var(--section-gutter)), var(--content-reading-max)); margin-inline: auto; }
 .studio-page [id] { scroll-margin-top: calc(var(--header-clearance) + 16px); }
 .studio-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .studio-page p { text-wrap: pretty; }
@@ -5913,7 +5928,53 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 }
 .studio-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
 .studio-meta p { margin: 0; }
-.studio-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.studio-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* The outline standard wins over older page-specific solid CTA treatments. */
+#main .pill,
+#main .pill:is(:hover, :focus-visible, :active) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  height: auto;
+  max-width: 100%;
+  padding: var(--control-padding);
+  border: var(--control-stroke) solid currentColor;
+  border-radius: var(--control-radius);
+  color: inherit;
+  background: transparent;
+  font: 400 var(--control-type)/1.2 var(--font-cenura), sans-serif;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  transition: opacity 180ms ease;
+}
+#main .pill { align-self: center; }
+#main .pill:hover { opacity: .8; }
+#main .studio-actions { justify-content: center; }
+
+/* Legacy modules include descendant underlines as well as link underlines. */
+html body a, html body a *, html body button { text-decoration-line: none !important; }
+html body a:not(:has(img, video)):hover { opacity: .85; }
+html body a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+#main .category-cluster, #main .project-category-pills { justify-content: center; }
+#main .category-cluster .cat, #main .project-category-pills li, .brand-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 34px;
+  margin: 0;
+  padding: 7px 16px;
+  border-radius: var(--control-radius);
+  color: var(--label-ink);
+  background: var(--label-surface);
+  font: 500 14px/1.4 var(--font-pangram), sans-serif;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) { #main .pill { transition: none; } }
 .studio-page .studio-actions .pill {
   display: inline-flex; align-items: center; justify-content: center;
   width: auto; max-width: 100%; min-height: 48px; padding: 8px 24px;

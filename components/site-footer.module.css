@@ -119,14 +119,14 @@
 
 .enquiry {
   position: relative;
-  padding: clamp(40px, 6vw, 80px) var(--page-gutter) calc(var(--home-rise) + clamp(56px, 7vw, 96px));
+  padding: var(--section-space) var(--section-gutter) calc(var(--home-rise) + var(--section-space));
   color: var(--palette-navy);
   background: var(--palette-powder);
   overflow: clip;
 }
 
 .enquiryInner {
-  width: min(100%, 640px);
+  width: min(100%, var(--content-form-max));
   margin-inline: auto;
 }
 
@@ -544,14 +544,15 @@
 
 .bottomLegal {
   display: flex;
-  flex: 0 1 auto;
-  flex-wrap: wrap;
+  flex: 1 1 420px;
+  flex-direction: column;
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 20px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: right;
 }
 
 .bottomRow {
@@ -722,12 +723,12 @@
   .bottomLegal {
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
+    align-items: flex-end;
+    gap: 4px;
   }
 
   .legalLinks {
-    justify-content: flex-start;
+    justify-content: flex-end;
     gap: 4px 16px;
   }
 }
@@ -782,8 +783,8 @@
     gap: 4px 12px;
   }
 
-  .legalLinks a {
-    min-height: 20px;
+  .legalLinks :is(a, button) {
+    min-height: 44px;
   }
 }
 

@@ -3,7 +3,7 @@
 .heading p { max-width: 48ch; margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.card { display: flex; min-width: 0; padding: 28px; flex-direction: column; gap: 12px; border-radius: 24px; background: var(--palette-soft-white); color: var(--palette-navy); }
+.card { display: flex; min-width: 0; padding: var(--card-padding); flex-direction: column; gap: 16px; border-radius: var(--card-radius); background: var(--palette-soft-white); color: var(--palette-navy); }
 .band[data-surface='white'] .card { background: var(--palette-powder); }
 .card h3 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); text-wrap: balance; }
 .card p, .steps p, .note, .checks li, .faq p, .packageBody, .points dd, .featureCopy p, .workSummary { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
@@ -11,7 +11,7 @@
 .band[data-surface='navy'] .steps .number { background: var(--palette-butter); color: var(--palette-navy); }
 
 .packages { display: grid; max-width: 1180px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.package { display: flex; min-width: 0; padding: clamp(28px, 3.4vw, 44px); flex-direction: column; gap: 28px; border-radius: 24px; background: var(--palette-soft-white); color: var(--palette-navy); }
+.package { display: flex; min-width: 0; padding: var(--card-padding); flex-direction: column; gap: var(--card-gap); border-radius: var(--card-radius); background: var(--palette-soft-white); color: var(--palette-navy); }
 .band[data-surface='white'] .package { background: var(--palette-powder); }
 .packageHeader { display: flex; flex-direction: column; gap: 20px; }
 .packageHeader h3 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); text-wrap: balance; }
@@ -48,14 +48,14 @@
 .workSummary { max-width: 46ch; }
 .workMore { display: flex; padding-top: clamp(32px, 4vw, 56px); justify-content: center; }
 
-.faq { display: flex; max-width: 860px; margin-inline: auto; flex-direction: column; gap: 12px; }
-.faq details { padding: 20px 24px; border: 1.5px solid color-mix(in srgb, currentColor 36%, transparent); border-radius: 28px; }
+.faq { display: flex; max-width: var(--content-faq-max); margin-inline: auto; flex-direction: column; gap: 16px; }
+.faq details { padding: clamp(24px, 3vw, 32px); border: var(--control-stroke) solid color-mix(in srgb, currentColor 48%, transparent); border-radius: var(--card-radius); }
 .faq summary { cursor: pointer; font-size: 20px; font-weight: 600; line-height: 1.35; }
 .faq p { max-width: 62ch; padding-top: 12px; }
 .actions { justify-content: center; }
 
-.index { display: flex; max-width: 1180px; margin: 0 auto; padding: 0; flex-direction: column; gap: 8px; list-style: none; }
-.indexLink { display: grid; padding: clamp(22px, 2.6vw, 34px) clamp(20px, 2.4vw, 32px); grid-template-columns: minmax(0, 1fr); align-items: baseline; gap: 8px 32px; border-radius: 16px; background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; text-decoration: none; }
+.index { display: flex; max-width: var(--section-content-max); margin: 0 auto; padding: 0; flex-direction: column; gap: var(--card-gap); list-style: none; }
+.indexLink { display: grid; padding: var(--card-padding); grid-template-columns: minmax(0, 1fr); align-items: baseline; gap: 16px 32px; border-radius: var(--card-radius); background: var(--palette-powder); color: var(--palette-navy); text-decoration: none; }
 .indexLink h2 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); }
 .indexLink p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 .indexPrice { font-weight: 600; white-space: nowrap; }
