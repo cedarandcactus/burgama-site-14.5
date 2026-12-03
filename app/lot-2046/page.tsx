@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export const viewport = {
   colorScheme: 'light' as const,
-  themeColor: '#ffffff',
+  themeColor: '#95bce5',
 }
 
 export default async function LotPosterPage() {
@@ -18,7 +18,7 @@ export default async function LotPosterPage() {
     type: 'svg',
     margin: 0,
     errorCorrectionLevel: 'M',
-    color: { dark: '#ffffff', light: '#00000000' },
+    color: { dark: '#95bce5', light: '#00000000' },
   })
 
   return <LotPoster qrSvg={qrSvg} />

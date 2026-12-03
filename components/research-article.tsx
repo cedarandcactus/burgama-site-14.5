@@ -1,9 +1,10 @@
-import { CardSection } from '@/components/card-section'
+import { ResearchCard } from '@/components/research-card'
+import { SectionRise } from '@/components/home/section-rise'
+import cards from './research-index.module.css'
 import { CircularArrowIcon } from '@/components/circular-arrow-icon'
 import { DirectionLink } from '@/components/direction-link'
 import Link from '@/components/transition-link'
 import { PageHero } from '@/components/page-hero'
-import { EditorialArtwork } from '@/components/research-article-artwork'
 import { SiteFooter } from '@/components/site-footer'
 import { getIdeaReadingTime, ideas, type IdeaPost } from '@/lib/editorial'
 import styles from './research-article.module.css'
@@ -15,7 +16,7 @@ export function ResearchArticle({ idea }: { idea: IdeaPost }) {
   return (
     <div className="studio-page">
       <article aria-labelledby="article-title">
-        <PageHero variant="centered" wordmark={idea.title} titleId="article-title" compact backgroundMedia surface="navy" nextSurface="powder" panel={<EditorialArtwork visual={idea.visual} variant="background" />} intro={[idea.deck]} breadcrumbLabel="Back to Research" breadcrumb={<DirectionLink href="/research" direction="left" label="Research" />} metadata={<><p className={styles.categoryPill}>{idea.categories[0]}</p><p>{getIdeaReadingTime(idea)} min read</p></>} />
+        <PageHero variant="centered" wordmark={idea.title} titleId="article-title" compact surface="navy" nextSurface="powder" intro={[idea.deck]} breadcrumbLabel="Back to Research" breadcrumb={<DirectionLink href="/research" direction="left" label="Research" />} metadata={<><p className="brand-category">{idea.categories[0]}</p><p>{getIdeaReadingTime(idea)} min read</p></>} />
         <div className="studio-band" data-surface="powder">
           <div className={`studio-reading ${styles.articleBody}`}>
             {idea.body.map((paragraph, index) => <p key={`${idea.slug}-${index}`}>{paragraph}</p>)}
@@ -29,7 +30,14 @@ export function ResearchArticle({ idea }: { idea: IdeaPost }) {
           </div>
         </div>
       </article>
-      <CardSection heading="More research." items={related.map(entry => ({ title: entry.title, href: `/research/${entry.slug}`, image: `/research/cards/${entry.slug}.webp`, alt: `${entry.title}, a Burgama Research article cover.` }))} cta={{ label: 'all research', href: '/research' }} />
+      <section className="studio-band" data-surface="navy" aria-labelledby="more-research-title">
+        <div className="studio-width">
+          <h2 id="more-research-title" className={`${cards.articlesHeading} font-serif`}>More research.</h2>
+          <ul className={cards.ideaList}>{related.slice(0, 2).map(entry => <li key={entry.slug}><ResearchCard idea={entry} /></li>)}</ul>
+          <div className={cards.relatedActions}><Link href="/research" className="pill">all research</Link></div>
+        </div>
+        <SectionRise surface="powder-deep" />
+      </section>
       <SiteFooter enquiryHeading="Tell us what you’re thinking" />
     </div>
   )

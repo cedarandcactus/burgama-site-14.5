@@ -1,12 +1,12 @@
 .section {
   background: var(--palette-navy);
   color: var(--palette-powder);
-  padding: clamp(72px, 9vw, 144px) clamp(24px, 4.5vw, 80px);
+  padding: var(--section-space) var(--section-gutter);
   position: relative;
   scroll-margin-top: 80px;
   font-kerning: normal;
 }
-.centeredLayout { display: flex; flex-direction: column; align-items: center; gap: 48px; max-width: 880px; margin-inline: auto; }
+.centeredLayout { display: flex; flex-direction: column; align-items: center; gap: var(--section-heading-gap); max-width: var(--content-faq-max); margin-inline: auto; }
 .centeredIntro { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
 .centeredIntro h2 { font-size: clamp(44px, 6.5vw, 88px); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
 .centeredIntro h2 span { display: block; will-change: transform, clip-path; }
@@ -16,7 +16,7 @@
 .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; width: 100%; }
 .item { border: 1.5px solid color-mix(in srgb, var(--palette-powder) 48%, transparent); border-radius: 28px; }
 .item:focus-within { border-color: var(--palette-powder); }
-.standardQuestion { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; cursor: pointer; list-style: none; font-size: 18px; line-height: 1.5; letter-spacing: -.01em; border-radius: inherit; }
+.standardQuestion { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(24px, 3vw, 32px); cursor: pointer; list-style: none; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; letter-spacing: -.01em; border-radius: inherit; }
 .standardQuestion > span:first-child { flex: 1; min-width: 0; will-change: transform, clip-path; }
 .standardQuestion::-webkit-details-marker { display: none; }
 .item::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .7s cubic-bezier(.22, 1, .36, 1), opacity .45s ease; }
@@ -28,7 +28,7 @@
 .toggle::after { width: 2px; height: 20px; top: 0; left: 9px; }
 .item[open] .toggle::after { display: none; }
 .standardQuestion:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.questionRow { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+.questionRow { display: flex; align-items: center; gap: 16px; padding: 24px 32px; }
 .questionRow textarea { flex: 1; min-width: 0; resize: none; overflow: hidden; min-height: 27px; border: 0; outline: 0; border-radius: 12px; color: inherit; background: transparent; font: inherit; font-size: 18px; line-height: 1.5; letter-spacing: -.01em; }
 .questionRow textarea::placeholder { color: var(--palette-powder); opacity: .65; }
 .questionRow textarea:focus-visible { outline: none; box-shadow: none; }
