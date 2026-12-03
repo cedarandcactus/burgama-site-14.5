@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import postcss from 'postcss'
+import { ideas, getResearchIndexIdeas } from '../lib/editorial.ts'
 
 const read = path => readFileSync(path, 'utf8')
 const css = postcss.parse(read('app/globals.css'))
@@ -41,6 +42,43 @@ test('research cards remain content-led without repeated thumbnail branding', ()
   assert.doesNotMatch(card, /EditorialArtwork|<img|<Image|artworkSignature/)
   assert.match(card, /idea\.title/)
   assert.match(card, /idea\.categories/)
+})
+
+test('filled service and article cards have no resting border', () => {
+  for (const [path, selector] of [
+    ['app/services/services.module.css', '.indexLink'],
+    ['components/research-index.module.css', '.ideaLink'],
+  ]) {
+    let border
+    postcss.parse(read(path)).walkRules(selector, rule => rule.walkDecls('border', decl => { border = decl.value }))
+    assert.equal(border, '0', path)
+  }
+})
+
+test('research uses descending issue priority without mutating shared article order', () => {
+  const original = ideas.map(idea => idea.slug)
+  const ordered = getResearchIndexIdeas()
+  assert.equal(ordered.length, ideas.length)
+  assert.deepEqual(ideas.map(idea => idea.slug), original)
+  assert.deepEqual(ordered.map(idea => Number(idea.issue)), ideas.map(idea => Number(idea.issue)).sort((a, b) => b - a))
+  assert.match(read('app/research/page.tsx'), /getResearchIndexIdeas\(\)\.map/)
+})
+
+test('article CTAs remain part of one accessible link and widths respect reduced motion', () => {
+  const card = read('components/research-card.tsx')
+  assert.match(card, /read article/)
+  assert.match(card, /<span className=\{`\$\{styles\.toolAction\}/)
+  assert.doesNotMatch(card, /<button/)
+  const styles = read('components/research-index.module.css')
+  assert.match(styles, /grid-template-columns 560ms/)
+  assert.match(styles, /prefers-reduced-motion: reduce/)
+  assert.match(styles, /:focus-visible/)
+})
+
+test('visibility check keeps the light blue page background', () => {
+  let surface
+  postcss.parse(read('app/ai-visibility-check/page.module.css')).walkRules('.page:global(.studio-page)', rule => rule.walkDecls('--studio-surface', decl => { surface = decl.value }))
+  assert.equal(surface, 'var(--palette-powder)')
 })
 
 test('brand decisions are retained for future changes', () => {

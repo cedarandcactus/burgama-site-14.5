@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { EditorialIndex } from '@/components/editorial-index'
-import { ideas } from '@/lib/editorial'
+import { getResearchIndexIdeas } from '@/lib/editorial'
 import { absoluteUrl, defaultSocialImage, JsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function ResearchPage() {
     <JsonLd data={{
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       '@id': absoluteUrl('/research'), url: absoluteUrl('/research'), name: 'Burgama Research',
-      mainEntity: { '@type': 'ItemList', itemListElement: ideas.map((idea, index) => ({
+      mainEntity: { '@type': 'ItemList', itemListElement: getResearchIndexIdeas().map((idea, index) => ({
         '@type': 'ListItem', position: index + 1, name: idea.title, url: absoluteUrl(`/research/${idea.slug}`),
       })) },
     }} />

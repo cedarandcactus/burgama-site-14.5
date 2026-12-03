@@ -16,5 +16,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Category labels must stay legible and coordinated with their containing card/section, including its hovered state. Do not use unrelated fixed label colors.
 - Center the Services “Also” label on its own row at every viewport, with its CTA group centered below.
 - Preserve the footer's overall design. Keep address and legal information at the same font size, weight, and line height. Right-align the legal block and use compact line spacing with accessible targets.
-- Research cards should be simple and content-led. Do not repeat the Burgama wordmark on every article thumbnail or add generic decorative imagery.
+- Research cards should be simple and content-led. Do not repeat the Burgama wordmark on every article thumbnail or add generic decorative imagery. Include a wide article CTA; prioritize higher issue numbers when publication dates are unavailable. Keep the outer content width fixed when cards expand on hover/focus, and use a single column on mobile with reduced-motion support.
+- Filled cards must NOT have a visible stroke at rest. A stroke may appear on hover or keyboard focus; this does not change the outlined-button rule. Never combine a resting blue card with a contrasting outline.
+- The free AI visibility check page uses the light powder-blue page background with navy text. Keep its existing layout; adjust only complementary surface colors and contrast.
 - This is a refinement of the existing design, not a redesign. Verify light and dark palette surfaces on desktop and mobile whenever changing shared interaction styles.

@@ -2,18 +2,18 @@
   AI visibility check landing page (ChatGPT ads).
 
   Burgama brand guide v1.0:
-  - Navy on slate blue for reading, with powder-blue form fields.
+  - Navy on light powder blue for reading, with a slate-blue form surface and powder-blue fields.
     White and off-white are excluded; see the user-confirmed rules in AGENTS.md.
   - Cenura once for the leading heading, Pangram for everything after it.
   - Sentence case. Text sits on the page, not in cards.
   - Wordmark alone on this opening page (no symbol + name lockup), navy on
-    slate blue, at least 180px wide, with clear space.
+    light powder blue, at least 180px wide, with clear space.
   - The red error text is the only off-palette color: form errors must be
     unmistakable.
 */
 
 .page:global(.studio-page) {
-  --studio-surface: var(--palette-soft-white);
+  --studio-surface: var(--palette-powder);
   --studio-ink: var(--palette-navy);
   --line: color-mix(in srgb, var(--palette-navy) 22%, transparent);
   --error: #a3261b; /* 7.3:1 on powder */
@@ -109,7 +109,9 @@
   padding: clamp(22px, 2.6vw, 32px);
   border-radius: 24px;
   color: var(--palette-navy);
-  background: var(--palette-powder);
+  --action-ink: var(--palette-navy);
+  --action-surface: var(--palette-blue-slate);
+  background: var(--palette-blue-slate);
   scroll-margin-top: 24px;
 }
 
@@ -128,24 +130,24 @@
   border: 1.5px solid var(--palette-navy);
   border-radius: 12px;
   color: var(--palette-navy);
-  background: var(--palette-soft-white);
+  background: var(--palette-powder);
   font: inherit;
   font-size: 17px; /* 16px+ stops iOS from zooming on focus */
   outline: none;
   transition: box-shadow 160ms ease;
 }
-.field input::placeholder { color: color-mix(in srgb, var(--palette-navy) 55%, var(--palette-soft-white)); }
+.field input::placeholder { color: color-mix(in srgb, var(--palette-navy) 55%, var(--palette-powder)); }
 .field input:focus-visible { box-shadow: 0 0 0 2px var(--palette-navy); }
 .field input[aria-invalid='true'] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
 
 .choice { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .choice legend { margin-bottom: 8px; padding: 0; font-size: 15px; font-weight: 600; }
 .choiceOptions { display: grid; gap: 8px; }
-.choiceOption { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--palette-navy); border-radius: 12px; background: var(--palette-soft-white); font-size: 16px; cursor: pointer; transition: background 160ms ease, color 160ms ease; }
+.choiceOption { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--palette-navy); border-radius: 12px; background: var(--palette-powder); font-size: 16px; cursor: pointer; transition: background 160ms ease, color 160ms ease; }
 .choiceOption input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; }
 .choiceOption input::after { content: ''; width: 10px; height: 10px; border-radius: 999px; background: currentColor; transform: scale(0); transition: transform 160ms ease; }
 .choiceOption input:checked::after { transform: scale(1); }
-.choiceOption:has(input:checked) { background: var(--palette-navy); color: var(--palette-soft-white); }
+.choiceOption:has(input:checked) { background: var(--palette-navy); color: var(--palette-powder); }
 .choiceOption:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--palette-navy); }
 .choice[aria-invalid='true'] .choiceOption { border-color: var(--error); }
 
@@ -159,12 +161,12 @@
   min-height: 58px;
   padding: 10px 24px;
   border-color: var(--palette-navy);
-  color: var(--palette-soft-white);
+  color: var(--palette-powder);
   background: var(--palette-navy);
   font-size: 22px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .submit:global(.pill):hover { color: var(--palette-navy); background: var(--palette-soft-white); border-color: var(--palette-navy); }
+  .submit:global(.pill):hover { color: var(--palette-navy); background: var(--palette-powder); border-color: var(--palette-navy); }
 }
 
 .formNote { margin: 0; font-size: 14px; line-height: 1.45; }
@@ -178,7 +180,7 @@
   border: 1px solid var(--palette-navy);
   border-radius: 18px;
   color: var(--palette-navy);
-  background: var(--palette-soft-white);
+  background: var(--palette-powder);
 }
 
 .sampleHead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
@@ -270,7 +272,7 @@
 .closing { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: clamp(64px, 9vw, 120px); }
 .closing h2 { margin-bottom: 0; }
 .closing p { max-width: 60ch; }
-.closingCta:global(.pill) { min-height: 56px; padding: 10px 32px; border-color: var(--palette-navy); color: var(--palette-soft-white); background: var(--palette-navy); font-size: 22px; }
+.closingCta:global(.pill) { min-height: 56px; padding: 10px 32px; border-color: var(--palette-navy); color: var(--palette-powder); background: var(--palette-navy); font-size: 22px; }
 
 /* ---------- footer ---------- */
 

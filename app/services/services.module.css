@@ -60,7 +60,7 @@
 
 .index { display: grid; max-width: var(--section-content-max); margin: 0 auto; padding: 0; grid-template-columns: minmax(0, 1fr); gap: var(--card-gap); list-style: none; }
 .index > li { min-width: 0; }
-.indexLink { --action-ink: var(--palette-navy); --action-surface: var(--palette-powder); display: flex; height: 100%; min-height: 248px; padding: var(--card-padding); flex-direction: column; align-items: center; justify-content: center; gap: 20px; border: var(--control-stroke) solid var(--palette-navy); border-radius: var(--card-radius); background: var(--action-surface); color: var(--action-ink); text-align: center; text-decoration: none; transition: color 180ms ease, background-color 180ms ease; }
+.indexLink { --action-ink: var(--palette-navy); --action-surface: var(--palette-powder); display: flex; height: 100%; min-height: 248px; padding: var(--card-padding); flex-direction: column; align-items: center; justify-content: center; gap: 20px; border: 0; border-radius: var(--card-radius); background: var(--action-surface); color: var(--action-ink); text-align: center; text-decoration: none; transition: color 180ms ease, background-color 180ms ease; }
 .indexLink p { max-width: 36ch; }
 .indexLink:is(:hover, :focus-visible) { background: var(--action-ink); color: var(--action-surface); }
 .indexLink h2 { margin: 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); }
