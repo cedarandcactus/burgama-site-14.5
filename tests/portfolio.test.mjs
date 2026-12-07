@@ -116,7 +116,7 @@ test('published report numbers and sources stay together and unchanged', () => {
   const expected = {
     'matchday-social': ['576,649','6,555','79,576','2,976'],
     'hush-hush-tan-social': ['172,503','1,426','81'],
-    'clement-local-search': ['7','3','2'],
+    'clement-local-search': ['#1','#1','10','2,100'],
     'reclaim-local-search': ['6.9x','4.7x','3.6x','2.9x'],
   }
   for (const [slug, values] of Object.entries(expected)) {
@@ -126,7 +126,7 @@ test('published report numbers and sources stay together and unchanged', () => {
     assert.ok(report.source)
     assert.equal(project.source, undefined)
   }
-  assert.equal(data.getProject('clement-local-search').links.length, 0)
+  assert.equal(data.getProject('clement-local-search').links[0].href, '/ai-visibility-check')
   assert.equal(data.getProject('reclaim-local-search').links[0].href, '/ai-visibility-check')
 })
 
