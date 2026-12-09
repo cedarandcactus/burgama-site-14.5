@@ -405,6 +405,7 @@ export const projects: Project[] = [
     contentModules: [
       text('make the next step clearer.', 'Donna Clement helps Austin families find senior living. We look after her website, local search and social content, so families who search for help find her and know what to do next.'),
       text('from position nine to first.', 'In November 2025 she sat at position nine on Google. After a year of steady SEO work, she is the first Google result for senior placement in Austin.'),
+      text('content in her voice.', 'We set up her Instagram and Facebook pages and plan, design and schedule her social content there and on LinkedIn. Donna also writes a blog for families, on subjects like caregiving, memory loss and fall prevention, which we help publish and share.'),
       { type: 'quote', body: 'They quickly learned my industry, created business pages for me on Instagram and Facebook, and dove in to providing relevant content on those pages and on LinkedIn.', name: 'Donna Clement', role: 'Founder & CEO, Clement Senior Solutions' },
     ],
     links: [{ label: 'see the local search study', href: '/work/clement-local-search' }, { label: 'visit the website', href: 'https://www.clementseniorsolutions.com/' }, { label: 'view selected social content', href: 'https://www.instagram.com/reel/DZ3SSzZp6ku/' }],
