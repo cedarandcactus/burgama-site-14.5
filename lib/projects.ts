@@ -618,34 +618,61 @@ export const projects: Project[] = [
       text('a flow for every stage.', 'MatchDay makes money when people keep playing, so we mapped the email program to the player’s path rather than the calendar: a free first match, a nudge after each game, a reminder for anyone who skips a week, a membership offer for regulars and a win-back for players who go quiet.'),
       { type: 'journey', title: 'follow a player through the flows.', body: ['Tap a stage to see what triggers it, every email in the sequence and the full email the player gets.'], stages: [
         { moment: 'Signs up', flow: 'Welcome', status: 'live', trigger: 'Completes registration in the app.', steps: [
-          { when: 'Day 0', what: 'Your first match is on us' },
+          { when: 'Day 0', what: 'Your first match is free' },
           { when: 'Day 2', what: 'What to expect at your first MatchDay' },
           { when: 'Day 7', what: 'Still thinking about it?' },
         ], stats: [{ value: '36%', label: 'open rate' }, { value: '600', label: 'players booked after a Welcome email' }],
-          emails: [{ src: '/work/matchday-email/email-welcome.jpg', width: 706, height: 2002, title: 'Your first match is on us', label: 'Full Welcome email: Welcome, Deniz, your first match is free, styled like an app notification, with a free match card and the app navigation bar.' }] },
+        emails: [
+          { src: '/work/matchday-email/email-welcome-1.jpg', width: 960, height: 2691, title: 'Your first match is on us', label: 'Welcome email: Welcome, Alex, your first match is free, styled like an app notification, with stat tiles, a free match card and the app navigation bar.' },
+          { src: '/work/matchday-email/email-welcome-2.jpg', width: 960, height: 3085, title: 'Your first MatchDay in four steps', label: 'Welcome email: your first MatchDay in four steps, from picking a free match to booking a second, with a stadium photo and a pick and play call to action.' },
+          { src: '/work/matchday-email/email-welcome-3.jpg', width: 960, height: 2262, title: 'Pick and play', label: 'Welcome email, last reminder: your free match is waiting, with a player dribbling at dusk and a claim your free match button.' },
+        ] },
         { moment: 'Plays match 1', flow: 'Second Match', status: 'live', trigger: 'Finishes a first match.', steps: [
           { when: 'Next morning', what: 'Book match 2 while your legs are still sore' },
           { when: 'Day 3', what: 'Did you forget something?' },
           { when: 'Day 7', what: 'We’ll stop asking after this' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-second-match-1.jpg', width: 960, height: 2693, title: 'Match 2 is waiting', label: 'Second Match email: match 1 done, match 2 is waiting, with stat tiles showing one match played, a night match photo and a book match 2 button.' },
+          { src: '/work/matchday-email/email-second-match-2.jpg', width: 960, height: 2954, title: 'Games at your field this week', label: 'Second Match email: games at your field this week, with a match photo and a list of what every match comes with.' },
+          { src: '/work/matchday-email/email-second-match-3.jpg', width: 960, height: 2338, title: 'One match is never enough', label: 'Second Match email, final reminder: one match is never enough, with a player on the ball and a book match 2 button.' },
         ] },
         { moment: 'Plays match 2', flow: 'Third Match', status: 'live', trigger: 'Finishes a second match.', steps: [
-          { when: 'Day 0', what: 'Book match 3. We run the rest.' },
-          { when: 'Day 2', what: 'One passion. One community.' },
-          { when: 'Day 6', what: 'Find your game this week' },
-        ], emails: [{ src: '/work/matchday-email/email-find-your-game.jpg', width: 706, height: 1867, title: 'Find your game this week', label: 'Full Third Match email: Find your game this week, with a search bar, filter chips, a night match photo, three feature tiles and the app navigation bar.' }] },
+          { when: 'Day 0', what: 'Two matches in. Here’s who runs your game.' },
+          { when: 'Day 2', what: 'Meet the players from your games' },
+          { when: 'Day 6', what: 'Match 3 is where it clicks' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-third-match-1.jpg', width: 960, height: 3947, title: 'Book match 3. We run the rest.', label: 'Third Match email: book match 3, with a My Matches list showing two played, and an introduction to the Match Manager who runs every game.' },
+          { src: '/work/matchday-email/email-third-match-2.jpg', width: 960, height: 7618, title: 'One passion. One community.', label: 'Third Match email: one passion, one community, with group chat links for each city, the Match Manager and a team photo.' },
+          { src: '/work/matchday-email/email-third-match-3.jpg', width: 960, height: 2459, title: 'Find your game this week', label: 'Third Match email: find your game this week, with a search bar, filter chips, a match photo and three feature tiles.' },
+        ] },
         { moment: 'Skips a week', flow: 'Weekly reminder', status: 'live', trigger: 'Booked in the last two weeks, but not in the last week.', steps: [
-          { when: 'Mon to Wed, 2:30 PM', what: 'A nudge to book this week’s game, timed for when bookings peak' },
-          { when: 'Next send window', what: 'A second reminder to grab a spot' },
-        ], stats: [{ value: '4.7%', label: 'booked again' }, { value: '8,876', label: 'emails delivered' }] },
+          { when: 'Mon to Wed, 2:30 PM', what: 'You missed MatchDay last week' },
+          { when: 'Next send window', what: 'Get off the bench' },
+        ], stats: [{ value: '4.7%', label: 'booked again' }, { value: '8,876', label: 'emails delivered' }],
+        emails: [
+          { src: '/work/matchday-email/email-weekly-1.jpg', width: 960, height: 2678, title: 'Last week you missed MatchDay', label: 'Weekly reminder email: last week you missed MatchDay, with MatchDay gear on a locker room bench, a book your next match button and a follow us on social block.' },
+          { src: '/work/matchday-email/email-weekly-2.jpg', width: 960, height: 3429, title: 'No worries. Let’s fix that.', label: 'Weekly reminder email: last week you showed up, you missed MatchDay, no worries, with a book a match button and a block on watching your clips with Veo.' },
+        ] },
         { moment: 'Plays often', flow: 'Membership', status: 'live', trigger: 'Plays five matches in a month.', steps: [
           { when: 'Day 0', what: 'Play unlimited for one monthly rate' },
           { when: 'Day 3', what: 'We did the math on your matches' },
-          { when: 'Day 7', what: 'Join MatchDay SC' },
+          { when: 'Day 7', what: 'You play like a member. Make it official.' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-membership-1.jpg', width: 960, height: 4850, title: 'Stop paying per match', label: 'Membership email: stop paying per match, with a team photo, a join button and a list of MatchDay SC membership perks.' },
+          { src: '/work/matchday-email/email-membership-2.jpg', width: 960, height: 5106, title: 'We did the math for you', label: 'Membership email: we did the math for you, stop paying for every single match, with an upgrade button and the membership perks.' },
+          { src: '/work/matchday-email/email-membership-3.jpg', width: 960, height: 3621, title: 'You play enough to go unlimited', label: 'Membership email: you play enough to go unlimited, with stat tiles for matches last month, membership perks and a go unlimited button.' },
         ] },
         { moment: 'Goes quiet', flow: 'Win-back', status: 'live', trigger: 'No match in 30 days.', steps: [
           { when: 'Day 30', what: 'Your spot on the pitch is still here' },
           { when: 'Day 45', what: '50% off your next MatchDay match, code COMEBACK' },
-        ], emails: [{ src: '/work/matchday-email/email-comeback.jpg', width: 706, height: 2234, title: 'Comeback', label: 'Full win-back email: Comeback, the pitch is calling, with the 50% off COMEBACK code, a match ball in the net and the app navigation bar.' }] },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-winback-1.jpg', width: 960, height: 2685, title: 'Never stop playing', label: 'Win-back email: it has been a minute, never stop playing, with a player lacing up, a find a match button and a back with the crew photo.' },
+          { src: '/work/matchday-email/email-winback-2.jpg', width: 960, height: 2989, title: 'Comeback', label: 'Win-back email: comeback, the pitch is calling, with the 50% off COMEBACK code, a match ball in the net and the app navigation bar.' },
+        ] },
       ] },
       text('sent when people book.', 'The weekly flow only sent Monday to Wednesday at 2:30 PM Central, because that was when MatchDay saw the most bookings and app activity. The email landed right as players were planning their week.'),
       text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opened the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
