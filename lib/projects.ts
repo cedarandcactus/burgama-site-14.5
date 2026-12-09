@@ -360,7 +360,7 @@ export const projects: Project[] = [
     links: [{ label: 'see the website and checkout', href: '/work/cellinkey-website' }, { label: 'visit the website', href: 'https://www.cellinkeyskincare.com/' }],
   }),
   project({
-    cardImage: '/work/cards/matchday.webp', cardAlt: 'MatchDay: more players, more games. An ad, the Instagram profile and a TikTok, with 3,458 app installs and 2,577 new followers.',
+    cardImage: '/work/cards/matchday.webp', cardAlt: 'Three MatchDay players in bibs chasing the ball during a pickup game.',
     slug: 'matchday', title: 'MatchDay', collection: 'featured', tagline: 'Filling pickup games across eight cities.',
     summary: 'Paid social and organic content for a pickup soccer app: 3,458 app installs at $3.34 each, and 2,577 new followers across Instagram and TikTok.',
     disciplines: ['Marketing', 'Content', 'Growth', 'Photography'], services: ['Meta Ads', 'Social media management', 'Content creation', 'SEO'],
@@ -774,7 +774,7 @@ export const projects: Project[] = [
     links: [{ label: 'visit Patent Earth', href: 'https://patentearth.com/' }],
   }),
   project({
-    cardImage: '/work/cards/matchday-meta-ads.webp', cardAlt: 'MatchDay Meta Ads: $3.34 per install, with three of the ads we made.',
+    cardImage: '/work/cards/matchday-meta-ads.webp', cardAlt: 'MatchDay ad: Free game code ATLMD, over a goal on a turf field.',
     slug: 'matchday-meta-ads', title: 'MatchDay Meta Ads', client: 'MatchDay', parentSlug: 'matchday', collection: 'case-study',
     tagline: 'Filling pickup games, one city at a time.',
     summary: 'City-by-city Meta campaigns we planned, filmed and ran for MatchDay: 3,458 app installs at $3.34 each, and a 79% lower cost per site visit.',
@@ -813,7 +813,7 @@ export const projects: Project[] = [
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
   }),
   project({
-    cardImage: '/work/cards/matchday-social.webp', cardAlt: 'MatchDay social: from memes to the game, with the Instagram profile and two match videos.',
+    cardImage: '/work/cards/matchday-social.webp', cardAlt: 'The MatchDay Instagram profile, with city highlights and a grid of match slates and player videos.',
     slug: 'matchday-social', title: 'MatchDay social', client: 'MatchDay', parentSlug: 'matchday', collection: 'case-study',
     tagline: 'From a meme page to where local players find their next game.',
     summary: 'City-by-city content on Instagram and TikTok for a pickup soccer app: 2,577 new followers across both platforms, and 13 times the TikTok views in our first five months.',
@@ -1063,7 +1063,7 @@ export const projects: Project[] = [
     links: [{ label: 'watch the founder film', href: 'https://vimeo.com/1164559329' }, { label: 'visit the website', href: 'https://go2bites.com/' }],
   }),
   project({
-    cardImage: '/work/cards/matchday-local-seo.webp', cardAlt: 'MatchDay search: a pickup soccer search with city pages for Austin, San Antonio, Houston and Dallas.',
+    cardImage: '/work/cards/matchday-local-seo.webp', cardAlt: 'The MatchDay city page for Austin: Pickup Soccer in Austin. Organized. Filmed. Competitive.',
     slug: 'matchday-local-seo', title: 'MatchDay search', client: 'MatchDay', parentSlug: 'matchday', collection: 'case-study',
     tagline: 'Search visibility around where people want to play.',
     summary: 'A city-page strategy connecting local pickup-soccer searches to relevant destinations.',
