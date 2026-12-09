@@ -267,6 +267,7 @@ export const projects: Project[] = [
       pair('wagner-wealth', ['a094.jpg', 'Letterhead and correspondence design mockup.'], ['a095.jpg', 'Polo application shown as a design mockup.']),
       text('build a quieter digital presence.', 'We carried the same visual language into a website that organizes service information and leads toward a consultation. We also developed a founder film as a companion to the practice’s story.'),
       media('wagner-wealth', 'web-wagner.jpg', 'Website presentation for the advisory practice.'),
+      { type: 'quote', body: 'Had a great experience working with Burgama on marketing and branding for my business. The team is creative, responsive, and genuinely easy to work with.', name: 'Blake Wagner', role: 'CEO, Wagner Wealth Management' },
     ],
     links: [{ label: 'visit the website', href: 'https://www.wagnerwealthtx.com/' }, { label: 'watch the founder film', href: '/work/wagner-founder-film' }],
     note: 'Website and identity work are presented without investment performance claims.',
@@ -354,6 +355,7 @@ export const projects: Project[] = [
       pair('cellinkey', ['a052.jpg', 'White tube and foliage on a red set.'], ['a073.jpg', 'Blue bottle study with directional light and stone.']),
       media('cellinkey', 'a088.jpg', 'Dark serum bottle in a sculptural setting.'),
       text('carry the character online.', 'We carried the same product-first hierarchy into the website presentation, using the photography to connect individual items back to one coherent range. The digital experience stays focused on the product rather than adding a competing visual layer.'),
+      { type: 'quote', body: 'Their creative skills have brought innovative campaigns and exposure that has put us on the map. From targeted influencer partnerships to visuals that capture the essence of our skincare brand.', name: 'Merlee Walker', role: 'President, CellinKey' },
     ],
     links: [{ label: 'see the website and checkout', href: '/work/cellinkey-website' }, { label: 'visit the website', href: 'https://www.cellinkeyskincare.com/' }],
   }),
@@ -379,6 +381,7 @@ export const projects: Project[] = [
       ] },
       text('paid and organic, city by city.', 'We planned, filmed and ran MatchDay’s Meta campaigns market by market, and we ran the Instagram and TikTok feeds that showed what a MatchDay game actually feels like. Each side has its own case study with the full numbers.'),
       pair('matchday-meta-ads', ['free-game-code.jpg', 'A MatchDay ad for Atlanta with a free game code.', 'tall'], ['static-testimonial.jpg', 'A MatchDay testimonial static ad.', 'tall']),
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [{ label: 'see local search', href: '/work/matchday-local-seo' }, 
       { label: 'read the Meta Ads case study', href: '/work/matchday-meta-ads' },
@@ -457,6 +460,7 @@ export const projects: Project[] = [
       text('packaging.', 'One architecture across sachets and 10-serving pouches, with flavor-led color, a clear function line on the front and production-ready artwork for every SKU.'),
       media('hiking-pony', 'photo-mocha-styled.jpg', 'The Mocha pouch styled with coconut, cocoa and dark chocolate on weathered wood.'),
       text('photography and website.', 'A studio and styled product shoot of the finished pouches, and a website that carries the same story into the full range, recipes and retail links.'),
+      { type: 'quote', body: 'On top of the work they have done on rebranding, packaging, and web design, I have enjoyed every interaction with the team in general.', name: 'Nicole Pinedo', role: 'Co-founder, Hiking Pony' },
     ],
     links: [
       { label: 'see the packaging design', href: '/work/hiking-pony-packaging' },
@@ -777,6 +781,12 @@ export const projects: Project[] = [
     disciplines: ['Marketing', 'Content', 'Growth'], services: ['Meta Ads', 'Ad creative production', 'Tracking audit'], period: 'August 2025 to October 2026',
     heroMedia: image('matchday-meta-ads', 'free-game-code.jpg', 'A MatchDay ad for Atlanta with the free game code ATLMD over a soccer field.', 'tall'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'In August 2025 the account spent about $375 a month, with no campaign structure by city.' },
+        { label: 'Goal', body: 'Get local players to try a first game and download the app in every market MatchDay operates.' },
+        { label: 'Solution', body: 'A campaign and a free first game code for each city, 53 ads we planned, filmed and edited, and a tracking fix so Meta could see app sign-ups.' },
+        { label: 'Results', body: '3,458 app installs at $3.34 each in September and October 2026, and a 79% lower cost per site visit.' },
+      ] },
       { type: 'text', title: 'the headline numbers.', body: ['Across fourteen months of paid social for a pickup soccer app operating in eight cities.'], stats: [
         { value: '3,458', label: 'App installs in September and October 2026' },
         { value: '$3.34', label: 'Cost per app install' },
@@ -798,6 +808,7 @@ export const projects: Project[] = [
         image('matchday-meta-ads', 'static-three-reasons.jpg', 'Static ad: three reasons players book MatchDay.', 'tall'),
         image('matchday-meta-ads', 'static-testimonial.jpg', 'Static ad: a player testimonial.', 'tall'),
       ] },
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
   }),
@@ -809,6 +820,12 @@ export const projects: Project[] = [
     disciplines: ['Marketing', 'Content'], services: ['Social media management', 'Content creation'], period: 'May 2025 to November 2026',
     heroMedia: image('matchday-social', 'profile-now.jpg', 'MatchDay’s Instagram profile in November 2026, with city highlights and match content.', 'square'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'In May 2025 Instagram was mostly memes, and TikTok had 107 posts in five months that earned 5,910 views combined.' },
+        { label: 'Goal', body: 'Show the real MatchDay experience, city by city, and send people to the app.' },
+        { label: 'Solution', body: 'Content pillars and a voice, then a weekly engine of about 60 Instagram posts, 30 TikToks and 35 to 40 stories a month.' },
+        { label: 'Results', body: '2,577 new followers across Instagram and TikTok, and 13 times the TikTok views in our first five months.' },
+      ] },
       { type: 'text', title: 'the headline numbers.', body: ['May 2025, when we started, compared with November 2026.'], stats: [
         { value: '+2,091', accessibleValue: '2,091 new', label: 'New Instagram followers, 1,519 to 3,610 (2.4x)' },
         { value: '+486', accessibleValue: '486 new', label: 'New TikTok followers, 70 to 556 (8x)' },
@@ -822,6 +839,7 @@ export const projects: Project[] = [
       pair('matchday-social', ['wemby-katy.jpg', 'Instagram reel: Wembanyama plays MatchDay in Katy.', 'tall'], ['okc-launch.jpg', 'TikTok: did you know OKC had pickup like this?', 'tall']),
       text('growth sped up.', 'TikTok views peaked at 55,766 in April 2026, and the most-watched video on the account, a San Antonio highlight, has passed 21,800 views. On Instagram, October 2026 added 299 followers, the best month we tracked. The audience was the one MatchDay wanted: 73% men, 47% aged 25 to 34, with Austin, San Antonio and Houston as the top cities.'),
       text('keep the result in proportion.', 'Followers, views and engagements describe reach and interest. They are not attributed app registrations or revenue.'),
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [
       { label: 'see @playmatchday on Instagram', href: 'https://www.instagram.com/playmatchday/' },
@@ -899,6 +917,7 @@ export const projects: Project[] = [
       media('hiking-pony', 'photo-lineup.jpg', 'The three pouches in a row with shallow depth of field.'),
       text('details and hands.', 'Close-ups of the product itself and the pouch in hand round out the set for social and email.'),
       pair('hiking-pony', ['photo-hand.jpg', 'A hand holding the Latte pouch through kraft paper.', 'tall'], ['photo-scoop.jpg', 'A spoonful of collagen coffee lifted from an open Latte pouch.', 'tall']),
+      { type: 'quote', body: 'We are so grateful for them and highly recommend working with them.', name: 'Nicole Pinedo', role: 'Co-founder, Hiking Pony' },
     ],
     links: [{ label: 'see the packaging design', href: '/work/hiking-pony-packaging' }],
   }),
@@ -914,6 +933,7 @@ export const projects: Project[] = [
       media('hiking-pony', 'web-home-hero.jpg', 'The Hiking Pony homepage hero: an illustrated forest and sunburst behind the No-Brew Latte pouch, with protein and sugar callouts and shop buttons.'),
       text('explain the function, then show how to use it.', 'Below the hero, a Triple Energy section breaks the formula into collagen protein, coconut MCTs and clean caffeine. A recipe section filters by flavor, so a shopper can go from Sweet Cream to an iced latte in a few taps.'),
       pair('hiking-pony', ['web-triple-energy.jpg', 'The Triple Energy section explaining collagen protein, coconut MCTs and clean caffeine.'], ['web-recipes.jpg', 'Recipes filtered by blend, with step-by-step cards.']),
+      { type: 'quote', body: 'They are quick to make adjustments based on feedback, pivot when needed, and are not afraid to make recommendations and tweaks that we had not considered.', name: 'Nicole Pinedo', role: 'Co-founder, Hiking Pony' },
     ],
     links: [{ label: 'visit the website', href: 'https://hikingpony.com/' }],
   }),
@@ -972,6 +992,7 @@ export const projects: Project[] = [
     heroMedia: image('founder-films', 'hiking-pony.jpg', 'Hiking Pony founder Nicole Pinedo waving hello in front of a stone wall.'),
     contentModules: [
       { type: 'video', title: 'a founder, not a spokesperson.', body: ['For the coffee bombs launch we put founder Nicole Pinedo in front of the camera and let her introduce the product in her own voice: warm, quick and a little playful, the way she talks about it in person.'], driveId: '1uniEC6IBE0KvPS2Mz22UJGW7LKNKmuTR', label: 'Hiking Pony coffee bombs founder film' },
+      { type: 'quote', body: 'We are so grateful for them and highly recommend working with them.', name: 'Nicole Pinedo', role: 'Co-founder, Hiking Pony' },
     ],
     links: [{ label: 'see the Hiking Pony packaging', href: '/work/hiking-pony' }],
   }),
@@ -1051,6 +1072,7 @@ export const projects: Project[] = [
     contentModules: [
       text('the search problem.', 'The SEO brief identified a gap between the app’s offering and its discoverability for local soccer searches. Dedicated city pages and technical site improvements were intended to make local games easier to find.'),
       text('give every search a destination.', 'Austin, San Antonio, Houston, and Dallas each received a relevant city destination. The approach connected geographic intent with a page about playing locally, rather than sending every searcher to the same general introduction.'),
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
   }),
   project({
