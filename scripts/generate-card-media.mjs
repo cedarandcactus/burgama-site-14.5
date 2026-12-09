@@ -17,10 +17,11 @@ const sources = {
   'matchday-email': '/work/matchday-email/hero-find-your-game.jpg',
   ollivate: '/work/ollivate/ad-vertical-ce-app.jpg',
   cloon: '/client-logos/cloon.png',
-  'matchday-local-seo': '/client-logos/matchday.png',
-  'matchday-meta-ads': '/work/matchday-meta-ads/app-promo.jpg',
+  matchday: '/work/matchday/card-merch.jpg',
+  'matchday-local-seo': '/work/matchday-local-seo/web-austin.jpg',
+  'matchday-meta-ads': '/work/matchday-meta-ads/free-game-code.jpg',
   'hush-hush-tan-seasonal': '/work/hush-hush-tan-seasonal/email-header.jpg',
-  'matchday-social': '/work/matchday-social/okc-launch.jpg',
+  'matchday-social': '/work/matchday-social/profile-now.jpg',
   'avro-website': '/work/avro-website/shop-all.jpg',
   'hiking-pony-packaging': '/work/hiking-pony/sweet-cream-packaging.jpg',
   'hiking-pony-photography': '/work/hiking-pony/photo-mocha-styled.jpg',
@@ -35,7 +36,7 @@ const sources = {
   'go2bites-film-website': '/work/go2bites/film-go2bites.jpg',
 }
 // Designed cards (made by hand outside this script). Kept as is.
-const designed = new Set(['harvest-dating', 'hush-hush-tan-social', 'matchday', 'matchday-meta-ads', 'matchday-social', 'matchday-local-seo'])
+const designed = new Set(['harvest-dating', 'hush-hush-tan-social'])
 const existing = JSON.parse(await readFile('lib/card-image-metadata.json', 'utf8'))
 const dimensions = {}
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
