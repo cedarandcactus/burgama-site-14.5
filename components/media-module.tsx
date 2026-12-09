@@ -80,7 +80,7 @@ export function ProjectModules({ modules, slug }: { modules: ContentModule[]; sl
     {module && 'title' in module && module.title && <RevealHeading className="cs-section__title font-serif" text={sentenceCase(module.title)} />}
     {module && (module.type === 'text' || module.type === 'mediaSplit' || (module.type === 'journey' && module.body)) && <div className="cs-section__body" data-cs-reveal="body">{(module.body ?? []).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>}
     {module?.type === 'journey' && <JourneyMap stages={module.stages} />}
-    {module?.type === 'quote' && <figure className="cs-quote" data-cs-reveal="body"><blockquote>{module.body}</blockquote>{module.name && <figcaption>{module.name}{module.role ? `, ${module.role}` : ''}</figcaption>}</figure>}
+    {module?.type === 'quote' && <figure className="cs-quote" data-cs-reveal="body"><blockquote>{module.body}</blockquote>{module.name && <figcaption><span className="cs-quote__name">{module.name}</span>{module.role && <span className="cs-quote__role">{module.role}</span>}</figcaption>}</figure>}
     {module?.type === 'video' && <>
       {module.body && <div className="cs-section__body" data-cs-reveal="body">{module.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>}
       <div className="cs-media cs-video" data-orientation={(module.aspect ?? 16 / 9) < 1 ? 'portrait' : 'landscape'} data-cs-reveal="media" style={{ '--video-aspect': module.aspect ?? 16 / 9 } as CSSProperties}>

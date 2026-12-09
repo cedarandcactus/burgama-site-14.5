@@ -100,8 +100,12 @@
 .cs .cs-source { max-width: min(var(--cs-text),56ch); margin: 24px auto 0; font-size: var(--cs-small); line-height: 1.4; color: var(--cs-ink-soft); }
 .cs .cs-notes { max-width: min(var(--cs-text),56ch); margin: 24px auto 0; padding-inline: var(--cs-gutter); font-size: var(--cs-small); line-height: 1.4; text-align: center; color: var(--cs-ink-soft); }
 .cs-notes p + p { margin-top: 12px; }
-.cs .cs-quote { max-width: min(var(--cs-text),32ch); font-size: var(--cs-deck); line-height: 1.45; }
-.cs-quote figcaption { margin-top: 16px; font-size: var(--cs-ui); }
+.cs .cs-quote { width: 100%; max-width: var(--cs-media); margin-inline: auto; padding: clamp(48px, 7vw, 104px) clamp(24px, 6vw, 96px); border-radius: var(--cs-radius); background: var(--cs-midnight); color: var(--cs-periwinkle); }
+.cs-quote blockquote { max-width: 880px; margin: 0 auto; font-family: var(--font-cenura), sans-serif; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.25; text-wrap: balance; }
+.cs-quote blockquote::before { content: '\201C'; display: block; height: .5em; margin-bottom: .1em; font-size: 2.4em; line-height: 1; opacity: .55; }
+.cs-quote figcaption { margin-top: clamp(28px, 3vw, 40px); }
+.cs-quote__name { display: block; font-size: var(--cs-deck); }
+.cs-quote__role { display: block; margin-top: 4px; font-size: var(--cs-ui); opacity: .75; }
 .cs-brief { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 48px; width: 100%; max-width: min(var(--cs-media),960px); margin-inline: auto; text-align: left; }
 .cs-brief > div { padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--cs-midnight) 20%, transparent); }
 .cs-brief dt { font-size: var(--cs-ui); color: var(--cs-ink-soft); }

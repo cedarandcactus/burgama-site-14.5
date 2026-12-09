@@ -1076,7 +1076,7 @@ export const projects: Project[] = [
     ],
   }),
   project({
-    cardImage: '/work/cards/hush-hush-tan-social.webp', cardAlt: 'Hush Hush Tan social, the coordinated profile after the relaunch.',
+    cardImage: '/work/cards/hush-hush-tan-social.webp', cardAlt: 'The Hush Hush Tan Instagram grid after the relaunch, with reviews, reels and brand tiles.',
     slug: 'hush-hush-tan-social', title: 'Hush Hush Tan social', client: 'Hush Hush Tan', parentSlug: 'hush-hush-tan', collection: 'case-study',
     tagline: 'A refreshed beauty brand, in daily use.',
     summary: 'A coordinated feed, educational content, and a regular calendar for a social relaunch.',
@@ -1089,7 +1089,7 @@ export const projects: Project[] = [
     ],
   }),
   project({
-    cardImage: '/work/cards/clement-local-search.webp', cardAlt: 'Clement Senior Solutions Local SEO setup, website presentation.',
+    cardImage: '/work/cards/clement-local-search.webp', cardAlt: 'The Clement Senior Solutions page for Round Rock: Round Rock senior living consultant and advocate.',
     slug: 'clement-local-search', title: 'Clement Senior Solutions local search', client: 'Clement Senior Solutions', parentSlug: 'clement-senior-solutions', collection: 'case-study',
     tagline: 'From position nine to the top of Austin search.',
     summary: 'A clean site migration and ten rebuilt city pages for an Austin senior placement advisor, now the first Google result for senior placement in Austin.',
