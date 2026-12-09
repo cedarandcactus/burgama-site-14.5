@@ -28,6 +28,7 @@ export type ContentModule =
   | { type: 'mediaSplit'; split: '60/40' | '40/60'; title: string; body: string[]; item: MediaItem }
   | { type: 'mediaGrid'; items: MediaItem[] }
   | { type: 'quote'; body: string; name?: string; role?: string }
+  | { type: 'brief'; items: { label: 'Challenge' | 'Goal' | 'Solution' | 'Results'; body: string }[] }
   | { type: 'process'; title: string; steps: { title: string; body: string }[] }
   | { type: 'video'; title?: string; body?: string[]; vimeoId?: string; driveId?: string; instagramId?: string; label: string; aspect?: number }
   | { type: 'journey'; title: string; body?: string[]; stages: JourneyStage[] }
@@ -175,6 +176,10 @@ const imageDimensions: Record<string, readonly [width: number, height: number]> 
   'avro/topdown-drinks.jpg': [2000, 2482],
   'patent-earth-email/hero-dad.jpg': [875, 1180],
   'matchday-email/hero-find-your-game.jpg': [875, 1136],
+  'matchday-email/ds-app-header.jpg': [1200, 818],
+  'matchday-email/ds-my-matches.jpg': [1200, 866],
+  'matchday-email/ds-perks.jpg': [1200, 802],
+  'matchday-email/ds-comeback-code.jpg': [1200, 630],
   'founder-films/wagner-wealth.jpg': [1237, 696],
   'founder-films/hiking-pony.jpg': [1237, 696],
   'founder-films/cold-cycle.jpg': [376, 629],
@@ -609,6 +614,12 @@ export const projects: Project[] = [
     disciplines: ['Marketing'], services: ['Email marketing', 'Klaviyo flows', 'HTML email design'], period: 'August to November 2026',
     heroMedia: image('matchday-email', 'hero-find-your-game.jpg', 'MatchDay email: Find your game this week, with a search bar, date, field, time range and team size chips, and a night match photo.', 'tall'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'MatchDay earns when players keep coming back, but every new sign-up had to be talked into a first match, then a second and a third, by a small team running games in a growing list of cities.' },
+        { label: 'Goal', body: 'Move every player from sign-up to a regular weekly game, and on to membership, without anyone chasing them by hand.' },
+        { label: 'Solution', body: 'Six Klaviyo flows mapped to the player’s path, with 16 HTML emails built to look and work like the MatchDay app.' },
+        { label: 'Results', body: '1,494 match bookings attributed to the flows from 28,463 emails delivered, August to November 2026.' },
+      ] },
       { type: 'text', title: 'the headline numbers.', body: ['Every live flow, August 7 to November 20, 2026.'], stats: [
         { value: '28,463', label: 'Flow emails delivered' },
         { value: '1,494', label: 'Match bookings attributed to the flows, from 1,050 players' },
@@ -618,38 +629,76 @@ export const projects: Project[] = [
       text('a flow for every stage.', 'MatchDay makes money when people keep playing, so we mapped the email program to the player’s path rather than the calendar: a free first match, a nudge after each game, a reminder for anyone who skips a week, a membership offer for regulars and a win-back for players who go quiet.'),
       { type: 'journey', title: 'follow a player through the flows.', body: ['Tap a stage to see what triggers it, every email in the sequence and the full email the player gets.'], stages: [
         { moment: 'Signs up', flow: 'Welcome', status: 'live', trigger: 'Completes registration in the app.', steps: [
-          { when: 'Day 0', what: 'Your first match is on us' },
+          { when: 'Day 0', what: 'Your first match is free' },
           { when: 'Day 2', what: 'What to expect at your first MatchDay' },
           { when: 'Day 7', what: 'Still thinking about it?' },
         ], stats: [{ value: '36%', label: 'open rate' }, { value: '600', label: 'players booked after a Welcome email' }],
-          emails: [{ src: '/work/matchday-email/email-welcome.jpg', width: 706, height: 2002, title: 'Your first match is on us', label: 'Full Welcome email: Welcome, Deniz, your first match is free, styled like an app notification, with a free match card and the app navigation bar.' }] },
+        emails: [
+          { src: '/work/matchday-email/email-welcome-1.jpg', width: 960, height: 2691, title: 'Your first match is on us', label: 'Welcome email: Welcome, Alex, your first match is free, styled like an app notification, with stat tiles, a free match card and the app navigation bar.' },
+          { src: '/work/matchday-email/email-welcome-2.jpg', width: 960, height: 3085, title: 'Your first MatchDay in four steps', label: 'Welcome email: your first MatchDay in four steps, from picking a free match to booking a second, with a stadium photo and a pick and play call to action.' },
+          { src: '/work/matchday-email/email-welcome-3.jpg', width: 960, height: 2262, title: 'Pick and play', label: 'Welcome email, last reminder: your free match is waiting, with a player dribbling at dusk and a claim your free match button.' },
+        ] },
         { moment: 'Plays match 1', flow: 'Second Match', status: 'live', trigger: 'Finishes a first match.', steps: [
           { when: 'Next morning', what: 'Book match 2 while your legs are still sore' },
           { when: 'Day 3', what: 'Did you forget something?' },
           { when: 'Day 7', what: 'We’ll stop asking after this' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-second-match-1.jpg', width: 960, height: 2693, title: 'Match 2 is waiting', label: 'Second Match email: match 1 done, match 2 is waiting, with stat tiles showing one match played, a night match photo and a book match 2 button.' },
+          { src: '/work/matchday-email/email-second-match-2.jpg', width: 960, height: 2954, title: 'Games at your field this week', label: 'Second Match email: games at your field this week, with a match photo and a list of what every match comes with.' },
+          { src: '/work/matchday-email/email-second-match-3.jpg', width: 960, height: 2338, title: 'One match is never enough', label: 'Second Match email, final reminder: one match is never enough, with a player on the ball and a book match 2 button.' },
         ] },
         { moment: 'Plays match 2', flow: 'Third Match', status: 'live', trigger: 'Finishes a second match.', steps: [
-          { when: 'Day 0', what: 'Book match 3. We run the rest.' },
-          { when: 'Day 2', what: 'One passion. One community.' },
-          { when: 'Day 6', what: 'Find your game this week' },
-        ], emails: [{ src: '/work/matchday-email/email-find-your-game.jpg', width: 706, height: 1867, title: 'Find your game this week', label: 'Full Third Match email: Find your game this week, with a search bar, filter chips, a night match photo, three feature tiles and the app navigation bar.' }] },
+          { when: 'Day 0', what: 'Two matches in. Here’s who runs your game.' },
+          { when: 'Day 2', what: 'Meet the players from your games' },
+          { when: 'Day 6', what: 'Match 3 is where it clicks' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-third-match-1.jpg', width: 960, height: 3947, title: 'Book match 3. We run the rest.', label: 'Third Match email: book match 3, with a My Matches list showing two played, and an introduction to the Match Manager who runs every game.' },
+          { src: '/work/matchday-email/email-third-match-2.jpg', width: 960, height: 7618, title: 'One passion. One community.', label: 'Third Match email: one passion, one community, with group chat links for each city, the Match Manager and a team photo.' },
+          { src: '/work/matchday-email/email-third-match-3.jpg', width: 960, height: 2459, title: 'Find your game this week', label: 'Third Match email: find your game this week, with a search bar, filter chips, a match photo and three feature tiles.' },
+        ] },
         { moment: 'Skips a week', flow: 'Weekly reminder', status: 'live', trigger: 'Booked in the last two weeks, but not in the last week.', steps: [
-          { when: 'Mon to Wed, 2:30 PM', what: 'A nudge to book this week’s game, timed for when bookings peak' },
-          { when: 'Next send window', what: 'A second reminder to grab a spot' },
-        ], stats: [{ value: '4.7%', label: 'booked again' }, { value: '8,876', label: 'emails delivered' }] },
+          { when: 'Mon to Wed, 2:30 PM', what: 'You missed MatchDay last week' },
+          { when: 'Next send window', what: 'Get off the bench' },
+        ], stats: [{ value: '4.7%', label: 'booked again' }, { value: '8,876', label: 'emails delivered' }],
+        emails: [
+          { src: '/work/matchday-email/email-weekly-1.jpg', width: 960, height: 2678, title: 'Last week you missed MatchDay', label: 'Weekly reminder email: last week you missed MatchDay, with MatchDay gear on a locker room bench, a book your next match button and a follow us on social block.' },
+          { src: '/work/matchday-email/email-weekly-2.jpg', width: 960, height: 3429, title: 'No worries. Let’s fix that.', label: 'Weekly reminder email: last week you showed up, you missed MatchDay, no worries, with a book a match button and a block on watching your clips with Veo.' },
+        ] },
         { moment: 'Plays often', flow: 'Membership', status: 'live', trigger: 'Plays five matches in a month.', steps: [
           { when: 'Day 0', what: 'Play unlimited for one monthly rate' },
           { when: 'Day 3', what: 'We did the math on your matches' },
-          { when: 'Day 7', what: 'Join MatchDay SC' },
+          { when: 'Day 7', what: 'You play like a member. Make it official.' },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-membership-1.jpg', width: 960, height: 4850, title: 'Stop paying per match', label: 'Membership email: stop paying per match, with a team photo, a join button and a list of MatchDay SC membership perks.' },
+          { src: '/work/matchday-email/email-membership-2.jpg', width: 960, height: 5106, title: 'We did the math for you', label: 'Membership email: we did the math for you, stop paying for every single match, with an upgrade button and the membership perks.' },
+          { src: '/work/matchday-email/email-membership-3.jpg', width: 960, height: 3621, title: 'You play enough to go unlimited', label: 'Membership email: you play enough to go unlimited, with stat tiles for matches last month, membership perks and a go unlimited button.' },
         ] },
         { moment: 'Goes quiet', flow: 'Win-back', status: 'live', trigger: 'No match in 30 days.', steps: [
           { when: 'Day 30', what: 'Your spot on the pitch is still here' },
           { when: 'Day 45', what: '50% off your next MatchDay match, code COMEBACK' },
-        ], emails: [{ src: '/work/matchday-email/email-comeback.jpg', width: 706, height: 2234, title: 'Comeback', label: 'Full win-back email: Comeback, the pitch is calling, with the 50% off COMEBACK code, a match ball in the net and the app navigation bar.' }] },
+        ],
+        emails: [
+          { src: '/work/matchday-email/email-winback-1.jpg', width: 960, height: 2685, title: 'Never stop playing', label: 'Win-back email: it has been a minute, never stop playing, with a player lacing up, a find a match button and a back with the crew photo.' },
+          { src: '/work/matchday-email/email-winback-2.jpg', width: 960, height: 2989, title: 'Comeback', label: 'Win-back email: comeback, the pitch is calling, with the 50% off COMEBACK code, a match ball in the net and the app navigation bar.' },
+        ] },
       ] },
       text('sent when people book.', 'The weekly flow only sent Monday to Wednesday at 2:30 PM Central, because that was when MatchDay saw the most bookings and app activity. The email landed right as players were planning their week.'),
-      text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opened the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
-      text('a cleaner list every month.', 'Before each monthly renewal we ran MatchDay’s 60-day rule: profiles with no opens, clicks, site visits, registrations or bookings in 60 days were suppressed from email, while their SMS consent was kept. The list stayed engaged, deliverability stayed healthy and MatchDay only paid for profiles that were still playing.'),
+      text('one design system, sixteen emails.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself. Instead of designing each email from scratch, we built a set of reusable pieces from the app’s own interface: the notification card, stat tiles for matches played, a My Matches list, perk cards, offer blocks and the app’s navigation bar. Every email is assembled from the same parts, so the whole program feels like one product and new emails are quick to build.'),
+      { type: 'mediaGrid', items: [
+        image('matchday-email', 'ds-app-header.jpg', 'Email component: the app header, with a Welcome, Alex greeting, a notification card and stat tiles for matches played.', 'landscape'),
+        image('matchday-email', 'ds-my-matches.jpg', 'Email component: a My Matches list with two played matches, a third not yet booked and a book match 3 button.', 'landscape'),
+        image('matchday-email', 'ds-perks.jpg', 'Email component: a membership perks card with four perks and a go unlimited button.', 'landscape'),
+        image('matchday-email', 'ds-comeback-code.jpg', 'Email component: an offer block with the COMEBACK code for 50% off the next match.', 'landscape'),
+      ] },
+      { type: 'process', title: 'tested before it shipped.', steps: [
+        { title: 'dark mode', body: 'We checked every design in dark mode on iPhone Gmail before it went live, so the app look held up in the inbox.' },
+        { title: 'straight into the app', body: 'Every button, card and image is a deep link that opens the MatchDay app on the right screen, with a fallback to the app store for anyone who has not installed it.' },
+        { title: 'personal, with a fallback', body: 'Greetings and subject lines use the player’s first name, and read naturally when a profile has no name on file.' },
+      ] },
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     note: 'Klaviyo attributes a booking to an email when the player opened or clicked it within its attribution window, so some of these bookings would have happened anyway. Treat them as influence, not incremental lift.',
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
@@ -662,6 +711,12 @@ export const projects: Project[] = [
     disciplines: ['Marketing'], services: ['Email marketing', 'Klaviyo flows', 'Deliverability', 'Email design'], period: 'July to November 2026',
     heroMedia: image('patent-earth-email', 'hero-dad.jpg', 'Patent Earth gift guide email: For the dad who has everything, with camera, screwdriver and golf club patent prints and a he doesn’t have this one sticker.', 'tall'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'About 9,000 subscribers had not heard from the brand in a long time, Klaviyo was reporting $0 for every flow, and only 4.5% of Gmail mail was opened.' },
+        { label: 'Goal', body: 'Wake the list without hurting deliverability, fix the reporting and build flows that sell.' },
+        { label: 'Solution', body: 'Engaged-only sending, a sunset flow, tracking fixes, welcome and checkout flows and a holiday gift-guide series.' },
+        { label: 'Results', body: 'Open rate up from 18.2% to 35.4%, and $5.53 per welcome email recipient against Klaviyo’s $2.65 average.' },
+      ] },
       { type: 'text', title: 'the headline numbers.', body: ['From the first send to a dormant list in August to the holiday run in November.'], stats: [
         { value: '$5.53', label: 'Revenue per welcome email recipient, against Klaviyo’s $2.65 average' },
         { value: '$6.40', label: 'Revenue per abandoned checkout recipient, against a $3.65 average' },
@@ -814,11 +869,18 @@ export const projects: Project[] = [
     disciplines: ['Packaging'], services: ['Packaging redesign', 'Packaging architecture', 'SKU rollout', 'Production artwork', '3D mockups'], period: '2025',
     heroMedia: image('hiking-pony', 'packaging-range.jpg', 'Front-and-back Hiking Pony coffee pouches in Latte, Mocha, and Sweet Cream flavors.'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'Hiking Pony’s identity lived on single-serve sachets and had to move into a larger retail format without losing its outdoor character or its functional message.' },
+        { label: 'Goal', body: 'A packaging system that scales across flavors, formats and pack sizes, and reads as one family on the shelf.' },
+        { label: 'Solution', body: 'A repeatable pack architecture for sachets and 10-serving pouches, with a top-of-pack benefit line and flavor-led color for each SKU.' },
+        { label: 'Results', body: 'Four flavors rolled out across single-serve and multi-pack formats, with production-ready artwork and 3D mockups.' },
+      ] },
       text('one system, built to scale.', 'Hiking Pony needed to carry its existing identity from single-serve sachets into a larger retail format without losing the brand’s outdoor character or functional message. We translated the system into 10-serving pouches with a repeatable architecture for changing flavor names, product weights, and serving details.'),
       media('hiking-pony', 'sweet-cream-packaging.jpg', 'Front and back of the berry Sweet Cream collagen coffee pouch.'),
       text('make the function easy to find.', 'A clear top-of-pack line brings collagen, protein, MCTs, and preservative-free messaging into immediate view. The front balances the Hiking Pony mark, flavor, product format, origin details, and preparation cue, while the back organizes the brand story, directions, nutrition panel, ingredients, dietary badges, and QR touchpoint.'),
       media('hiking-pony', 'singles-board.jpg', 'Final front and back artwork for the Latte, Mocha and Sweet Cream single-serve sachets.'),
       text('four flavors, one architecture.', 'The framework was prepared across Latte, Mocha, Sweet Cream, and Peppermint Mocha. Shared placement and typography make the range recognizable as one family, while flavor-led color gives each SKU a distinct shelf presence. The rollout included single-serve and multi-pack layouts, production-ready mechanical artwork, and 3D product mockups.'),
+      { type: 'quote', body: 'They are quick to make adjustments based on feedback, pivot when needed, and are not afraid to make recommendations and tweaks that we had not considered.', name: 'Nicole Pinedo', role: 'Co-founder, Hiking Pony' },
     ],
     links: [{ label: 'see the product photography', href: '/work/hiking-pony-photography' }],
   }),
@@ -863,6 +925,12 @@ export const projects: Project[] = [
     disciplines: ['Web'], services: ['Shopify development', 'Conversion design', 'Checkout design'], period: '2025 to 2026',
     heroMedia: image('cellinkey-website', 'home-hero.jpg', 'The CellinKey homepage: a model video behind the headline Radiance Redefined, with a draggable before and after slider on the right.'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'Skincare buyers want proof before they buy, and a five-step routine is a lot to assemble product by product.' },
+        { label: 'Goal', body: 'Show real results up front and turn the full routine into one decision.' },
+        { label: 'Solution', body: 'A Shopify storefront with a before and after slider in the hero, a one-click complete system and a checkout styled to match the brand.' },
+        { label: 'Results', body: 'A store that leads with proof, sells the whole routine in one click and stays on brand through checkout, with shoppable TikTok and an ingredient glossary further down.' },
+      ] },
       text('show the result before the pitch.', 'Skincare buyers want proof. The homepage opens on a model video with a draggable before and after slider built into the hero, so a visitor can see real skin results without scrolling. A full results gallery follows, with its own slider on every pair.'),
       media('cellinkey-website', 'results-slider.jpg', 'The Real Results gallery: a draggable before and after slider comparing skin texture.'),
       text('one decision, not five.', 'CellinKey sells a five-step routine. Instead of asking people to build it product by product, the homepage explains the system and what sets it apart, then offers the whole routine with one button and the savings next to it.'),
@@ -871,6 +939,7 @@ export const projects: Project[] = [
       media('cellinkey-website', 'cart.jpg', 'The CellinKey cart with the 5-Step System, estimated total, Check out and Google Pay buttons.'),
       media('cellinkey-website', 'checkout.jpg', 'The branded CellinKey checkout: express checkout, contact and delivery on navy, the order summary on the right.'),
       text('more reasons to stay.', 'Further down the store we added a shoppable TikTok carousel that adds products to the cart from the video itself, an ingredient glossary that breaks each formula into tappable ingredient tags, and clear shipping information for the United States and Latin America.'),
+      { type: 'quote', body: 'They transformed our online presence in an instant, crafting a sleek user-friendly website that looks professional and sophisticated.', name: 'Merlee Walker', role: 'President, CellinKey' },
     ],
     links: [{ label: 'visit the website', href: 'https://cellinkeyskincare.com/' }, { label: 'see the CellinKey photography', href: '/work/cellinkey' }],
   }),
@@ -882,8 +951,15 @@ export const projects: Project[] = [
     disciplines: ['Production'], services: ['Founder film', 'Interview direction', 'Editing'],
     heroMedia: image('founder-films', 'wagner-wealth.jpg', 'Still from the Wagner Wealth Management founder film.'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'Wealth management runs on trust, and a new practice has to earn it before the first meeting.' },
+        { label: 'Goal', body: 'Let prospective clients meet the founder and hear how the practice works before they ever book a call.' },
+        { label: 'Solution', body: 'A founder film with directed interview and editing, finished with the monogram and colors from the identity we designed.' },
+        { label: 'Results', body: 'A film that sits alongside the identity and website, so prospects get the same voice wherever they find the practice.' },
+      ] },
       { type: 'video', title: 'in his own words.', body: ['Wealth management runs on trust, and trust starts with a person. We put the founder in front of the camera, let him explain the practice in his own words, and finished the film with the Wagner monogram and colors from the identity we designed.'], driveId: '1nZrkLPwR09TKEjQ07b20RwFeM-ltP-EO', label: 'Wagner Wealth Management founder film' },
       text('one story, every touchpoint.', 'The film sits alongside the identity and website we made for the practice, so a prospective client gets the same voice whether they are reading the site or watching the founder.'),
+      { type: 'quote', body: 'They really take the time to understand your vision and bring it to life.', name: 'Blake Wagner', role: 'CEO, Wagner Wealth Management' },
     ],
     links: [{ label: 'see the Wagner identity and website', href: '/work/wagner-wealth' }],
   }),
@@ -1019,6 +1095,12 @@ export const projects: Project[] = [
     disciplines: ['Growth', 'Web'], services: ['Local SEO', 'Service page strategy', 'Website content'], period: 'April to October 2026',
     heroMedia: image('reclaim-physical-therapy', 'web-reclaim.jpg', 'Reclaim Physical Therapy homepage.'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'The clinic’s site earned a few hundred Google impressions a month. From April to June 2026 it recorded 21 Google clicks and seven contact form submissions.' },
+        { label: 'Goal', body: 'Get found by people in Austin searching for physical therapy, on Google and in AI tools.' },
+        { label: 'Solution', body: 'About twelve new pages in July 2026: a services hub, a page for each core service and pages that answer the questions patients ask before they book.' },
+        { label: 'Results', body: '6.9 times the Google impressions and 2.9 times the contact form submissions, August to October against April to June.' },
+      ] },
       text('the starting point.', 'Reclaim is a one-on-one physical therapy clinic in Austin. Before the work began, its Squarespace site earned a few hundred Google impressions a month and a handful of clicks. From April to June 2026 the site recorded 21 Google clicks and seven contact form submissions.'),
       text('give every search a page.', 'We started on June 22, 2026. Over July 29 to 31 we published about twelve new pages: a services hub for physical therapy in Austin, a page for each core service, and pages that answer the questions patients ask before they book. Each page names the clinic, the service and Austin in plain language, so both Google and AI tools can tell what Reclaim does and where.'),
       { type: 'text', title: 'what the numbers show.', body: ['August to October 2026 compared with April to June 2026:', 'From January 1 to November 6, Google clicks reached 190 in 2026, compared with 17 over the same dates in 2025.'], stats: [
@@ -1028,6 +1110,7 @@ export const projects: Project[] = [
         { value: '2.9x', accessibleValue: '2.9 times', label: 'Contact form submissions, 7 to 20' },
       ], source: 'Google Search Console and Squarespace Analytics for reclaimphysicaltherapy.com, pulled November 6, 2026.' },
       text('keep the result in proportion.', 'Website visits and form submissions count all sources, not only search, and average Google position moved modestly. Impressions and clicks describe visibility. They are not booked patients or revenue.'),
+      { type: 'quote', body: 'I needed help getting my SEO going, tracked and attracting the right customers. That, plus the insights and recommendations I received from Deniz, have helped me gain new wonderful clients!', name: 'Basimma Hammonds', role: 'Founder, Reclaim Physical Therapy' },
     ],
     links: [{ label: 'get a free AI visibility check', href: '/ai-visibility-check' }],
   }),

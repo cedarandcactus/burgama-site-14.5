@@ -87,6 +87,7 @@ export function ProjectModules({ modules, slug }: { modules: ContentModule[]; sl
         <iframe src={module.vimeoId ? `https://player.vimeo.com/video/${module.vimeoId}?dnt=1&title=0&byline=0&portrait=0` : module.driveId ? `https://drive.google.com/file/d/${module.driveId}/preview` : `https://www.instagram.com/reel/${module.instagramId}/embed/`} title={module.label} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
       </div>
     </>}
+    {module?.type === 'brief' && <dl className="cs-brief" data-cs-reveal="body">{module.items.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.body}</dd></div>)}</dl>}
     {module?.type === 'process' && <ol className="cs-process">{module.steps.map(step => <li key={step.title}><h3>{sentenceCase(step.title)}</h3><p>{step.body}</p></li>)}</ol>}
     <MediaLayouts items={items.map(item => withCaption(item, slug))} />
     {module?.type === 'text' && module.stats && <StatRow stats={module.stats} source={module.source} />}
