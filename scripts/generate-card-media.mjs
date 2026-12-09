@@ -10,7 +10,7 @@ const sources = {
   '10-pillar-productions': '/work/10-pillar-productions/web-10-pillar.jpg',
   'hush-hush-tan-social': '/work/hush-hush-tan/card-feed.jpg',
   smoothsailing: '/work/smoothsailing/card-home.jpg',
-  'clement-local-search': '/work/clement-senior-solutions/card-round-rock.jpg',
+  'clement-local-search': '/work/clement-senior-solutions/web-clement.jpg',
   go2bites: '/work/go2bites/a153.jpg',
   cellinkey: '/work/cellinkey/a073.jpg',
   'hiking-pony': '/work/hiking-pony/photo-trio-latte.jpg',

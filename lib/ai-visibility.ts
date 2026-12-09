@@ -68,13 +68,13 @@ export const steps = [
   Every figure here is traceable:
   - Reclaim: Search Console data via Squarespace Analytics, in the
     "Reclaim PT SEO Metrics (Monthly)" sheet (Apr to Jun vs Aug to Oct 2026).
-  - Clement: Google Search Console, Jul to Sep 2025 vs Jul to Sep 2026 (same
-    figures as the Clement local search case study).
+  - Clement: Google search results checked December 2026 (same claim as the
+    Clement local search case study). Kept to the ranking only at the client's request.
   - MatchDay: Meta Ads Manager, October 2026 (855 signups, 1,759 installs).
 */
 export const results = [
   { client: 'Reclaim Physical Therapy', href: '/work/reclaim-local-search', figure: '6.9×', label: 'more Google impressions', detail: 'Austin physical therapy clinic, April to June vs August to October 2026. Contact form submissions rose from 7 to 20 over the same periods.' },
-  { client: 'Clement Senior Solutions', href: '/work/clement-local-search', figure: '42 → 21', label: 'average Google position', detail: 'Austin senior placement advisor, July to September 2025 vs 2026. “Placement agencies for seniors” now averages position 4.1.' },
+  { client: 'Clement Senior Solutions', href: '/work/clement-local-search', figure: '#1', label: 'Google result for senior placement in Austin', detail: 'Austin senior placement advisor, Google results in December 2026.' },
   { client: 'MatchDay', href: '/work/matchday', figure: '$6.76', label: 'per app signup', detail: 'Pickup soccer app, Meta ads in October 2026: 855 signups, with 49% of installs completing signup.' },
 ] as const
 
