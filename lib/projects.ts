@@ -1106,6 +1106,7 @@ export const projects: Project[] = [
         { value: '2,100', label: 'Google impressions in 28 days' },
       ], source: 'Google search results checked December 7, 2026, location set to Austin. Google Search Console for clementseniorsolutions.com, 28 days to November 22, 2026. The November 2025 baseline is an SEO tool snapshot.' },
       text('keep the result in proportion.', 'Ranking first describes visibility, not enquiries or placements. Those 2,100 impressions turned into 17 clicks, which is an early stage. The next lever is reviews: she has 8 Google reviews, while the largest national franchise in the market has more than 100, and that gap shapes which names AI tools recommend. Building reviews and matching her listings across Apple Maps, Bing and Yelp come next.'),
+      { type: 'quote', body: 'They quickly learned my industry, created business pages for me on Instagram and Facebook, and dove in to providing relevant content on those pages and on LinkedIn.', name: 'Donna Clement', role: 'Founder & CEO, Clement Senior Solutions' },
     ],
     links: [{ label: 'get a free AI visibility check', href: '/ai-visibility-check' }],
   }),
