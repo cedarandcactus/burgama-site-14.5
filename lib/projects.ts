@@ -676,7 +676,6 @@ export const projects: Project[] = [
       ] },
       text('sent when people book.', 'The weekly flow only sent Monday to Wednesday at 2:30 PM Central, because that was when MatchDay saw the most bookings and app activity. The email landed right as players were planning their week.'),
       text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opened the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
-      text('a cleaner list every month.', 'Before each monthly renewal we ran MatchDay’s 60-day rule: profiles with no opens, clicks, site visits, registrations or bookings in 60 days were suppressed from email, while their SMS consent was kept. The list stayed engaged, deliverability stayed healthy and MatchDay only paid for profiles that were still playing.'),
     ],
     note: 'Klaviyo attributes a booking to an email when the player opened or clicked it within its attribution window, so some of these bookings would have happened anyway. Treat them as influence, not incremental lift.',
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
