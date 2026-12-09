@@ -28,6 +28,7 @@ export type ContentModule =
   | { type: 'mediaSplit'; split: '60/40' | '40/60'; title: string; body: string[]; item: MediaItem }
   | { type: 'mediaGrid'; items: MediaItem[] }
   | { type: 'quote'; body: string; name?: string; role?: string }
+  | { type: 'brief'; items: { label: 'Challenge' | 'Goal' | 'Solution' | 'Results'; body: string }[] }
   | { type: 'process'; title: string; steps: { title: string; body: string }[] }
   | { type: 'video'; title?: string; body?: string[]; vimeoId?: string; driveId?: string; instagramId?: string; label: string; aspect?: number }
   | { type: 'journey'; title: string; body?: string[]; stages: JourneyStage[] }
@@ -175,6 +176,10 @@ const imageDimensions: Record<string, readonly [width: number, height: number]> 
   'avro/topdown-drinks.jpg': [2000, 2482],
   'patent-earth-email/hero-dad.jpg': [875, 1180],
   'matchday-email/hero-find-your-game.jpg': [875, 1136],
+  'matchday-email/ds-app-header.jpg': [1200, 818],
+  'matchday-email/ds-my-matches.jpg': [1200, 866],
+  'matchday-email/ds-perks.jpg': [1200, 802],
+  'matchday-email/ds-comeback-code.jpg': [1200, 630],
   'founder-films/wagner-wealth.jpg': [1237, 696],
   'founder-films/hiking-pony.jpg': [1237, 696],
   'founder-films/cold-cycle.jpg': [376, 629],
@@ -609,6 +614,12 @@ export const projects: Project[] = [
     disciplines: ['Marketing'], services: ['Email marketing', 'Klaviyo flows', 'HTML email design'], period: 'August to November 2026',
     heroMedia: image('matchday-email', 'hero-find-your-game.jpg', 'MatchDay email: Find your game this week, with a search bar, date, field, time range and team size chips, and a night match photo.', 'tall'),
     contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'MatchDay earns when players keep coming back, but every new sign-up had to be talked into a first match, then a second and a third, by a small team running games in a growing list of cities.' },
+        { label: 'Goal', body: 'Move every player from sign-up to a regular weekly game, and on to membership, without anyone chasing them by hand.' },
+        { label: 'Solution', body: 'Six Klaviyo flows mapped to the player’s path, with 16 HTML emails built to look and work like the MatchDay app.' },
+        { label: 'Results', body: '1,494 match bookings attributed to the flows from 28,463 emails delivered, August to November 2026.' },
+      ] },
       { type: 'text', title: 'the headline numbers.', body: ['Every live flow, August 7 to November 20, 2026.'], stats: [
         { value: '28,463', label: 'Flow emails delivered' },
         { value: '1,494', label: 'Match bookings attributed to the flows, from 1,050 players' },
@@ -675,7 +686,19 @@ export const projects: Project[] = [
         ] },
       ] },
       text('sent when people book.', 'The weekly flow only sent Monday to Wednesday at 2:30 PM Central, because that was when MatchDay saw the most bookings and app activity. The email landed right as players were planning their week.'),
-      text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opened the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
+      text('one design system, sixteen emails.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself. Instead of designing each email from scratch, we built a set of reusable pieces from the app’s own interface: the notification card, stat tiles for matches played, a My Matches list, perk cards, offer blocks and the app’s navigation bar. Every email is assembled from the same parts, so the whole program feels like one product and new emails are quick to build.'),
+      { type: 'mediaGrid', items: [
+        image('matchday-email', 'ds-app-header.jpg', 'Email component: the app header, with a Welcome, Alex greeting, a notification card and stat tiles for matches played.', 'landscape'),
+        image('matchday-email', 'ds-my-matches.jpg', 'Email component: a My Matches list with two played matches, a third not yet booked and a book match 3 button.', 'landscape'),
+        image('matchday-email', 'ds-perks.jpg', 'Email component: a membership perks card with four perks and a go unlimited button.', 'landscape'),
+        image('matchday-email', 'ds-comeback-code.jpg', 'Email component: an offer block with the COMEBACK code for 50% off the next match.', 'landscape'),
+      ] },
+      { type: 'process', title: 'tested before it shipped.', steps: [
+        { title: 'dark mode', body: 'We checked every design in dark mode on iPhone Gmail before it went live, so the app look held up in the inbox.' },
+        { title: 'straight into the app', body: 'Every button, card and image is a deep link that opens the MatchDay app on the right screen, with a fallback to the app store for anyone who has not installed it.' },
+        { title: 'personal, with a fallback', body: 'Greetings and subject lines use the player’s first name, and read naturally when a profile has no name on file.' },
+      ] },
+      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendano', role: 'MatchDay' },
     ],
     note: 'Klaviyo attributes a booking to an email when the player opened or clicked it within its attribution window, so some of these bookings would have happened anyway. Treat them as influence, not incremental lift.',
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
