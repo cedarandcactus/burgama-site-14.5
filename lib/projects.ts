@@ -777,21 +777,13 @@ export const projects: Project[] = [
     cardImage: '/work/cards/hush-hush-tan-seasonal.webp', cardAlt: 'Hush Hush Tan Spooky Season Glow flyer: let us get tan, witches, 20% off all packages.',
     slug: 'hush-hush-tan-seasonal', title: 'Hush Hush Tan seasonal campaign', client: 'Hush Hush Tan', parentSlug: 'hush-hush-tan', collection: 'case-study',
     tagline: 'One idea, everywhere a client might see it.',
-    summary: 'A Halloween promotion carried through video, email, ads, print and the website for an Austin tanning studio: package sales up 12.9 times in nine days.',
+    summary: 'A Halloween promotion carried through video, email, ads, print and the website for an Austin tanning studio, built on one line and one code.',
     disciplines: ['Marketing', 'Content'], services: ['Campaign planning', 'Email marketing', 'Social and ad creative'], period: 'October 2026',
     heroMedia: image('hush-hush-tan-seasonal', 'studio-flyer.jpg', 'The in-studio flyer: let us get tan, witches, 20% off all packages with code WITCHES20.', 'tall'),
     contentModules: [
-      { type: 'text', title: 'the result.', body: ['Austin studio, October 13 to 21 compared with September 15 to 23, 2026.'], stats: [
-        { value: '12.9x', accessibleValue: '12.9 times', label: 'Package sales, $810 to $10,470 at full price' },
-        { value: '$7,944', label: 'Collected from 31 promo packages in nine days' },
-        { value: '2,022', label: 'Google profile interactions in October, the most since June' },
-        { value: '+74%', accessibleValue: 'up 74 percent', label: 'Profile interactions, October vs August' },
-      ], source: 'Hush Hush Tan Booker sales, and Google Business Profile, pulled November 11, 2026.' },
       text('one line, one code.', 'Spooky Season Glow ran on one idea, “let’s get tan, witches,” and one code, WITCHES20, for 20% off every package. The same line appeared on the studio flyer, the website banner, an email, social posts, ads and texts, so a client heard the same offer however they found it.'),
       media('hush-hush-tan-seasonal', 'email-header.jpg', 'The campaign email header: let us get tan, witches, 20% off.'),
-      text('data that connects.', 'Before the email went out on October 13 we fixed the sync between the studio’s Booker booking system and Klaviyo, so package sales now sit next to email results for every future promotion. The email ran with an A/B subject line test, and the social set mixed static posts, carousels, talking-head videos and a ghost video.'),
-      { type: 'quote', body: 'A clear improvement over the Fourth of July campaign and a big win worth celebrating!', name: 'Liz Thorson', role: 'CMO, Hush Hush Tan' },
-      text('keep the result in proportion.', 'The code ran across email, ads, the website, social and texts, so the sales figures describe the promotion as a whole, not any single channel. Of the $10,470 in package sales, 31 packages used the code.'),
+      text('one offer, every format.', 'The email ran with an A/B subject line test, and the social set mixed static posts, carousels, talking-head videos and a ghost video, all carrying the same line and code.'),
     ],
     links: [{ label: 'watch the Austin promo video', href: 'https://drive.google.com/file/d/1cptpnBYDXo7_735xHGV26m6a4iwimb2s/view' }],
   }),
@@ -996,13 +988,7 @@ export const projects: Project[] = [
       text('carry the new identity forward.', 'The brand was refreshing its identity while social channels still reflected the previous look. The brief was to make the new direction recognizable to existing clients and understandable to new audiences.'),
       pair('hush-hush-tan', ['a111.jpg', 'Before: the previous profile and visual identity.'], ['a109.jpg', 'After: a more coordinated everyday presence.']),
       text('give the identity a rhythm.', 'The publishing mix combined tanning education, seasonal promotions, transformations, and client moments. Platform-specific scheduling and community management supported the calendar.'),
-      { type: 'text', title: 'What the reports show.', body: ['Across Instagram and TikTok, the relaunch period recorded:', 'The TikTok report records 65,634 video views and 938 engagements. Its later end date means the two platform reporting windows are not identical.'], stats: [
-        { value: '172,503', label: 'Instagram views, 121,679 organic and 50,824 paid' },
-        { value: '1,426', label: 'Instagram engagements' },
-        { value: '81', label: 'Instagram net new followers' },
-      ], source: 'Instagram report, June 1 to September 22, 2025, and TikTok report, June 1 to September 30, 2025.' },
     ],
-    note: 'Reported visibility and engagement do not establish booking or revenue uplift. Net follower additions are not total-audience growth.',
   }),
   project({
     cardImage: '/work/cards/clement-local-search.webp', cardAlt: 'Clement Senior Solutions Local SEO setup, website presentation.',
@@ -1048,8 +1034,11 @@ export const projects: Project[] = [
 ]
 
 export const disciplines: Discipline[] = ['Brand', 'Web', 'Photography', 'Marketing', 'Content', 'Production', 'Growth']
+// Held back until the client gives written approval (AVRO's addendum requires
+// approval for each portfolio use).
+const unpublishedSlugs = new Set(['avro', 'avro-website'])
 export const portfolioPublications = [
-  ...projects.map((item, order) => ({ slug: item.slug, collection: item.collection, published: true, order })),
+  ...projects.map((item, order) => ({ slug: item.slug, collection: item.collection, published: !unpublishedSlugs.has(item.slug), order })),
   { slug: 'athletica', collection: 'archive' as const, published: false, order: projects.length },
 ]
 export function getProject(slug: string) {

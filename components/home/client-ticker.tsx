@@ -16,7 +16,6 @@ type ClientLogo = { file: string; name: string; size: [number, number]; format?:
 const logos: ClientLogo[] = [
   { file: 'harvest', name: 'Harvest', size: [5.26, 1.18], href: 'https://www.dateharvest.com/' },
   { file: 'wagner', name: 'Wagner Wealth Management', size: [2.2, 3.24], href: 'https://www.wagnerwealthtx.com/' },
-  { file: 'avro', name: 'AVRO', size: [4.57, 1.39], href: 'https://avrolife.com/' },
   { file: 'cold-cycle', name: 'Cold Cycle Coffee', size: [8, 1.02], href: 'https://www.coldcyclecoffee.com/' },
   { file: 'sidecar', name: 'Sidecar Spirits', size: [4.65, 2.34], href: 'https://sidecarspiritsatx.com/' },
   { file: 'hush-hush-tan-stacked', name: 'Hush Hush Tan', size: [3.63, 3], href: 'https://hushhushtan.com/' },
