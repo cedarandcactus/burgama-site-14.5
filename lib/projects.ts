@@ -404,7 +404,7 @@ export const projects: Project[] = [
     heroMedia: image('clement-senior-solutions', 'web-clement.jpg', 'Clement website presentation.'),
     contentModules: [
       text('make the next step clearer.', 'Donna Clement helps Austin families find senior living. We look after her website, local search and social content, so families who search for help find her and know what to do next.'),
-      text('first in Austin search.', 'She is now the first Google result for senior placement in Austin.'),
+      text('from position nine to first.', 'In November 2025 she sat at position nine on Google. After a year of steady SEO work, she is the first Google result for senior placement in Austin.'),
       { type: 'quote', body: 'They quickly learned my industry, created business pages for me on Instagram and Facebook, and dove in to providing relevant content on those pages and on LinkedIn.', name: 'Donna Clement', role: 'Founder & CEO, Clement Senior Solutions' },
     ],
     links: [{ label: 'see the local search study', href: '/work/clement-local-search' }, { label: 'visit the website', href: 'https://www.clementseniorsolutions.com/' }, { label: 'view selected social content', href: 'https://www.instagram.com/reel/DZ3SSzZp6ku/' }],
@@ -1093,13 +1093,13 @@ export const projects: Project[] = [
   project({
     cardImage: '/work/cards/clement-local-search.webp', cardAlt: 'Clement Senior Solutions, the senior-living guidance website.',
     slug: 'clement-local-search', title: 'Clement Senior Solutions local search', client: 'Clement Senior Solutions', parentSlug: 'clement-senior-solutions', collection: 'case-study',
-    tagline: 'To the top of Austin search.',
-    summary: 'Local search work for an Austin senior placement advisor, now the first Google result for senior placement in Austin.',
-    disciplines: ['Growth', 'Web'], services: ['Local SEO', 'Website', 'Content'],
+    tagline: 'From position nine to the top of Austin search.',
+    summary: 'A year of local SEO for an Austin senior placement advisor, from position nine to the first Google result for senior placement in Austin.',
+    disciplines: ['Growth', 'Web'], services: ['Local SEO', 'Website', 'Content'], period: 'November 2025 to December 2026',
     heroMedia: image('clement-senior-solutions', 'web-clement.jpg', 'Clement website presentation.'),
     contentModules: [
-      text('the starting point.', 'Donna Clement helps Austin families find assisted living and memory care. Families start that search on Google, so that is where she needed to be found.'),
-      text('what we did.', 'We worked on her website and on how her business shows up in local search. The details of the approach stay between us and Donna.'),
+      text('the starting point.', 'Donna Clement helps Austin families find assisted living and memory care. Families start that search on Google, and in November 2025 she sat at position nine for Austin senior advisor searches.'),
+      text('what we did.', 'Over the past year we have run her SEO: keeping the website updated and technically sound, targeting the searches families use when they look for help, and keeping the business details Google shows accurate.'),
       { type: 'text', title: 'where she stands now.', body: ['Google results, December 2026:'], stats: [
         { value: '#1', accessibleValue: 'Number one', label: 'Google result for senior placement in Austin' },
       ], source: 'Google search results, December 2026, location set to Austin.' },
