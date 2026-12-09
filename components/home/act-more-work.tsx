@@ -59,7 +59,7 @@ export function ActMoreWork() {
         <div className="well well--brim">
           <img
             className="well-media"
-            src="/work/hiking-pony/web-hiking-pony.jpg"
+            src="/work/hiking-pony/web-home-hero.jpg"
             alt="The Hiking Pony website and product design"
             loading="lazy"
           />

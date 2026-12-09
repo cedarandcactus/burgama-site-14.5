@@ -29,7 +29,7 @@ const sources = {
   'avro-website': '/work/avro-website/shop-all.jpg',
   'hiking-pony-packaging': '/work/hiking-pony/sweet-cream-packaging.jpg',
   'hiking-pony-photography': '/work/hiking-pony/photo-mocha-styled.jpg',
-  'hiking-pony-website': '/work/hiking-pony/web-hiking-pony.jpg',
+  'hiking-pony-website': '/work/hiking-pony/web-home-hero.jpg',
   wurqly: '/work/wurqly/card-source.webp',
   'sidecar-spirits': '/work/sidecar-spirits/card-source.jpg',
   'wagner-founder-film': '/work/founder-films/wagner-wealth.jpg',
@@ -67,6 +67,7 @@ const backgrounds = {
   'matchday-meta-ads': '#003326',
   'matchday-social': '#003326',
   'matchday-email': '#003326',
+  'hiking-pony-website': '#efe4cf',
 }
 // Where to anchor a crop-to-fill when the centre cuts something off.
 const positions = { 'hiking-pony-founder-film': 'left' }
