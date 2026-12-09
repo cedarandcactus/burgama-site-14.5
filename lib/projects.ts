@@ -372,7 +372,7 @@ export const projects: Project[] = [
         { value: '+2,091', accessibleValue: '2,091 new', label: 'New Instagram followers, 1,519 to 3,610' },
         { value: '13x', accessibleValue: '13 times', label: 'TikTok views in our first five months' },
       ] },
-      text('paid and organic, city by city.', 'We plan, film and run MatchDay’s Meta campaigns market by market, and we run the Instagram and TikTok feeds that show what a MatchDay game actually feels like. Each side has its own case study with the full numbers.'),
+      text('paid and organic, city by city.', 'We planned, filmed and ran MatchDay’s Meta campaigns market by market, and we ran the Instagram and TikTok feeds that showed what a MatchDay game actually feels like. Each side has its own case study with the full numbers.'),
       pair('matchday-meta-ads', ['free-game-code.jpg', 'A MatchDay ad for Atlanta with a free game code.', 'tall'], ['static-testimonial.jpg', 'A MatchDay testimonial static ad.', 'tall']),
     ],
     links: [{ label: 'see local search', href: '/work/matchday-local-seo' }, 
@@ -647,9 +647,9 @@ export const projects: Project[] = [
           { when: 'Day 45', what: '50% off your next MatchDay match, code COMEBACK' },
         ], emails: [{ src: '/work/matchday-email/email-comeback.jpg', width: 706, height: 2234, title: 'Comeback', label: 'Full win-back email: Comeback, the pitch is calling, with the 50% off COMEBACK code, a match ball in the net and the app navigation bar.' }] },
       ] },
-      text('send when people book.', 'The weekly flow only sends Monday to Wednesday at 2:30 PM Central, because that is when MatchDay sees the most bookings and app activity. The email lands right as players are planning their week.'),
-      text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opens the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
-      text('a cleaner list every month.', 'Before each monthly renewal we run MatchDay’s 60-day rule: profiles with no opens, clicks, site visits, registrations or bookings in 60 days are suppressed from email, while their SMS consent is kept. The list stays engaged, deliverability stays healthy and MatchDay only pays for profiles that are still playing.'),
+      text('sent when people book.', 'The weekly flow only sent Monday to Wednesday at 2:30 PM Central, because that was when MatchDay saw the most bookings and app activity. The email landed right as players were planning their week.'),
+      text('emails that look like the app.', 'In November we rebuilt the flows in HTML styled after the MatchDay app itself: a notification card, stat tiles for matches played, a search bar with filter chips, and real match photos. Every button, card and image opened the app, and we tested the designs in dark mode on iPhone Gmail before they went live.'),
+      text('a cleaner list every month.', 'Before each monthly renewal we ran MatchDay’s 60-day rule: profiles with no opens, clicks, site visits, registrations or bookings in 60 days were suppressed from email, while their SMS consent was kept. The list stayed engaged, deliverability stayed healthy and MatchDay only paid for profiles that were still playing.'),
     ],
     note: 'Klaviyo attributes a booking to an email when the player opened or clicked it within its attribution window, so some of these bookings would have happened anyway. Treat them as influence, not incremental lift.',
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
@@ -765,7 +765,7 @@ export const projects: Project[] = [
       text('four pillars, every city.', 'We wrote the content pillars and voice, then built a weekly engine around them: about 60 Instagram posts, 30 TikToks and 35 to 40 stories a month. The mix was community and match content (40%), soccer memes and culture (30%), app features and testimonials (20%), and events and launches (10%). Every market got its own highlight cover and its own posts, from Austin and Houston to Atlanta, St. Louis and Oklahoma City.'),
       text('same volume, 13 times the views.', 'In the five months before us, 107 TikTok posts drew 5,910 views. In our first five months, 115 posts drew 79,576 views and 2,976 engagements, so views per post went from about 55 to about 690. On Instagram we published 258 posts against 40 the period before, and views rose 71% to 576,649.'),
       pair('matchday-social', ['wemby-katy.jpg', 'Instagram reel: Wembanyama plays MatchDay in Katy.', 'tall'], ['okc-launch.jpg', 'TikTok: did you know OKC had pickup like this?', 'tall']),
-      text('growth is speeding up.', 'TikTok views peaked at 55,766 in April 2026, and the most-watched video on the account, a San Antonio highlight, has passed 21,800 views. On Instagram, October 2026 added 299 followers, the best month we have tracked. The audience is the one MatchDay wants: 73% men, 47% aged 25 to 34, with Austin, San Antonio and Houston as the top cities.'),
+      text('growth sped up.', 'TikTok views peaked at 55,766 in April 2026, and the most-watched video on the account, a San Antonio highlight, has passed 21,800 views. On Instagram, October 2026 added 299 followers, the best month we tracked. The audience was the one MatchDay wanted: 73% men, 47% aged 25 to 34, with Austin, San Antonio and Houston as the top cities.'),
       text('keep the result in proportion.', 'Followers, views and engagements describe reach and interest. They are not attributed app registrations or revenue.'),
     ],
     links: [
@@ -777,21 +777,13 @@ export const projects: Project[] = [
     cardImage: '/work/cards/hush-hush-tan-seasonal.webp', cardAlt: 'Hush Hush Tan Spooky Season Glow flyer: let us get tan, witches, 20% off all packages.',
     slug: 'hush-hush-tan-seasonal', title: 'Hush Hush Tan seasonal campaign', client: 'Hush Hush Tan', parentSlug: 'hush-hush-tan', collection: 'case-study',
     tagline: 'One idea, everywhere a client might see it.',
-    summary: 'A Halloween promotion carried through video, email, ads, print and the website for an Austin tanning studio: package sales up 12.9 times in nine days.',
+    summary: 'A Halloween promotion carried through video, email, ads, print and the website for an Austin tanning studio, built on one line and one code.',
     disciplines: ['Marketing', 'Content'], services: ['Campaign planning', 'Email marketing', 'Social and ad creative'], period: 'October 2026',
     heroMedia: image('hush-hush-tan-seasonal', 'studio-flyer.jpg', 'The in-studio flyer: let us get tan, witches, 20% off all packages with code WITCHES20.', 'tall'),
     contentModules: [
-      { type: 'text', title: 'the result.', body: ['Austin studio, October 13 to 21 compared with September 15 to 23, 2026.'], stats: [
-        { value: '12.9x', accessibleValue: '12.9 times', label: 'Package sales, $810 to $10,470 at full price' },
-        { value: '$7,944', label: 'Collected from 31 promo packages in nine days' },
-        { value: '2,022', label: 'Google profile interactions in October, the most since June' },
-        { value: '+74%', accessibleValue: 'up 74 percent', label: 'Profile interactions, October vs August' },
-      ], source: 'Hush Hush Tan Booker sales, and Google Business Profile, pulled November 11, 2026.' },
       text('one line, one code.', 'Spooky Season Glow ran on one idea, “let’s get tan, witches,” and one code, WITCHES20, for 20% off every package. The same line appeared on the studio flyer, the website banner, an email, social posts, ads and texts, so a client heard the same offer however they found it.'),
       media('hush-hush-tan-seasonal', 'email-header.jpg', 'The campaign email header: let us get tan, witches, 20% off.'),
-      text('data that connects.', 'Before the email went out on October 13 we fixed the sync between the studio’s Booker booking system and Klaviyo, so package sales now sit next to email results for every future promotion. The email ran with an A/B subject line test, and the social set mixed static posts, carousels, talking-head videos and a ghost video.'),
-      { type: 'quote', body: 'A clear improvement over the Fourth of July campaign and a big win worth celebrating!', name: 'Liz Thorson', role: 'CMO, Hush Hush Tan' },
-      text('keep the result in proportion.', 'The code ran across email, ads, the website, social and texts, so the sales figures describe the promotion as a whole, not any single channel. Of the $10,470 in package sales, 31 packages used the code.'),
+      text('one offer, every format.', 'The email ran with an A/B subject line test, and the social set mixed static posts, carousels, talking-head videos and a ghost video, all carrying the same line and code.'),
     ],
     links: [{ label: 'watch the Austin promo video', href: 'https://drive.google.com/file/d/1cptpnBYDXo7_735xHGV26m6a4iwimb2s/view' }],
   }),
@@ -982,7 +974,7 @@ export const projects: Project[] = [
     status: 'Source draft · evidence pending', period: 'April 2025 to July 2026',
     contentModules: [
       text('the search problem.', 'The SEO brief identified a gap between the app’s offering and its discoverability for local soccer searches. Dedicated city pages and technical site improvements were intended to make local games easier to find.'),
-      text('give every search a destination.', 'Austin, San Antonio, Houston, and Dallas each received a relevant city destination. The approach connects geographic intent with a page about playing locally, rather than sending every searcher to the same general introduction.'),
+      text('give every search a destination.', 'Austin, San Antonio, Houston, and Dallas each received a relevant city destination. The approach connected geographic intent with a page about playing locally, rather than sending every searcher to the same general introduction.'),
     ],
   }),
   project({
@@ -996,13 +988,7 @@ export const projects: Project[] = [
       text('carry the new identity forward.', 'The brand was refreshing its identity while social channels still reflected the previous look. The brief was to make the new direction recognizable to existing clients and understandable to new audiences.'),
       pair('hush-hush-tan', ['a111.jpg', 'Before: the previous profile and visual identity.'], ['a109.jpg', 'After: a more coordinated everyday presence.']),
       text('give the identity a rhythm.', 'The publishing mix combined tanning education, seasonal promotions, transformations, and client moments. Platform-specific scheduling and community management supported the calendar.'),
-      { type: 'text', title: 'What the reports show.', body: ['Across Instagram and TikTok, the relaunch period recorded:', 'The TikTok report records 65,634 video views and 938 engagements. Its later end date means the two platform reporting windows are not identical.'], stats: [
-        { value: '172,503', label: 'Instagram views, 121,679 organic and 50,824 paid' },
-        { value: '1,426', label: 'Instagram engagements' },
-        { value: '81', label: 'Instagram net new followers' },
-      ], source: 'Instagram report, June 1 to September 22, 2025, and TikTok report, June 1 to September 30, 2025.' },
     ],
-    note: 'Reported visibility and engagement do not establish booking or revenue uplift. Net follower additions are not total-audience growth.',
   }),
   project({
     cardImage: '/work/cards/clement-local-search.webp', cardAlt: 'Clement Senior Solutions Local SEO setup, website presentation.',
@@ -1048,8 +1034,11 @@ export const projects: Project[] = [
 ]
 
 export const disciplines: Discipline[] = ['Brand', 'Web', 'Photography', 'Marketing', 'Content', 'Production', 'Growth']
+// Held back until the client gives written approval (AVRO's addendum requires
+// approval for each portfolio use).
+const unpublishedSlugs = new Set(['avro', 'avro-website'])
 export const portfolioPublications = [
-  ...projects.map((item, order) => ({ slug: item.slug, collection: item.collection, published: true, order })),
+  ...projects.map((item, order) => ({ slug: item.slug, collection: item.collection, published: !unpublishedSlugs.has(item.slug), order })),
   { slug: 'athletica', collection: 'archive' as const, published: false, order: projects.length },
 ]
 export function getProject(slug: string) {

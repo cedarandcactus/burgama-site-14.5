@@ -158,7 +158,7 @@ export const services: Service[] = [
       ['Will I lose my Google rankings in a redesign?', 'No. We keep or redirect every URL from your old site, so you keep the rankings you’ve earned.'],
       ['How many revisions are included?', 'Two rounds of revisions on every deliverable, unless the proposal says otherwise.'],
       ['What does an ecommerce website include?', 'The $2450 ecommerce website is a custom Shopify store: store structure for one-time and subscription purchases, a custom homepage, shop, product, about, contact and FAQ pages, copywriting, three custom rendered images, checkout and payment testing, page speed work, redirects and 30 days of monitoring after launch. Larger catalogs and extra integrations are scoped in the proposal.'],
-      ['Do you build Shopify stores?', 'Yes. Ecommerce websites are built on Shopify. Recent Shopify work includes the AVRO and CellinKey stores.'],
+      ['Do you build Shopify stores?', 'Yes. Ecommerce websites are built on Shopify. Recent Shopify work includes the CellinKey store.'],
       ['How does billing work?', 'Projects are billed half at kickoff and half on delivery.'],
     ],
     closing: { title: 'Tell us about the site you need.', body: 'A discovery call, then a proposal built for your business.' },

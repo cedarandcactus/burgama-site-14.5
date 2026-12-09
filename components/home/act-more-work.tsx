@@ -86,18 +86,18 @@ export function ActMoreWork() {
           </div>
         </Link>
 
-        <Link href="/work/avro" className="pair-item pair-item--minor">
+        <Link href="/work/patent-earth" className="pair-item pair-item--minor">
           <div className="well">
             <img
               className="well-media well-media--logo"
-              src="/client-logos/avro.webp"
-              alt="AVRO wordmark"
+              src="/client-logos/patent-earth.webp"
+              alt="Patent Earth wordmark"
               loading="lazy"
             />
           </div>
           <div className="wcomp-caption">
-            <span className="wcomp-name">AVRO</span>
-            <span className="wcomp-scope">Commercial, UGC, retail content</span>
+            <span className="wcomp-name">Patent Earth</span>
+            <span className="wcomp-scope">Content strategy, social video, email</span>
           </div>
         </Link>
       </div>
