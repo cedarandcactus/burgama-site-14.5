@@ -360,7 +360,7 @@ export const projects: Project[] = [
     links: [{ label: 'see the website and checkout', href: '/work/cellinkey-website' }, { label: 'visit the website', href: 'https://www.cellinkeyskincare.com/' }],
   }),
   project({
-    cardImage: '/work/cards/matchday.webp', cardAlt: 'Two players in red and green bibs contest the ball during a MatchDay pickup game.',
+    cardImage: '/work/cards/matchday.webp', cardAlt: 'Green MatchDay grip socks with the M crest, worn with green cleats on turf.',
     slug: 'matchday', title: 'MatchDay', collection: 'featured', tagline: 'Filling pickup games across eight cities.',
     summary: 'Paid social and organic content for a pickup soccer app: 3,458 app installs at $3.34 each, and 2,577 new followers across Instagram and TikTok.',
     disciplines: ['Marketing', 'Content', 'Growth', 'Photography'], services: ['Meta Ads', 'Social media management', 'Content creation', 'SEO'],

@@ -17,7 +17,7 @@ const sources = {
   'matchday-email': '/work/matchday-email/hero-find-your-game.jpg',
   ollivate: '/work/ollivate/ad-vertical-ce-app.jpg',
   cloon: '/client-logos/cloon.png',
-  matchday: '/work/matchday/card-match.jpg',
+  matchday: '/work/matchday/card-merch.jpg',
   'matchday-local-seo': '/work/matchday-local-seo/web-austin.jpg',
   'matchday-meta-ads': '/work/matchday-meta-ads/free-game-code.jpg',
   'hush-hush-tan-seasonal': '/work/hush-hush-tan-seasonal/email-header.jpg',
