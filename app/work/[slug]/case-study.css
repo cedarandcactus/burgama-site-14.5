@@ -173,7 +173,7 @@
 .cs-journey__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .cs-journey__chips button { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; font-size: var(--cs-small); cursor: pointer; }
 .cs-journey__chips button[aria-pressed='true'] { background: var(--cs-periwinkle); color: var(--cs-midnight); border-color: var(--cs-periwinkle); }
-.cs-journey__inbox { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.cs-journey__inbox { overflow: hidden; border-radius: 14px; background: var(--palette-powder); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 .cs-journey__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #eceff4; color: #39424e; font-size: .8125rem; }
 .cs-journey__bar span { width: 10px; height: 10px; border-radius: 999px; background: #c7ccd4; }
 .cs-journey__bar em { margin-left: 8px; font-style: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

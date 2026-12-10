@@ -556,6 +556,10 @@ export const ideas: IdeaPost[] = [
   },
 ]
 
+export function getResearchIndexIdeas() {
+  return [...ideas].sort((a, b) => Number(b.issue) - Number(a.issue))
+}
+
 export function getIdea(slug: string) {
   return ideas.find((idea) => idea.slug === slug)
 }

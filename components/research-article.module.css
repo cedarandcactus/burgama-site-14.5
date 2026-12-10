@@ -13,7 +13,7 @@
 .articleBody > p { margin: 0 0 1.5em; font-size: var(--type-lead-size); font-weight: var(--type-lead-weight); line-height: var(--type-lead-leading); }
 .internalLink { gap: 12px; margin-top: 12px; }
 .inlineArrow { width: 24px; height: 24px; flex: none; }
-.sources { margin-top: 56px; color: color-mix(in srgb, var(--palette-navy) 68%, var(--palette-blue-slate)); text-align: center; }
+.sources { margin-top: var(--section-heading-gap); padding: var(--card-padding); border-radius: var(--card-radius); color: var(--palette-navy); background: var(--palette-powder-deep); text-align: center; }
 .sources summary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; margin-inline: auto; padding-block: 10px; list-style: none; font-size: 16px; font-weight: 500; line-height: 1.5; cursor: pointer; }
 .sources summary::-webkit-details-marker { display: none; }
 .sources summary::after { content: ''; display: block; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 220ms ease; }

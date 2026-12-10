@@ -13,7 +13,7 @@
 .portfolio-index .portfolio-showcase .project-tile:hover .project-tile-image img { transform: none; }
 .portfolio-index .portfolio-study-grid { gap: 24px; align-items: stretch; }
 .portfolio-index .portfolio-study-reveal { display: flex; min-width: 0; }
-.portfolio-index .portfolio-study { flex: 1; width: 100%; padding: clamp(24px, 3.4vw, 48px); border-radius: 28px; color: var(--palette-navy); background: var(--palette-powder); transition: transform 300ms ease; }
+.portfolio-index .portfolio-study { --action-ink: var(--palette-navy); --action-surface: var(--palette-powder); flex: 1; width: 100%; padding: clamp(24px, 3.4vw, 48px); border-radius: 28px; color: var(--palette-navy); background: var(--palette-powder); transition: transform 300ms ease; }
 .portfolio-index .portfolio-study .archive-categories { gap: 6px; }
 .portfolio-index .portfolio-study .archive-categories span { min-height: 22px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--palette-navy) 18%, transparent); background: transparent; font-size: 12px; font-weight: 500; line-height: 1.2; }
 .portfolio-index .portfolio-study .arrow-capsule { --arrow-width: 64px; --arrow-height: 44px; --arrow-surface: var(--palette-navy); --arrow-ink: var(--palette-powder); align-self: flex-end; margin-top: auto; }
