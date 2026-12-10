@@ -92,6 +92,7 @@ export default function StudioPage() {
         </Reveal>
         <nav className={`studio-actions ${styles.smallActions}`} aria-label="Next steps">
           <ModularButton href="/work">see the work</ModularButton>
+          <ModularButton href="/capabilities">what we do in-house</ModularButton>
           <ModularButton href="#start-a-project">start a project</ModularButton>
         </nav>
         </div>
