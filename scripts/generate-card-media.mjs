@@ -25,6 +25,7 @@ const sources = {
   'matchday-local-seo': '/work/matchday-local-seo/web-austin.jpg',
   'matchday-meta-ads': '/work/matchday-meta-ads/free-game-code.jpg',
   'hush-hush-tan-seasonal': '/work/hush-hush-tan-seasonal/email-header.jpg',
+  'hush-hush-tan-local-search': '/work/hush-hush-tan/gbp-austin.jpg',
   'matchday-social': '/work/matchday-social/profile-now.jpg',
   'avro-website': '/work/avro-website/shop-all.jpg',
   'hiking-pony-packaging': '/work/hiking-pony/sweet-cream-packaging.jpg',
@@ -57,6 +58,7 @@ const coverSlugs = new Set(['hiking-pony-photography', 'wagner-founder-film', 'h
 // Background colour for framed screens and ads, where the automatic pick (the image's own edge colour) is not right.
 const backgrounds = {
   'hush-hush-tan': '#cdc2f1',
+  'hush-hush-tan-local-search': '#cdc2f1',
   'clement-senior-solutions': '#0f3a52',
   'clement-local-search': '#f1e6d2',
   '10-pillar-productions': '#141414',

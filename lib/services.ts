@@ -84,7 +84,7 @@ export const services: Service[] = [
       },
     ],
     workTitle: 'Local search work',
-    work: ['reclaim-local-search', 'clement-local-search', 'matchday-local-seo'],
+    work: ['reclaim-local-search', 'clement-local-search', 'hush-hush-tan-local-search'],
     faq: [
       ['How much does local SEO cost in Austin?', 'The Local Search Starter is $750 one time and is delivered in 30 days. The Local SEO and AI Visibility Foundation is $1500 a month, with a three-month first term and then month to month. Every proposal is custom, so these are reference points.'],
       ['How long does local SEO take?', 'About 90 days to show real movement. Days 1 to 30 cover the audit, Google Business Profile, technical fixes and tracking. Days 30 to 60 cover content, citations and AI search work. Days 60 to 90 bring the first real movement in rankings.'],
