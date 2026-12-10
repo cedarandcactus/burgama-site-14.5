@@ -12,9 +12,14 @@ export type Discipline = {
 export const disciplines: Discipline[] = [
   {
     name: 'Brand identity',
-    body: 'Positioning, logos, identity systems and brand guidelines, plus the everyday graphic design that keeps a brand consistent once it is out in the world.',
+    body: 'Positioning, logos, identity systems and brand guidelines that hold up across packaging, web and social.',
     service: 'brand-identity',
     work: ['wurqly', 'sidecar-spirits', 'harvest-dating'],
+  },
+  {
+    name: 'Graphic design and ad creative',
+    body: 'Flyers, social posts, static and video ads, email graphics and print pieces, designed in your brand and sized for where they will run.',
+    work: ['patent-earth', 'ollivate', 'hush-hush-tan-seasonal'],
   },
   {
     name: 'Packaging design',
@@ -57,6 +62,24 @@ export const disciplines: Discipline[] = [
     service: 'social-media-management',
     work: ['matchday-social', 'hush-hush-tan-social'],
   },
+]
+
+export type Graphic = { file: string; width: number; height: number; label: string; alt: string; project: string }
+
+// Flyers, posts and ads already shown on published case studies.
+export const graphics: Graphic[] = [
+  { file: 'hush-hush-tan-seasonal/studio-flyer', width: 1080, height: 1296, label: 'In-studio flyer, Hush Hush Tan', alt: 'Halloween flyer for Hush Hush Tan: let us get tan, witches, 20% off all packages.', project: 'hush-hush-tan-seasonal' },
+  { file: 'patent-earth/ad-athlete', width: 1080, height: 1350, label: 'Gift guide ad, Patent Earth', alt: 'Patent Earth ad: For the athlete in your life, with sports patent prints.', project: 'patent-earth' },
+  { file: 'ollivate/ad-square-duolingo', width: 1080, height: 1080, label: 'Paid social ad, Ollivate', alt: 'Ollivate ad: Play, learn, earn, with screens from the learning app.', project: 'ollivate' },
+  { file: 'matchday-meta-ads/static-three-reasons', width: 400, height: 500, label: 'Static ad, MatchDay', alt: 'MatchDay ad listing three reasons players book MatchDay.', project: 'matchday-meta-ads' },
+  { file: 'wurqly/social-post-portrait', width: 1080, height: 1350, label: 'Social post, Wurqly', alt: 'Wurqly social post with the wordmark on a cobalt line pattern.', project: 'wurqly' },
+  { file: 'ollivate/ad-vertical-ce-photo', width: 1080, height: 1920, label: 'Story ad, Ollivate', alt: 'Ollivate vertical ad: Earn AANA-approved CE credits for free.', project: 'ollivate' },
+  { file: 'patent-earth/ad-dad', width: 1080, height: 1350, label: 'Gift guide ad, Patent Earth', alt: 'Patent Earth ad: For the dad who has everything.', project: 'patent-earth' },
+  { file: 'matchday-meta-ads/static-testimonial', width: 400, height: 500, label: 'Testimonial ad, MatchDay', alt: 'MatchDay ad with a player quote over a pickup game photo.', project: 'matchday-meta-ads' },
+  { file: 'patent-earth/ad-four-ways', width: 1080, height: 1350, label: 'Product ad, Patent Earth', alt: 'Patent Earth ad: Poster, canvas, framed, showing print formats.', project: 'patent-earth' },
+  { file: 'wurqly/social-post-square', width: 1080, height: 1080, label: 'Social post, Wurqly', alt: 'Wurqly square social post in black and cobalt.', project: 'wurqly' },
+  { file: 'patent-earth/ad-numbers', width: 1080, height: 1350, label: 'Proof ad, Patent Earth', alt: 'Patent Earth ad: 60,000 plus prints sold.', project: 'patent-earth' },
+  { file: 'matchday-meta-ads/static-group-chat', width: 400, height: 500, label: 'Static ad, MatchDay', alt: 'MatchDay ad styled as a pickup group chat.', project: 'matchday-meta-ads' },
 ]
 
 export const platformGroups: { label: string; items: string[] }[] = [

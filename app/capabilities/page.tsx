@@ -5,7 +5,7 @@ import { Reveal } from '@/components/reveal'
 import { SiteFooter } from '@/components/site-footer'
 import Link from '@/components/transition-link'
 import { SectionRise } from '@/components/home/section-rise'
-import { disciplines, gearFilms, gearGroups, platformGroups } from '@/lib/capabilities'
+import { disciplines, gearFilms, gearGroups, graphics, platformGroups } from '@/lib/capabilities'
 import { getProject, getPublishedProjects, type Project } from '@/lib/projects'
 import { JsonLd, breadcrumbJsonLd, defaultSocialImage } from '@/lib/seo'
 import styles from './capabilities.module.css'
@@ -132,6 +132,28 @@ export default async function CapabilitiesPage({ searchParams }: { searchParams:
                   {resolve(discipline.work).map(project => <WorkThumb project={project} key={project.slug} />)}
                 </div>
               </Reveal>
+            ))}
+          </ul>
+        </div>
+        <SectionRise surface="blue-slate" direction="left" />
+      </section>
+
+      <section id="graphic-design" className={`studio-band ${styles.band}`} data-surface="blue-slate" aria-labelledby="graphics-title">
+        <div className="studio-width">
+          <Reveal variant="section" className={styles.heading}>
+            <h2 id="graphics-title" className="font-serif">Flyers, posts and ads</h2>
+            <p>The everyday design that keeps a brand showing up. Every piece here was designed by our team and ran for a client.</p>
+          </Reveal>
+          <ul className={styles.graphics}>
+            {graphics.filter(item => published.has(item.project)).map(item => (
+              <li key={item.file}>
+                <Link className={styles.graphic} href={`/work/${item.project}`}>
+                  <span className={styles.graphicImage} style={{ aspectRatio: `${item.width} / ${item.height}` }}>
+                    <img src={`/work/${item.file}-640.webp`} srcSet={`/work/${item.file}-640.webp 640w, /work/${item.file}-960.webp 960w`} sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 300px" alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+                  </span>
+                  <span className={styles.thumbTitle}>{item.label}</span>
+                </Link>
+              </li>
             ))}
           </ul>
         </div>
