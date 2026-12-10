@@ -40,9 +40,9 @@ export const disciplines: Discipline[] = [
   },
   {
     name: 'Local SEO and AI search',
-    body: 'Google Business Profile, site fixes, pages built for the searches that bring customers, and the structure AI answers need to cite you.',
+    body: 'Google Business Profiles set up, cleaned up and kept accurate, plus site fixes, pages for the searches that bring customers, and the structure AI answers need to cite you.',
     service: 'local-seo',
-    work: ['reclaim-local-search', 'clement-local-search', 'matchday-local-seo'],
+    work: ['clement-local-search', 'hush-hush-tan-local-search', 'reclaim-local-search'],
   },
   {
     name: 'Paid ads',
