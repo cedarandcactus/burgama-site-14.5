@@ -65,6 +65,7 @@ export default function ServicesPage() {
           <div className={styles.also}>
             <p>Also:</p>
             <nav className="studio-actions" aria-label="More services">
+              <ModularButton href="/capabilities">capabilities and gear</ModularButton>
               <ModularButton href="/ai-visibility-check">free AI visibility check</ModularButton>
               <ModularButton href="/tiktok-shop">TikTok Shop</ModularButton>
               <ModularButton href="/research/roas-calculator">ROAS calculator</ModularButton>
