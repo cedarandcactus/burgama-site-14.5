@@ -5917,7 +5917,7 @@ html:has(.studio-page), body:has(.studio-page) { background: var(--palette-powde
 .studio-page .studio-actions .pill {
   display: inline-flex; align-items: center; justify-content: center;
   width: auto; max-width: 100%; min-height: 48px; padding: 8px 24px;
-  border: 1px solid transparent; border-radius: 999px;
+  border: 1.5px solid transparent; border-radius: 999px;
   color: var(--studio-surface); background: var(--studio-ink);
   font-family: var(--font-cenura), sans-serif; font-size: 20px; font-weight: 400;
   line-height: 1.15; text-decoration: none; text-transform: lowercase;

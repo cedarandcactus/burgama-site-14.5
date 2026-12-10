@@ -42,8 +42,7 @@
 /* Production gear, matching the printed gear sheet. */
 .gear { display: flex; max-width: 1280px; margin-inline: auto; flex-direction: column; gap: clamp(32px, 4vw, 52px); }
 .gearGroup { display: flex; flex-direction: column; gap: 16px; }
-.gearGroup h3 { display: flex; margin: 0; align-items: center; gap: 16px; color: var(--palette-blue-mid); font-size: 22px; font-weight: var(--type-heading-weight); line-height: 1.2; }
-.gearGroup h3::after { content: ''; height: 1.5px; flex: 1; background: color-mix(in srgb, var(--palette-blue-mid) 30%, transparent); }
+.gearGroup h3 { margin: 0; color: var(--palette-blue-mid); font-size: 22px; font-weight: var(--type-heading-weight); line-height: 1.2; text-align: center; }
 .gearGroup ul { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; }
 .gearItem { display: flex; min-width: 0; padding: 14px 14px 18px; flex-direction: column; gap: 4px; border-radius: 16px; background: #fff; }
 .gearImage { display: block; margin-bottom: 8px; aspect-ratio: 4 / 3; }
@@ -53,6 +52,7 @@
 .gearFoot { display: flex; max-width: 1280px; margin: clamp(32px, 4vw, 56px) auto 0; flex-direction: column; align-items: flex-start; gap: 20px; }
 .gearFoot p { max-width: 52ch; margin: 0; font-size: var(--type-lead-size); font-weight: var(--type-lead-weight); line-height: var(--type-lead-leading); }
 .films { display: flex; max-width: 1280px; margin: clamp(48px, 6vw, 88px) auto 0; flex-direction: column; gap: 24px; }
+.films h3 { text-align: center; }
 
 @media (hover: hover) {
   .thumb:hover .thumbImage img, .graphic:hover .graphicImage img { transform: scale(1.04); }
