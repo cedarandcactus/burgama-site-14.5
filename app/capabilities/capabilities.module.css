@@ -8,22 +8,8 @@
 .strip { display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 1.4vw, 20px); padding-top: clamp(8px, 2vw, 24px); }
 .strip figure { flex: none; width: clamp(150px, 21vw, 340px); margin: 0; overflow: hidden; border-radius: 24px; aspect-ratio: 4 / 5; background: color-mix(in srgb, var(--palette-navy) 12%, transparent); }
 .strip figure:nth-child(even) { margin-top: clamp(20px, 3.4vw, 56px); }
-.strip img, .collage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .strip figure:first-child img { object-position: 62% 0; transform: scale(1.2); transform-origin: 62% 0; }
-
-/* Hero B: one photograph behind the headline. */
-.heroFull :global(.studio-hero) { min-height: min(86svh, 820px); display: flex; flex-direction: column; justify-content: center; }
-.heroFull :global(.studio-hero-inner) { color: var(--palette-soft-white); }
-.heroFullImage { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: brightness(.6); }
-.heroFull :global(.studio-actions .pill) { color: var(--palette-navy); background: var(--palette-soft-white); }
-
-/* Hero C: headline beside a collage. */
-.collage { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: clamp(10px, 1.2vw, 16px); }
-.collage figure { margin: 0; overflow: hidden; border-radius: 24px; background: color-mix(in srgb, var(--palette-navy) 12%, transparent); }
-.collage [data-slot='tall'] { grid-row: 1 / span 2; aspect-ratio: 4 / 5; }
-.collage [data-slot='top'] { aspect-ratio: 1 / 1; margin-top: clamp(20px, 3vw, 48px); }
-.collage [data-slot='top'] img { object-position: 62% 0; transform: scale(1.2); transform-origin: 62% 0; }
-.collage [data-slot='bottom'] { aspect-ratio: 5 / 4; }
 
 /* Disciplines, each beside the work that backs it up. */
 .disciplines { display: flex; max-width: 1280px; margin: 0 auto; padding: 0; flex-direction: column; gap: 12px; list-style: none; }
@@ -91,9 +77,6 @@
 }
 @media (min-width: 900px) {
   .discipline { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; }
-  .heroSplit :global(.studio-hero-inner) { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto auto auto; align-content: center; column-gap: clamp(40px, 5vw, 88px); }
-  .heroSplit :global(.studio-hero-inner) > * { grid-column: 1; }
-  .heroSplit :global(.studio-hero-media) { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 }
 @media (min-width: 1100px) {
   .graphics { columns: 4; }

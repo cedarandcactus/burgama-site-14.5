@@ -31,7 +31,6 @@ const heroImages = {
   packaging: { src: '/capabilities/hero-packaging.webp', alt: 'A hand picking one pack from the Go2Bites range on a dark background.', width: 2000, height: 1500 },
   skincare: { src: '/capabilities/hero-skincare.webp', alt: 'A CellinKey bottle photographed with directional light and stone.', width: 1400, height: 934 },
   merch: { src: '/capabilities/hero-merch.webp', alt: 'MatchDay merch laid out on grass: a cap, tees and crest socks.', width: 1400, height: 962 },
-  pouches: { src: '/capabilities/hero-pouches.webp', alt: 'Three Hiking Pony collagen coffee pouches in a studio.', width: 1179, height: 706 },
 } as const
 
 type HeroImageKey = keyof typeof heroImages
@@ -50,38 +49,19 @@ function HeroStrip() {
   )
 }
 
-function HeroCollage() {
-  return (
-    <div className={styles.collage}>
-      <figure data-slot="tall"><HeroImage name="product" eager /></figure>
-      <figure data-slot="top"><HeroImage name="film" eager /></figure>
-      <figure data-slot="bottom"><HeroImage name="merch" eager /></figure>
-    </div>
-  )
-}
-
-function Hero({ variant }: { variant: string }) {
-  const actions = <><ModularButton href="/work">see the work</ModularButton><ModularButton href="#start-a-project">start a project</ModularButton></>
-
-  if (variant === 'b') {
-    return (
-      <div className={styles.heroFull}>
-        <PageHero variant="centered" wordmark={HERO_TITLE} titleId="capabilities-title" intro={[HERO_INTRO]} actions={actions} backgroundMedia surface="navy" nextSurface="white" panel={<img className={styles.heroFullImage} src={heroImages.packaging.src} alt="" width={heroImages.packaging.width} height={heroImages.packaging.height} decoding="async" />} />
-      </div>
-    )
-  }
-
-  if (variant === 'c') {
-    return (
-      <div className={styles.heroSplit}>
-        <PageHero wordmark={HERO_TITLE} titleId="capabilities-title" intro={[HERO_INTRO]} actions={actions} nextSurface="white" panel={<HeroCollage />} />
-      </div>
-    )
-  }
-
+function Hero() {
   return (
     <div className={styles.heroStrip}>
-      <PageHero variant="centered" wordmark={HERO_TITLE} titleId="capabilities-title" intro={[HERO_INTRO]} actions={actions} nextSurface="white" mediaFullWidth panel={<HeroStrip />} />
+      <PageHero
+        variant="centered"
+        wordmark={HERO_TITLE}
+        titleId="capabilities-title"
+        intro={[HERO_INTRO]}
+        actions={<><ModularButton href="/work">see the work</ModularButton><ModularButton href="#start-a-project">start a project</ModularButton></>}
+        nextSurface="white"
+        mediaFullWidth
+        panel={<HeroStrip />}
+      />
     </div>
   )
 }
@@ -99,8 +79,7 @@ function WorkThumb({ project }: { project: Project }) {
   )
 }
 
-export default async function CapabilitiesPage({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
-  const { hero = 'a' } = await searchParams
+export default function CapabilitiesPage() {
   const published = new Set(getPublishedProjects().map(project => project.slug))
   const resolve = (slugs: string[]) => slugs.filter(slug => published.has(slug)).flatMap(slug => {
     const project = getProject(slug)
@@ -112,7 +91,7 @@ export default async function CapabilitiesPage({ searchParams }: { searchParams:
     <div className="studio-page">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Capabilities', path }])} />
 
-      <Hero variant={hero} />
+      <Hero />
 
       <section className={`studio-band ${styles.band}`} data-surface="white" aria-labelledby="disciplines-title">
         <div className="studio-width">
