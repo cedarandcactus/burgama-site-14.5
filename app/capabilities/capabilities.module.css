@@ -33,10 +33,10 @@
 
 /* Platforms, set large. */
 .platforms { display: flex; max-width: 1280px; margin: 0 auto; flex-direction: column; gap: clamp(40px, 5vw, 72px); }
-.platformGroup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.platformGroup { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .platformGroup dt { font-size: var(--type-body-size); font-weight: 600; line-height: 1.4; }
 .platformGroup dd { margin: 0; }
-.platformGroup ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; gap: 10px; list-style: none; }
+.platformGroup ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; }
 .platformGroup li { padding: .42em .8em .5em; border: 1.5px solid color-mix(in srgb, currentColor 44%, transparent); border-radius: 999px; font-size: clamp(22px, 2.9vw, 40px); font-weight: var(--type-heading-weight); line-height: 1.1; }
 
 /* Production gear, matching the printed gear sheet. */
@@ -72,8 +72,6 @@
   .thumbs[data-wide='true'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gearGroup ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gearFoot { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
-  .platformGroup { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; gap: 32px; }
-  .platformGroup dt { padding-top: .9em; }
 }
 @media (min-width: 900px) {
   .discipline { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; }
