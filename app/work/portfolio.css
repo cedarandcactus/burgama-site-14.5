@@ -113,3 +113,7 @@ body .portfolio .project-tile-image { position: relative; width: 100%; aspect-ra
   .portfolio-filter { min-height: 40px; gap: 6px; padding: 4px 10px; font-size: 16px; }
   .portfolio-filter-count { min-width: 26px; height: 26px; font-size: 13px; }
 }
+
+/* Uniform card sizes on the work index */
+.portfolio-index .portfolio-showcase .project-tile-image img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; object-position: center; }
+.portfolio-index .portfolio-study-grid { grid-auto-rows: 1fr; }
