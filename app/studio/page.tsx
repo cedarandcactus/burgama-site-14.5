@@ -37,11 +37,11 @@ const TEAM = [
     alt: 'Josiah, Design and Direction at Burgama',
   },
   {
-    name: 'Luisa',
-    role: 'Marketing Coordinator Intern',
-    description: 'Luisa brings public relations, advertising, and design together to help brands communicate clearly. She connects the story a business wants to tell with the campaigns and creative that bring it to an audience, keeping messaging and visuals aligned across each touchpoint.',
-    image: '/team/luisa.jpg',
-    alt: 'Luisa, PR, Advertising and Design at Burgama',
+    name: 'Ashar',
+    role: 'Web & UX Support',
+    description: 'Ashar supports our website work, from user experience and page design through the updates a site needs after launch. He looks at how people move through a site and where they get stuck, and helps keep each one clear, fast and easy to use.',
+    image: '/team/ashar.jpg',
+    alt: 'Ashar, Web and UX Support at Burgama',
   },
 ]
 
