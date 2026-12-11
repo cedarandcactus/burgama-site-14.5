@@ -107,8 +107,16 @@ export default function CapabilitiesPage() {
                   <p>{discipline.body}</p>
                   {discipline.service && <Link className={styles.textLink} href={`/services/${discipline.service}`}>What is included and what it costs</Link>}
                 </div>
-                <div className={styles.thumbs} data-count={resolve(discipline.work).length}>
+                <div className={styles.thumbs} data-count={resolve(discipline.work).length + (discipline.concepts?.length ?? 0)}>
                   {resolve(discipline.work).map(project => <WorkThumb project={project} key={project.slug} />)}
+                  {discipline.concepts?.map(concept => (
+                    <div className={styles.thumb} key={concept.image}>
+                      <span className={styles.thumbImage}>
+                        <img src={concept.image} alt={concept.alt} width={concept.width} height={concept.height} loading="lazy" decoding="async" />
+                      </span>
+                      <span className={styles.thumbTitle}>{concept.title}</span>
+                    </div>
+                  ))}
                 </div>
               </Reveal>
             ))}

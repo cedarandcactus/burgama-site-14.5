@@ -55,9 +55,9 @@
 .films h3 { text-align: center; }
 
 @media (hover: hover) {
-  .thumb:hover .thumbImage img, .graphic:hover .graphicImage img { transform: scale(1.04); }
+  a.thumb:hover .thumbImage img, .graphic:hover .graphicImage img { transform: scale(1.04); }
   .graphic:hover .thumbTitle { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-  .thumb:hover .thumbTitle { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  a.thumb:hover .thumbTitle { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .thumbImage img, .graphicImage img { transition: none; }
@@ -69,6 +69,7 @@
 @media (min-width: 700px) {
   .graphics { columns: 3; column-gap: 20px; }
   .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thumbs[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .thumbs[data-wide='true'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gearGroup ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gearFoot { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }

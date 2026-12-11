@@ -7,6 +7,8 @@ export type Discipline = {
   body: string
   service?: string
   work: string[]
+  /** Concept work with no case study page: shown as a thumbnail without a link. */
+  concepts?: { title: string; image: string; alt: string; width: number; height: number }[]
 }
 
 export const disciplines: Discipline[] = [
@@ -26,6 +28,10 @@ export const disciplines: Discipline[] = [
     body: 'Packaging architecture across a product range, production artwork, 3D mockups and print-ready files for your printer.',
     service: 'packaging-design',
     work: ['hiking-pony-packaging', 'go2bites-packaging'],
+    concepts: [
+      { title: 'Skincare bottle concept', image: '/capabilities/concepts/skincare-bottle.webp', alt: 'Concept packaging: an amber pump bottle with a gold M monogram standing on desert rocks under a blue sky.', width: 547, height: 365 },
+      { title: 'Soap bar concept', image: '/capabilities/concepts/soap-bars.webp', alt: 'Concept packaging: three soap bars stamped with a W monogram on a yellow background.', width: 527, height: 352 },
+    ],
   },
   {
     name: 'Websites and online stores',

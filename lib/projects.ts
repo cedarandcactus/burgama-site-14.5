@@ -737,11 +737,17 @@ export const projects: Project[] = [
       text('fix what the reports could not see.', 'Klaviyo was reporting $0 for every flow because it was still counting orders from an old Magento metric. We switched it to BigCommerce, added the tracking snippet for product views, and checked the skipped sends by hand. 38 new subscribers ordered before the second welcome email, while Klaviyo credited only 12, so the popup code was doing more work than any report showed.'),
       text('get back into Gmail.', 'Gmail was about half of all mail and only 4.5% of it was opened, against 26% at Yahoo and 40% at Outlook. We moved every campaign to engaged subscribers, built a sunset flow for roughly 5,270 profiles that had not engaged in 120 days, and mapped the SPF fix for order emails. Within a week, opens nearly doubled and bounces halved.'),
       text('a gift guide for every person on the list.', 'For the holidays we planned a run of gift guides from Veterans Day to Cyber Monday, each one led by the person rather than the discount: the veteran, the musician, the dad who has everything, the trades, the professional. The sale sits in a thin bar under the hero, and every print shown links to its own product page.'),
-      { type: 'journey', title: 'follow a shopper through the program.', body: ['Tap a stage to see what triggers it, the emails in the sequence and, where we have it, the full email.'], stages: [
+      { type: 'journey', title: 'follow a shopper through the program.', body: ['Tap a stage to see what triggers it, the emails in the sequence and the full emails a shopper gets.'], stages: [
         { moment: 'Joins the list', flow: 'Welcome', status: 'live', trigger: 'Signs up through the site popup for a 12% code.', steps: [
           { when: 'Right away', what: 'Your 12% welcome code is inside' },
           { when: 'Emails 2 to 4', what: 'Reminders for anyone who has not ordered yet' },
-        ], stats: [{ value: '$5.53', label: 'revenue per recipient' }, { value: '36.9%', label: 'open rate on email 1' }] },
+        ], stats: [{ value: '$5.53', label: 'revenue per recipient' }, { value: '36.9%', label: 'open rate on email 1' }],
+        emails: [
+          { src: '/work/patent-earth-email/email-welcome-1.jpg', width: 784, height: 1901, title: 'Your 12% welcome code', label: 'Welcome email 1: Here’s 12% off your first piece, with a framed print in a living room, the WELCOME12 code and a shop now button.' },
+          { src: '/work/patent-earth-email/email-welcome-2.jpg', width: 784, height: 2049, title: 'Every piece begins with a story', label: 'Welcome email 2: Every piece begins with a story, explaining where the prints come from, with the WELCOME12 code and a shop the collection button.' },
+          { src: '/work/patent-earth-email/email-welcome-3.jpg', width: 784, height: 2029, title: 'Not sure where to start?', label: 'Welcome email 3: Not sure where to start, with shop by the person links for the golfer, musician, engineer and more, and a 12% reminder.' },
+          { src: '/work/patent-earth-email/email-welcome-4.jpg', width: 784, height: 2172, title: 'Best sellers, 12% off', label: 'Welcome email 4: Shop our best sellers, 12% off, with a five-star customer review and a last chance reminder for the welcome code.' },
+        ] },
         { moment: 'Browses a print', flow: 'Browse abandonment', status: 'mapped', trigger: 'Views a product and leaves without adding it to the cart.', steps: [
           { when: 'Waiting on', what: 'Product-view tracking in the store theme, which we wrote and handed over' },
         ] },
@@ -749,11 +755,21 @@ export const projects: Project[] = [
           { when: 'Email 1', what: 'You left something behind' },
           { when: 'Email 2', what: 'A second reminder' },
           { when: 'Email 3', what: '10% off to finish the order' },
-        ], stats: [{ value: '$6.40', label: 'revenue per recipient' }] },
-        { moment: 'Places an order', flow: 'Post-purchase', status: 'built', trigger: 'Completes an order.', steps: [
+        ], stats: [{ value: '$6.40', label: 'revenue per recipient' }],
+        emails: [
+          { src: '/work/patent-earth-email/email-checkout-1.jpg', width: 784, height: 1899, title: 'You left something behind', label: 'Abandoned checkout email 1: You left something behind, showing the print left in the cart with its name and price and a return to your cart button.' },
+          { src: '/work/patent-earth-email/email-checkout-2.jpg', width: 784, height: 2117, title: 'It’s more than a print', label: 'Abandoned checkout email 2: It’s more than a print, with the print left in the cart, three reasons to buy and a five-star customer review.' },
+          { src: '/work/patent-earth-email/email-checkout-3.jpg', width: 784, height: 1842, title: 'A private 10%', label: 'Abandoned checkout email 3: Ready when you are, with the print left in the cart, a private CART10 code and a complete your order button.' },
+        ] },
+        { moment: 'Places an order', flow: 'Post-purchase', status: 'live', trigger: 'Completes an order.', steps: [
           { when: 'First', what: 'Thank you and a review request. Five stars go to the product’s reviews, one to four stars to a private feedback form' },
           { when: 'Then', what: 'Gift picks matched to what they bought' },
           { when: 'Then', what: 'Shirts and mugs with the same designs' },
+       ],
+        emails: [
+          { src: '/work/patent-earth-email/email-post-purchase-1.jpg', width: 784, height: 2673, title: 'How does it look?', label: 'Post-purchase email 1: How does it look, asking for a star rating, with a write a review button and a tag your wall section.' },
+          { src: '/work/patent-earth-email/email-post-purchase-2.jpg', width: 784, height: 4303, title: 'One for them, too', label: 'Post-purchase email 2: One for them, too, with gift picks by person, links to more categories, a blog link and a tag your wall section.' },
+          { src: '/work/patent-earth-email/email-post-purchase-3.jpg', width: 784, height: 2736, title: 'Wear it', label: 'Post-purchase email 3: Wear it, showing a patent T-shirt, the details for shirts and mugs, and shop T-shirts and shop mugs buttons.' },
         ] },
         { moment: 'Stays engaged', flow: 'Holiday gift guides', status: 'live', trigger: 'Opened or clicked in 90 days, ordered in 180, or joined in 30.', steps: [
           { when: 'Nov 10', what: 'Veterans Day: thank the ones who served' },
@@ -769,11 +785,15 @@ export const projects: Project[] = [
             { src: '/work/patent-earth-email/email-dad.jpg', width: 784, height: 4878, title: 'Dad', label: 'Full dad gift guide email: For the dad who has everything, four prints for his wall, a camera print beside a real camera and the made to order section.' },
             { src: '/work/patent-earth-email/email-trades.jpg', width: 706, height: 4342, title: 'The trades', label: 'Full trades gift guide email: For the one who works with their hands, four tool patents, blueprint prints with real tools and shop by trade links.' },
           ] },
-        { moment: 'Goes quiet', flow: 'Sunset', status: 'built', trigger: 'No opens or clicks in 120 days.', steps: [
+        { moment: 'Goes quiet', flow: 'Sunset', status: 'live', trigger: 'No opens or clicks in 120 days.', steps: [
           { when: 'Day 0', what: 'One more email?' },
           { when: 'Day 7', what: 'Last call.' },
           { when: 'Day 14', what: 'Removed from the list, which keeps Gmail trusting the sends' },
-        ], stats: [{ value: '5,270', label: 'profiles qualified when we built it' }] },
+        ], stats: [{ value: '5,270', label: 'profiles qualified when we built it' }],
+        emails: [
+          { src: '/work/patent-earth-email/email-sunset-1.jpg', width: 784, height: 1925, title: 'One more email?', label: 'Sunset email 1: One more email, a quick check-in with a keep me on the list button and links to what is new.' },
+          { src: '/work/patent-earth-email/email-sunset-2.jpg', width: 784, height: 1842, title: 'Last call', label: 'Sunset email 2: Last call, the final email unless the subscriber taps keep me on the list.' },
+        ] },
       ] },
     ],
     note: 'Revenue per recipient covers orders Klaviyo attributes to an email. Orders placed with the popup code without opening an email are not included, so the welcome figure understates the flow.',
