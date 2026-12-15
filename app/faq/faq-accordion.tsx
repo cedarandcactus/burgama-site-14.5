@@ -6,16 +6,17 @@ import styles from './faq.module.css'
 type FaqAccordionProps = {
   question: string
   children: ReactNode
+  id?: string
 }
 
-export function FaqAccordion({ question, children }: FaqAccordionProps) {
+export function FaqAccordion({ question, children, id: anchorId }: FaqAccordionProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const triggerId = `faq-trigger-${id}`
   const answerId = `faq-answer-${id}`
 
   return (
-    <article className={styles.faqItem} data-open={open}>
+    <article id={anchorId} className={styles.faqItem} data-open={open}>
       <h3 className={styles.faqHeading}>
       <button
         type="button"

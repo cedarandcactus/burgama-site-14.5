@@ -162,9 +162,9 @@
 .review { gap: 8px; }
 .review > div { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--enquiry-fill); }
 .review > div:first-child { padding-top: 12px; }
-.review button, .footerNote button { min-height: 38px; padding: 7px 14px; border: 1px solid var(--enquiry-rule); border-radius: 999px; }
+.review button, .footerNote button { min-height: 38px; padding: 7px 14px; border: 1.5px solid var(--enquiry-rule); border-radius: 999px; }
 .form .copyText { height: 180px; padding: 14px 16px; border-radius: 20px; }
-.back, .continue { min-height: 44px; padding: 9px 17px; border: 1px solid var(--enquiry-ink); border-radius: 999px; font-size: 18px; }
+.back, .continue { min-height: 44px; padding: 9px 17px; border: 1.5px solid var(--enquiry-ink); border-radius: 999px; font-size: 18px; }
 .back { padding-inline: 17px; }
 @media (hover: hover) and (pointer: fine) {
   .companyChoices [data-slot='toggle-group-item']:not([aria-pressed='true']):hover, .form .unsure:not([aria-pressed='true']):hover, .review button:hover, .footerNote button:hover, .back:hover { border-color: var(--enquiry-ink); background: var(--enquiry-fill-strong); opacity: 1; }

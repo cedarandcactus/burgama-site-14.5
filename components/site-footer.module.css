@@ -480,7 +480,7 @@
 }
 
 .address {
-  flex: 1 1 320px;
+  flex: 0 0 auto;
   margin: 0;
   text-align: left;
   color: inherit;
@@ -494,6 +494,7 @@
 
 .addressLine {
   display: block;
+  white-space: nowrap;
 }
 
 .addressLine a {
@@ -628,6 +629,44 @@
 
   .content {
     padding-top: clamp(88px, 7vw, 112px);
+  }
+}
+
+/* Bottom row: two aligned lines. Left: tagline over address. Right: copyright over policy links. */
+@media (min-width: 900px) {
+  .bottomRow {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    line-height: 20px;
+  }
+
+  .bottomLegal {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    text-align: right;
+  }
+
+  .legalLinks {
+    gap: 0 16px;
+  }
+
+  .legalLinks :is(a, button) {
+    min-height: 20px;
+  }
+}
+
+@media (min-width: 451px) and (max-width: 899px) {
+  .bottomLegal {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .legalLinks {
+    justify-content: flex-start;
+    margin-inline-start: 0;
   }
 }
 

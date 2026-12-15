@@ -4,6 +4,8 @@ import { JsonLd, absoluteUrl, breadcrumbJsonLd, defaultSocialImage, siteUrl } fr
 import { CheckForm } from './check-form'
 import { LandingFooter, LandingMark } from './landing-footer'
 import styles from './page.module.css'
+import { FaqAccordion } from '@/app/faq/faq-accordion'
+import faqStyles from '@/app/faq/faq.module.css'
 
 const title = 'Free AI Visibility Check: Does ChatGPT Recommend Your Business? | Burgama'
 const description = `See whether ChatGPT and Google recommend your business, who they suggest instead, and three fixes. Free, in ${turnaround}. From Burgama, an Austin marketing studio.`
@@ -140,14 +142,13 @@ export default function AiVisibilityCheckPage() {
         <p className={styles.note}>Search figures are from Google Search Console and site analytics; ad figures are from Meta Ads Manager. Rankings and impressions are not revenue.</p>
       </section>
 
-      <section className={styles.band} aria-labelledby="faq-title">
+      <section className={`${styles.band} ${styles.questions}`} aria-labelledby="faq-title">
         <h2 id="faq-title" className="font-serif">Questions</h2>
-        <div className={styles.faq}>
+        <div className={`${faqStyles.accordion} ${styles.faq}`}>
           {checkFaq.map(entry => (
-            <details key={entry.id} id={entry.id}>
-              <summary>{entry.question}</summary>
+            <FaqAccordion key={entry.id} id={entry.id} question={entry.question}>
               <p>{entry.answer}</p>
-            </details>
+            </FaqAccordion>
           ))}
         </div>
       </section>

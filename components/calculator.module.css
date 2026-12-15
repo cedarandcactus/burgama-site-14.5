@@ -28,18 +28,27 @@
 .figures dd { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 
 .prose { display: flex; max-width: 760px; margin-inline: auto; flex-direction: column; gap: 20px; }
-.prose h2 { margin: 0; font-size: var(--type-section-compact-size); font-weight: var(--type-heading-weight); line-height: var(--type-section-leading); text-wrap: balance; }
-.prose h3 { margin: 16px 0 0; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); }
+.prose h2 { margin: 0; text-align: center; font-size: var(--type-section-compact-size); font-weight: var(--type-heading-weight); line-height: var(--type-section-leading); text-wrap: balance; }
+.prose h3 { margin: 16px 0 0; text-align: center; font-size: var(--type-card-size); font-weight: var(--type-heading-weight); line-height: var(--type-card-leading); }
 .prose p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); color: inherit; }
 .formula { padding: 16px 20px; border-radius: 14px; background: color-mix(in srgb, currentColor 8%, transparent); font-weight: 600; }
 
 @media (min-width: 900px) {
   .calculator { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; }
-  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+  /* Label, field and help text share rows across the two columns, so a two-line label never pushes its field out of line. */
+  .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; align-content: start; }
+  .field label { align-self: end; margin-bottom: 8px; }
+  .field p { margin: 8px 0 20px; }
   .results { position: sticky; top: calc(var(--header-clearance) + 24px); }
 }
 
 .moreTools { display: flex; max-width: 860px; margin: clamp(48px, 6vw, 72px) auto 0; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .moreTools p { margin: 0; font-size: 14px; line-height: 1.4; color: inherit; opacity: .8; }
 .moreTools ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; gap: 8px 28px; list-style: none; }
-.moreTools a { color: inherit; font-size: var(--type-body-size); line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.moreTools ul { gap: 12px; }
+.moreTools a { display: inline-flex; min-height: 48px; padding: 8px 24px; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; font-size: var(--type-body-size); line-height: 1.2; text-decoration: none; transition: background-color 200ms ease, color 200ms ease; }
+.moreTools a:is(:hover, :focus-visible) { background: var(--palette-powder); color: var(--palette-navy); }
+
+/* Questions use the same animated accordion as the FAQ page. */
+.questions { --faq-ink: var(--palette-navy); --faq-surface: transparent; max-width: 860px; margin-inline: auto; }

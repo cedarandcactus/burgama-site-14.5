@@ -5,6 +5,8 @@ import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { SectionRise } from '@/components/home/section-rise'
+import { FaqAccordion } from '@/app/faq/faq-accordion'
+import faqStyles from '@/app/faq/faq.module.css'
 import { calculatorPath, calculators } from '@/lib/calculators'
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, siteUrl } from '@/lib/seo'
 import services from '@/app/services/services.module.css'
@@ -82,12 +84,11 @@ export function CalculatorPage({ slug, name, description, wordmark, intro, calcu
           <Reveal variant="section" className={services.heading}>
             <h2 id="faq-title" className="font-serif">Questions</h2>
           </Reveal>
-          <div className={services.faq}>
+          <div className={`${faqStyles.accordion} ${styles.questions}`}>
             {faq.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
+              <FaqAccordion key={question} question={question}>
                 <p>{answer}</p>
-              </details>
+              </FaqAccordion>
             ))}
           </div>
         </div>
