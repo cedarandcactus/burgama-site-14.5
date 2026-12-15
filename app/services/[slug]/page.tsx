@@ -10,6 +10,8 @@ import { getProject, type Project } from '@/lib/projects'
 import { getService, services, type ServiceSection, type ServiceSurface } from '@/lib/services'
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, defaultSocialImage, siteUrl } from '@/lib/seo'
 import styles from '../services.module.css'
+import { FaqAccordion } from '@/app/faq/faq-accordion'
+import faqStyles from '@/app/faq/faq.module.css'
 
 const SURFACE_CYCLE: ServiceSurface[] = ['navy', 'blue-slate', 'powder', 'white']
 
@@ -238,12 +240,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Reveal variant="section" className={styles.heading}>
             <h2 id="faq-title" className="font-serif">Questions</h2>
           </Reveal>
-          <div className={styles.faq}>
+          <div className={`${faqStyles.accordion} ${styles.faq}`}>
             {service.faq.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
+              <FaqAccordion key={question} question={question}>
                 <p>{answer}</p>
-              </details>
+              </FaqAccordion>
             ))}
           </div>
         </div>

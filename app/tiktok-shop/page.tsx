@@ -8,6 +8,8 @@ import { SectionRise } from '@/components/home/section-rise'
 import { bookingUrl } from '@/lib/ai-visibility'
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, siteUrl } from '@/lib/seo'
 import styles from './tiktok-shop.module.css'
+import { FaqAccordion } from '@/app/faq/faq-accordion'
+import faqStyles from '@/app/faq/faq.module.css'
 
 const path = '/tiktok-shop'
 const title = 'TikTok Shop Management for Consumer Brands | Burgama'
@@ -175,12 +177,11 @@ export default function TikTokShopPage() {
           <Reveal variant="section" className={styles.heading}>
             <h2 id="faq-title" className="font-serif">Questions</h2>
           </Reveal>
-          <div className={styles.faq}>
+          <div className={`${faqStyles.accordion} ${styles.faq}`}>
             {FAQ.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
+              <FaqAccordion key={question} question={question}>
                 <p>{answer}</p>
-              </details>
+              </FaqAccordion>
             ))}
           </div>
         </div>

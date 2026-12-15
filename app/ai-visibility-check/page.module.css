@@ -246,7 +246,7 @@
 
 /* ---------- FAQ ---------- */
 
-.faq { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+.faq { --faq-ink: currentColor; --faq-surface: transparent; display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
 
 .faq details { padding: 0 24px; border: 1.5px solid color-mix(in srgb, var(--palette-navy) 30%, transparent); border-radius: 28px; }
 
@@ -344,3 +344,7 @@
   .sampleTable { font-size: 13px; }
   .sampleTable th, .sampleTable td { padding: 6px; }
 }
+
+/* Questions match the centered Questions sections across the site. */
+.questions h2 { text-align: center; }
+.questions .faq { width: 100%; margin-inline: auto; }
