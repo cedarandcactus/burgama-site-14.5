@@ -21,5 +21,7 @@
 }
 @media (min-width: 700px) {
   .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
+  /* An odd last card sits centered under the pair above it, at the same width. */
+  .person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 28px) / 2); }
   .smallSection { gap: 28px; }
 }
