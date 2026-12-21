@@ -43,6 +43,13 @@ const TEAM = [
     image: '/team/ashar.jpg',
     alt: 'Ashar, Web and UX Support at Burgama',
   },
+  {
+    name: 'Mars',
+    role: 'Creative Producer',
+    description: 'Mars keeps our video and content productions moving, from the first planning call through the final edits. He gathers the story, references and details before a shoot, lines up the schedule and the people, and makes sure every filming day turns into the assets a client needs.',
+    image: '/team/mars.jpg',
+    alt: 'Mars Alvarado, Creative Producer at Burgama',
+  },
 ]
 
 export default function StudioPage() {
