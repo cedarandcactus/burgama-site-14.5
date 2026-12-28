@@ -39,6 +39,7 @@ const sources = {
   'go2bites-packaging': '/work/go2bites/family-cinnamon-front.jpg',
   'go2bites-photography': '/work/go2bites/ingredient-pumpkin-spice.jpg',
   'go2bites-film-website': '/work/go2bites/film-go2bites.jpg',
+  athletica: '/work/athletica/stadium-arrival.jpg',
 }
 // Designed cards (made by hand outside this script). Kept as is.
 const designed = new Set(['harvest-dating'])
@@ -54,7 +55,7 @@ const CARD_H = 1100
 const LOGO_BG = { r: 233, g: 239, b: 248, alpha: 1 }
 
 // Photos and video stills that are wider than the frame: crop to fill instead of framing.
-const coverSlugs = new Set(['hiking-pony-photography', 'wagner-founder-film', 'hiking-pony-founder-film', 'go2bites-film-website', 'hush-hush-tan-social'])
+const coverSlugs = new Set(['hiking-pony-photography', 'wagner-founder-film', 'hiking-pony-founder-film', 'go2bites-film-website', 'hush-hush-tan-social', 'athletica'])
 // Background colour for framed screens and ads, where the automatic pick (the image's own edge colour) is not right.
 const backgrounds = {
   'hush-hush-tan': '#cdc2f1',

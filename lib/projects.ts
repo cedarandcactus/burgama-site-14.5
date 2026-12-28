@@ -217,6 +217,9 @@ const imageDimensions: Record<string, readonly [width: number, height: number]> 
   'avro-website/before-pdp.jpg': [1556, 598],
   'avro-website/after-pdp.jpg': [1556, 598],
   'avro-website/shop-all.jpg': [1556, 640],
+  'athletica/stadium-arrival.jpg': [2400, 1340],
+  'athletica/reveal-tight.jpg': [2400, 1340],
+  'athletica/reveal-wide.jpg': [2400, 1340],
 }
 
 type Input = Omit<Project, 'id' | 'client' | 'heroMedia' | 'credits' | 'links' | 'collection'> & Partial<Pick<Project, 'client' | 'heroMedia' | 'credits' | 'links' | 'collection'>>
@@ -1034,6 +1037,26 @@ export const projects: Project[] = [
     links: [{ label: 'watch on Instagram', href: 'https://www.instagram.com/reel/DdW5cqvohWh/' }],
   }),
   project({
+    cardImage: '/work/cards/athletica.webp', cardAlt: 'Still from the Athletica commercial: a player walks onto an empty stadium pitch holding AR training glasses.',
+    slug: 'athletica', title: 'Athletica commercial', client: 'Athletica', collection: 'case-study',
+    tagline: 'Live footage and generative post, showing a product that is still being built.',
+    summary: 'A commercial for Athletica’s AR training glasses, shot on a real pitch and finished with generated crowds and virtual players.',
+    disciplines: ['Production'], services: ['Commercial', 'Direction and cinematography', 'Generative post-production', 'Editing'], period: '2026',
+    heroMedia: image('athletica', 'stadium-arrival.jpg', 'A player walks onto an empty stadium pitch with a ball under one arm and AR training glasses in his hand.'),
+    contentModules: [
+      { type: 'brief', items: [
+        { label: 'Challenge', body: 'Athletica’s AR glasses put virtual players and drills on a real field. Investors, club owners and coaches needed to see that before the hardware was ready to film.' },
+        { label: 'Goal', body: 'A short spot that makes the AR layer look physically present on the pitch, so the product is understood in seconds.' },
+        { label: 'Solution', body: 'We shot every plate the generative work would need on a real pitch, from the glasses going on to first-person drills, then built the crowds and virtual players in post.' },
+        { label: 'Results', body: 'A finished commercial Athletica can show to the people it is pitching, plus stills for decks and the web.' },
+      ] },
+      { type: 'video', title: 'the moment the glasses go on.', body: ['The spot turns on one beat: an empty stadium fills the instant the player puts the glasses on. The shoot was planned around that cut, with locked-off clean plates of the field and lighting reference, so the generated crowd and players could be matched to the real footage.'], driveId: '1CIUxHehc-HFSfhjstfX-RBVscV4eqCgW', label: 'Athletica AR training glasses commercial' },
+      media('athletica', 'reveal-tight.jpg', 'The player settles the AR glasses as the stands fill behind him.'),
+      media('athletica', 'reveal-wide.jpg', 'Wearing the glasses on the sideline in front of a full, generated crowd.'),
+      text('shot for the edit.', 'Generative post only looks real when the footage underneath it was shot for it. We directed and shot the live action from a shot list built for post: the glasses going on from several angles, first-person clean plates from across the pitch, drills from the player’s eye line and lighting reference for the generated elements.'),
+    ],
+  }),
+  project({
     cardImage: '/work/cards/go2bites-packaging.webp', cardAlt: 'The Cinnamon Donut Hole and Oh Ghee Dates! family packs.',
     slug: 'go2bites-packaging', title: 'Go2Bites packaging', client: 'Go2Bites', parentSlug: 'go2bites', collection: 'case-study',
     tagline: 'Direction on the snack packs, then a bigger bag we designed for families.',
@@ -1191,7 +1214,6 @@ export const disciplines: Discipline[] = ['Brand', 'Web', 'Photography', 'Market
 const unpublishedSlugs = new Set(['avro', 'avro-website'])
 export const portfolioPublications = [
   ...projects.map((item, order) => ({ slug: item.slug, collection: item.collection, published: !unpublishedSlugs.has(item.slug), order })),
-  { slug: 'athletica', collection: 'archive' as const, published: false, order: projects.length },
 ]
 export function getProject(slug: string) {
   if (!portfolioPublications.some(item => item.slug === slug && item.published)) return undefined
