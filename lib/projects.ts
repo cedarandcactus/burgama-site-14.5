@@ -362,7 +362,7 @@ export const projects: Project[] = [
   project({
     cardImage: '/work/cards/matchday.webp', cardAlt: 'MatchDay merch laid out on grass: an MD cap, MatchDay tees and green and white crest socks.',
     slug: 'matchday', title: 'MatchDay', collection: 'featured', tagline: 'Filling pickup games across eight cities.',
-    summary: 'Paid social and organic content for a pickup soccer app: 3,458 app installs at $3.34 each, and 2,577 new followers across Instagram and TikTok.',
+    summary: 'Paid social and organic content for a pickup soccer app: 3,458 app installs, a 79% lower cost per site visit, and 2,577 new followers across Instagram and TikTok.',
     disciplines: ['Marketing', 'Content', 'Growth', 'Photography'], services: ['Meta Ads', 'Social media management', 'Content creation', 'SEO'],
     heroMedia: image('matchday-social', 'profile-now.jpg', 'MatchDay’s Instagram profile in November 2026, with city highlights and match content.', 'square'),
     thumbnailMedia: {
@@ -375,13 +375,13 @@ export const projects: Project[] = [
     contentModules: [
       { type: 'text', title: 'the headline numbers.', body: ['Two programs, one goal: more players at more games.'], stats: [
         { value: '3,458', label: 'App installs from Meta Ads in September and October 2026' },
-        { value: '$3.34', label: 'Cost per app install' },
+        { value: '79%', label: 'Lower cost per site visit from Meta Ads' },
         { value: '+2,091', accessibleValue: '2,091 new', label: 'New Instagram followers, 1,519 to 3,610' },
         { value: '13x', accessibleValue: '13 times', label: 'TikTok views in our first five months' },
       ] },
       text('paid and organic, city by city.', 'We planned, filmed and ran MatchDay’s Meta campaigns market by market, and we ran the Instagram and TikTok feeds that showed what a MatchDay game actually feels like. Each side has its own case study with the full numbers.'),
       pair('matchday-meta-ads', ['free-game-code.jpg', 'A MatchDay ad for Atlanta with a free game code.', 'tall'], ['static-testimonial.jpg', 'A MatchDay testimonial static ad.', 'tall']),
-      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+      { type: 'quote', body: 'We worked with Cedar & Cactus (Now Burgama) for almost 2 years. Deniz was always very close to our account, and he always made sure we received everything on time. During this time, we evolved our organic strategy, tested multiple ad sets, and developed pretty cool flows within our CRM. The best thing was to share directly in the fields. Deniz was a highly active player within our community, which made this partnership even better. If you are in the sports world, you are going to enjoy this!', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [{ label: 'see local search', href: '/work/matchday-local-seo' }, 
       { label: 'read the Meta Ads case study', href: '/work/matchday-meta-ads' },
@@ -708,7 +708,7 @@ export const projects: Project[] = [
         { title: 'straight into the app', body: 'Every button, card and image is a deep link that opens the MatchDay app on the right screen, with a fallback to the app store for anyone who has not installed it.' },
         { title: 'personal, with a fallback', body: 'Greetings and subject lines use the player’s first name, and read naturally when a profile has no name on file.' },
       ] },
-      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+      { type: 'quote', body: 'During this time, we evolved our organic strategy, tested multiple ad sets, and developed pretty cool flows within our CRM.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     note: 'Klaviyo attributes a booking to an email when the player opened or clicked it within its attribution window, so some of these bookings would have happened anyway. Treat them as influence, not incremental lift.',
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
@@ -803,30 +803,28 @@ export const projects: Project[] = [
     cardImage: '/work/cards/matchday-meta-ads.webp', cardAlt: 'MatchDay ad: Free game code ATLMD, over a goal on a turf field.',
     slug: 'matchday-meta-ads', title: 'MatchDay Meta Ads', client: 'MatchDay', parentSlug: 'matchday', collection: 'case-study',
     tagline: 'Filling pickup games, one city at a time.',
-    summary: 'City-by-city Meta campaigns we planned, filmed and ran for MatchDay: 3,458 app installs at $3.34 each, and a 79% lower cost per site visit.',
+    summary: 'City-by-city Meta campaigns we planned, filmed and ran for MatchDay: 3,458 app installs and a 79% lower cost per site visit.',
     disciplines: ['Marketing', 'Content', 'Growth'], services: ['Meta Ads', 'Ad creative production', 'Tracking audit'], period: 'August 2025 to October 2026',
     heroMedia: image('matchday-meta-ads', 'free-game-code.jpg', 'A MatchDay ad for Atlanta with the free game code ATLMD over a soccer field.', 'tall'),
     contentModules: [
       { type: 'brief', items: [
-        { label: 'Challenge', body: 'In August 2025 the account spent about $375 a month, with no campaign structure by city.' },
+        { label: 'Challenge', body: 'In August 2025 the account was small, with no campaign structure by city.' },
         { label: 'Goal', body: 'Get local players to try a first game and download the app in every market MatchDay operates.' },
         { label: 'Solution', body: 'A campaign and a free first game code for each city, 53 ads we planned, filmed and edited, and a tracking fix so Meta could see app sign-ups.' },
-        { label: 'Results', body: '3,458 app installs at $3.34 each in September and October 2026, and a 79% lower cost per site visit.' },
+        { label: 'Results', body: '3,458 app installs in September and October 2026, and a 79% lower cost per site visit.' },
       ] },
       { type: 'text', title: 'the headline numbers.', body: ['Across fourteen months of paid social for a pickup soccer app operating in eight cities.'], stats: [
         { value: '3,458', label: 'App installs in September and October 2026' },
-        { value: '$3.34', label: 'Cost per app install' },
-        { value: '79%', label: 'Lower cost per site visit, $2.67 to $0.56' },
-        { value: '15x', accessibleValue: '15 times', label: 'Monthly ad spend, $374 to $5,783' },
+        { value: '79%', label: 'Lower cost per site visit' },
+        { value: '53', label: 'Ads we planned, filmed and edited' },
       ], source: 'MatchDay Meta Ads account, August 1, 2025 to October 31, 2026, pulled November 4, 2026.' },
-      text('the starting point.', 'MatchDay books pickup soccer at premium fields, supplies the gear and records match highlights. Players book through the MatchDay app. In August 2025 the account spent about $375 a month with no campaign structure by city. The job was to get local players to try a first game and download the app in every market MatchDay operates.'),
-      text('one city at a time.', 'Each market got its own campaign and its own free first game code, such as ATLMD, DFWMD and HTXMD. A player in Houston saw a Houston field, a Houston code and a reason to show up this week. Every city ran the same tested formats: voiceover videos, text-message hooks, free-code field shots and scripted b-roll. Spend followed the results, and in February 2026 all eight city campaigns held between $0.48 and $0.68 per landing page view.'),
+      text('the starting point.', 'MatchDay books pickup soccer at premium fields, supplies the gear and records match highlights. Players book through the MatchDay app. In August 2025 the account was small, with no campaign structure by city. The job was to get local players to try a first game and download the app in every market MatchDay operates.'),
+      text('one city at a time.', 'Each market got its own campaign and its own free first game code, such as ATLMD, DFWMD and HTXMD. A player in Houston saw a Houston field, a Houston code and a reason to show up this week. Every city ran the same tested formats: voiceover videos, text-message hooks, free-code field shots and scripted b-roll. Spend followed the results.'),
       pair('matchday-meta-ads', ['app-promo.jpg', 'A vertical app promotion ad filmed at a MatchDay field.', 'tall'], ['text-message-ugc.jpg', 'A text-message hook ad: a player asking where to play pickup soccer.', 'tall']),
       text('fixing what Meta could not see.', 'In July 2026 the campaigns switched from site visits to app sign-ups, and Meta reported almost nothing. Our audit of Events Manager found the sign-ups were happening, but reached Meta with no data to match them to the people who saw the ads. iOS attribution had never been set up, and the website pixel was not attached to any ad set. We wrote the fix plan, handed the developer work to MatchDay, and rebuilt the account around app promotion campaigns.'),
       { type: 'text', title: 'app growth after the fix.', body: ['Installs and sign-ups are Meta-attributed with the default window. Earlier installs went unreported, so these are not before-and-after growth figures.'], stats: [
         { value: '1,759', label: 'Attributed app installs in October 2026' },
         { value: '1,230', label: 'Completed in-app sign-ups from October campaigns' },
-        { value: '$5.55', label: 'Per completed sign-up, top October campaign' },
       ], source: 'MatchDay Meta Ads account, August to October 2026.' },
       text('the creative library.', 'We planned, filmed and edited 53 ads: city launch videos for six markets, a text-message and creator-style set customized for eight cities, bilingual English and Spanish ads for El Paso, dedicated ads for new field openings, and six static concepts for the first-match-free offer.'),
       { type: 'mediaGrid', items: [
@@ -834,7 +832,7 @@ export const projects: Project[] = [
         image('matchday-meta-ads', 'static-three-reasons.jpg', 'Static ad: three reasons players book MatchDay.', 'tall'),
         image('matchday-meta-ads', 'static-testimonial.jpg', 'Static ad: a player testimonial.', 'tall'),
       ] },
-      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+      { type: 'quote', body: 'During this time, we evolved our organic strategy, tested multiple ad sets, and developed pretty cool flows within our CRM.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [{ label: 'see MatchDay on Instagram', href: 'https://www.instagram.com/playmatchday/' }],
   }),
@@ -865,7 +863,7 @@ export const projects: Project[] = [
       pair('matchday-social', ['wemby-katy.jpg', 'Instagram reel: Wembanyama plays MatchDay in Katy.', 'tall'], ['okc-launch.jpg', 'TikTok: did you know OKC had pickup like this?', 'tall']),
       text('growth sped up.', 'TikTok views peaked at 55,766 in April 2026, and the most-watched video on the account, a San Antonio highlight, has passed 21,800 views. On Instagram, October 2026 added 299 followers, the best month we tracked. The audience was the one MatchDay wanted: 73% men, 47% aged 25 to 34, with Austin, San Antonio and Houston as the top cities.'),
       text('keep the result in proportion.', 'Followers, views and engagements describe reach and interest. They are not attributed app registrations or revenue.'),
-      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+      { type: 'quote', body: 'During this time, we evolved our organic strategy, tested multiple ad sets, and developed pretty cool flows within our CRM.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
     links: [
       { label: 'see @playmatchday on Instagram', href: 'https://www.instagram.com/playmatchday/' },
@@ -1097,7 +1095,7 @@ export const projects: Project[] = [
     contentModules: [
       text('the search problem.', 'The SEO brief identified a gap between the app’s offering and its discoverability for local soccer searches. Dedicated city pages and technical site improvements were intended to make local games easier to find.'),
       text('give every search a destination.', 'Austin, San Antonio, Houston, and Dallas each received a relevant city destination. The approach connected geographic intent with a page about playing locally, rather than sending every searcher to the same general introduction.'),
-      { type: 'quote', body: 'Great team! The attitude towards our brand has been great from the start. Always thinking about new ways to grow our business.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+      { type: 'quote', body: 'Deniz was always very close to our account, and he always made sure we received everything on time.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
     ],
   }),
   project({
