@@ -34,13 +34,20 @@
 .founderAside { width: min(100%, 300px); }
 .founderName { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .founderStory { min-width: 0; }
-.founderStory h2 { max-width: 17ch; margin: 0 0 clamp(32px, 4vw, 56px); font-size: clamp(34px, 4.4vw, 60px); font-weight: var(--type-heading-weight); line-height: 1.06; text-wrap: balance; }
+.founderStory h2 { max-width: 20ch; margin: 0 0 clamp(32px, 4vw, 56px); font-size: clamp(34px, 4.4vw, 60px); font-weight: var(--type-heading-weight); line-height: 1.06; text-wrap: balance; }
 .chapter { max-width: 62ch; }
 .chapter + .chapter { margin-top: clamp(28px, 3vw, 40px); }
 .founderStory .chapter h3 { margin: 0 0 10px; font-family: var(--font-pangram), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
 .chapter p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
 .chapter p + p { margin-top: 14px; }
 .signature { margin: clamp(28px, 3vw, 40px) 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.founderActions { justify-content: flex-start; padding-top: 24px; }
+:global(.studio-page) .founderActions.founderActions :global(.pill) { border: 1.5px solid currentColor; border-radius: 999px; color: var(--studio-ink); background: transparent; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+:global(.studio-page) .founderActions.founderActions :global(.pill):active,
+:global(.studio-page) .founderActions.founderActions :global(.pill):focus-visible { border-color: var(--studio-ink); color: var(--studio-surface); background: var(--studio-ink); }
+@media (hover: hover) and (pointer: fine) {
+  :global(.studio-page) .founderActions.founderActions :global(.pill):hover { border-color: var(--studio-ink); color: var(--studio-surface); background: var(--studio-ink); }
+}
 .founderQuotes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 62ch; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(28px, 3vw, 40px) 0 0; border-top: 1px solid color-mix(in srgb, var(--studio-ink) 22%, transparent); list-style: none; }
 .founderQuotes blockquote { margin: 0; }
 .founderQuotes blockquote p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }

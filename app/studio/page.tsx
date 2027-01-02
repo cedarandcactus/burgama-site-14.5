@@ -14,27 +14,28 @@ export const metadata: Metadata = {
   openGraph: { title: 'About Burgama — Independent Creative & Marketing Studio', description: 'Meet founder Deniz Sipahi and the Burgama team, and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.', url: '/studio', type: 'website' },
 }
 
-/* Founder story. First person, from Deniz. Facts as he gave them (Jan 2027). */
+/* Founder story. First person, from Deniz. Philosophy first, then the background
+   that backs it up. Facts as he gave them (Jan 2027). */
 const FOUNDER_STORY = [
   {
-    title: 'Where the creative eye comes from',
+    title: 'The problem we solve',
     body: [
-      'I started in marketing at 18, putting on concerts in Houston and managing tours for artists. A few of us ran a small independent label, which meant doing everything ourselves: the branding, the release plans, the packaging, the merch, the ads and the websites.',
-      'Those releases were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. That is still where our eye for creative comes from.',
+      'I freelanced for years and kept seeing the same thing. A freelancer can usually do one or two things well. Your customers see all of it: your brand, your website, your content, your ads and how you show up in search. When those are made by different people, gaps show, and every gap costs you trust before a customer ever reaches out.',
+      'So in February 2025 we started the agency, then called Cedar & Cactus, and built a team of former freelancers, each strong in a different discipline. You get one team and one plan, with the work done in-house by the people you talk to.',
     ],
   },
   {
-    title: 'What soccer left me with',
+    title: 'Where our creative standard comes from',
     body: [
-      'For a long time I was on a different path. I grew up in the Houston Dynamo Academy and played NCAA Division I and semi-pro soccer, alongside players who went on to the Champions League and the World Cup. Injuries ended that path at 21.',
-      'What stayed is how I work. Prepare, know your role, and hold up your end for the people next to you. Today my job is closer to a captain’s: set the direction, stay close to every account and make sure the team has what it needs.',
+      'I started in marketing at 18, putting on concerts in Houston, managing tours and helping run a small independent label through college. We worked with artists like Selin and Hotel Ugly, and did it all ourselves: branding, release plans, packaging, merch, ads and websites.',
+      'That work put releases on the front page of Apple Music, in the iTunes top 50 albums and in MTV News. It taught us how to make a new name look worth someone’s attention, down to the pixel. Josiah, who leads our design, has worked with me since those projects.',
     ],
   },
   {
-    title: 'Why we built a team',
+    title: 'How I run your account',
     body: [
-      'I studied business management at the University of Houston and freelanced for years. I kept seeing the same problem. A freelancer can usually solve one or two things well, but a growing business needs its brand, website, content, ads and search to work together. Every gap between them costs trust, and trust is what turns attention into customers.',
-      'So in February 2025 we started the agency, then called Cedar & Cactus, and brought together former freelancers we knew and trusted, each strong in a different discipline. The aim is simple: be the marketing department for a business that is scaling, with the work handled in-house.',
+      'I grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State, then semi-pro. When my playing career ended at 21, I put the same hours into marketing. I also hold a business management degree from the University of Houston.',
+      'I run the team the way a good captain runs a side. I set the direction, stay close to every account and make sure the people doing your work have what they need.',
     ],
   },
 ]
@@ -101,7 +102,7 @@ export default function StudioPage() {
 
           <div className={styles.founderStory}>
             <Reveal variant="section">
-              <h2 id="founder-title" className="font-serif">I started Burgama to close the gaps I kept seeing as a freelancer.</h2>
+              <h2 id="founder-title" className="font-serif">I built Burgama to be the marketing department a growing business can’t hire yet.</h2>
             </Reveal>
             {FOUNDER_STORY.map((chapter) => (
               <Reveal className={styles.chapter} key={chapter.title}>
@@ -112,6 +113,9 @@ export default function StudioPage() {
               </Reveal>
             ))}
             <p className={styles.signature}>Deniz Sipahi, founder</p>
+            <nav className={`studio-actions ${styles.founderActions}`} aria-label="Start a project">
+              <ModularButton href="#start-a-project">start a project</ModularButton>
+            </nav>
 
             <ul className={styles.founderQuotes} aria-label="What clients say about working with Deniz">
               {FOUNDER_QUOTES.map((quote) => (
