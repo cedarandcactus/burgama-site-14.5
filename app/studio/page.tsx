@@ -15,27 +15,28 @@ export const metadata: Metadata = {
 }
 
 /* Founder story. First person, from Deniz. Philosophy first, then the background
-   that backs it up. Facts as he gave them (Jan 2027). */
+   that backs it up. Facts as he gave them (Jan 2027). Every line is weighed for
+   the impression it leaves of him and the agency: calm, established, client first. */
 const FOUNDER_STORY = [
   {
-    title: 'The problem we solve',
+    title: 'Why we work as one team',
     body: [
-      'I freelanced for years and kept seeing the same thing. A freelancer can usually do one or two things well. Your customers see all of it: your brand, your website, your content, your ads and how you show up in search. When those are made by different people, gaps show, and every gap costs you trust before a customer ever reaches out.',
-      'So in February 2025 we started the agency, then called Cedar & Cactus, and built a team of former freelancers, each strong in a different discipline. You get one team and one plan, with the work done in-house by the people you talk to.',
+      'Most growing businesses end up with marketing made by several different people. One handles social, another runs ads, someone else built the website. Each piece can be good on its own and still not add up, and customers notice when a brand doesn’t feel consistent from one place to the next.',
+      'That’s why I founded the agency, first as Cedar & Cactus, and built it around specialists in each discipline. Strategy, brand, web, content, ads and search sit with one in-house team, so everything your customers see comes from the same plan.',
     ],
   },
   {
     title: 'Where our creative standard comes from',
     body: [
-      'I started in marketing at 18, putting on concerts in Houston, managing tours and helping run a small independent label through college. We worked with artists like Selin and Hotel Ugly, and did it all ourselves: branding, release plans, packaging, merch, ads and websites.',
-      'That work put releases on the front page of Apple Music, in the iTunes top 50 albums and in MTV News. It taught us how to make a new name look worth someone’s attention, down to the pixel. Josiah, who leads our design, has worked with me since those projects.',
+      'I’ve worked in marketing for more than ten years, and I started in music. From 18, I put on concerts in Houston, managed tours and helped run an independent label, working with artists like Selin and Hotel Ugly. We handled the full rollout for each release: branding, packaging, merchandise, advertising and web.',
+      'Those releases were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. Josiah, who leads our design, has worked with me since those projects, and that attention to detail carries into everything we make.',
     ],
   },
   {
-    title: 'How I run your account',
+    title: 'My background',
     body: [
-      'I grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State, then semi-pro. When my playing career ended at 21, I put the same hours into marketing. I also hold a business management degree from the University of Houston.',
-      'I run the team the way a good captain runs a side. I set the direction, stay close to every account and make sure the people doing your work have what they need.',
+      'I honed those skills as a freelancer while studying business management at the University of Houston’s Bauer College of Business. Before that, I grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State.',
+      'Team sport still shapes how I lead. I set the direction, stay close to every account and make sure the people doing the work have what they need to do it well.',
     ],
   },
 ]
@@ -102,7 +103,7 @@ export default function StudioPage() {
 
           <div className={styles.founderStory}>
             <Reveal variant="section">
-              <h2 id="founder-title" className="font-serif">I built Burgama to be the marketing department a growing business can’t hire yet.</h2>
+              <h2 id="founder-title" className="font-serif">I built Burgama to be the marketing and creative department for growing businesses.</h2>
             </Reveal>
             {FOUNDER_STORY.map((chapter) => (
               <Reveal className={styles.chapter} key={chapter.title}>
