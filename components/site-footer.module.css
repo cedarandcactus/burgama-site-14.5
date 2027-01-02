@@ -507,6 +507,12 @@
   text-decoration: underline;
 }
 
+/* Google reviews sit beside the tagline, so the row stays two lines.
+   Same dot separator as the address line. */
+.reviewsSep {
+  white-space: pre;
+}
+
 .identityReveal {
   width: 100%;
   margin-top: 32px;
@@ -656,6 +662,18 @@
   }
 }
 
+/* The reviews link widens the left column. Just above 900px, tighten the
+   policy links so the right column still fits on two lines. */
+@media (min-width: 900px) and (max-width: 939px) {
+  .bottomRow {
+    column-gap: 16px;
+  }
+
+  .legalLinks {
+    gap: 0 10px;
+  }
+}
+
 @media (min-width: 451px) and (max-width: 899px) {
   .bottomLegal {
     width: 100%;
@@ -802,6 +820,15 @@
 
   .addressLine {
     white-space: normal;
+  }
+
+  /* Phones: the reviews link takes its own line. */
+  .reviewsSep {
+    display: none;
+  }
+
+  .addressLine a[target='_blank'] {
+    display: block;
   }
 
   .bottomLegal {
