@@ -5,6 +5,7 @@ import { Reveal } from '@/components/reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { PageHero } from '@/components/page-hero'
 import { SectionRise } from '@/components/home/section-rise'
+import { FounderFilm } from '@/components/home/founder-film'
 import styles from './studio.module.css'
 
 export const metadata: Metadata = {
@@ -81,38 +82,52 @@ const TEAM = [
 export default function StudioPage() {
   return (
     <div className="studio-page">
-      <PageHero variant="centered" wordmark="The people shaping your strategy are the ones bringing it to life." titleId="about-title" intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']} nextSurface="white" />
+      <PageHero
+        wordmark="The people shaping your strategy are the ones bringing it to life."
+        titleId="about-title"
+        intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']}
+        nextSurface="white"
+        panel={
+          /* Brand library image (Imagery Assets, Antiquity 01), recolored to the
+             guide's tonal map: navy shadows, blue midtones, powder highlights. */
+          <figure className={styles.heroFigure}>
+            <Image
+              src="/hero/about-pergamon-v-1440.webp"
+              alt="The columns and hillside ruins of Pergamon, the ancient city Burgama is named after"
+              width={1440}
+              height={1750}
+              sizes="(max-width: 899px) 100vw, 40vw"
+              priority
+            />
+          </figure>
+        }
+      />
 
       <section className="studio-band" data-surface="white" aria-labelledby="founder-title">
         <div className={`studio-width ${styles.founder}`}>
-          <Reveal variant="section" className={styles.founderAside}>
-            <figure className={styles.portrait}>
-              <Image
-                src="/team/deniz.jpg"
-                alt="Deniz Sipahi, founder of Burgama"
-                width={3712}
-                height={4608}
-                sizes="(max-width: 899px) 60vw, 28vw"
-              />
-            </figure>
-            <p className={styles.founderName}>
-              <span>Deniz Sipahi</span>
-              <span>Founder &amp; CMO</span>
-            </p>
-          </Reveal>
-
           <div className={styles.founderStory}>
-            <Reveal variant="section">
-              <h2 id="founder-title" className="font-serif">I built Burgama to be the creative and marketing department for growing businesses.</h2>
-            </Reveal>
-            {FOUNDER_STORY.map((chapter) => (
-              <Reveal className={styles.chapter} key={chapter.title}>
-                <h3>{chapter.title}</h3>
-                {chapter.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+            <div className={styles.founderLead}>
+              <Reveal variant="section">
+                <h2 id="founder-title" className="font-serif">I built Burgama to be the creative and marketing department for growing businesses.</h2>
+                <p className={styles.founderName}>
+                  <span>Deniz Sipahi</span>
+                  <span>Founder &amp; CMO</span>
+                </p>
               </Reveal>
-            ))}
+              <Reveal variant="section" className={styles.founderFilm}>
+                <FounderFilm />
+              </Reveal>
+            </div>
+            <div className={styles.chapters}>
+              {FOUNDER_STORY.map((chapter) => (
+                <Reveal className={styles.chapter} key={chapter.title}>
+                  <h3>{chapter.title}</h3>
+                  {chapter.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </Reveal>
+              ))}
+            </div>
             <p className={styles.signature}>Deniz Sipahi, founder</p>
             <nav className={`studio-actions ${styles.founderActions}`} aria-label="Start a project">
               <ModularButton href="#start-a-project">start a project</ModularButton>
