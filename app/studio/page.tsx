@@ -21,21 +21,21 @@ const FOUNDER_STORY = [
   {
     title: 'Why we work as one team',
     body: [
-      'Most growing businesses end up with marketing made by several different people. One handles social, another runs ads, someone else built the website. Each piece can be good on its own and still not add up, and customers notice when a brand doesn’t feel consistent from one place to the next.',
-      'That’s why I founded the agency, first as Cedar & Cactus, and built it around specialists in each discipline. Strategy, brand, web, content, ads and search sit with one in-house team, so everything your customers see comes from the same plan.',
+      'Most growing businesses piece their marketing together over time: a social media manager, an ads specialist, a web designer, each hired separately. They may all do good work, but they aren’t working as one team, so no one owns how it all fits together. Customers notice when a brand feels different from one place to the next.',
+      'I founded the agency, first as Cedar & Cactus, to fix that. We brought specialists in each discipline onto one in-house team, so your strategy, brand, website, content, ads and search all come from the same plan.',
     ],
   },
   {
     title: 'Where our creative standard comes from',
     body: [
       'I’ve worked in marketing for more than ten years, and I started in music. From 18, I put on concerts in Houston, managed tours and helped run an independent label, working with artists like Selin and Hotel Ugly. We handled the full rollout for each release: branding, packaging, merchandise, advertising and web.',
-      'Those releases were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. Josiah, who leads our design, has worked with me since those projects, and that attention to detail carries into everything we make.',
+      'Releases we worked on were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. Josiah, who leads our design, has worked with me since those projects, and that attention to detail carries into everything we make.',
     ],
   },
   {
-    title: 'My background',
+    title: 'What shaped how I lead',
     body: [
-      'I honed those skills as a freelancer while studying business management at the University of Houston’s Bauer College of Business. Before that, I grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State.',
+      'I honed my skills as a freelancer while studying business management at the University of Houston’s Bauer College of Business. I also grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State.',
       'Team sport still shapes how I lead. I set the direction, stay close to every account and make sure the people doing the work have what they need to do it well.',
     ],
   },
@@ -103,7 +103,7 @@ export default function StudioPage() {
 
           <div className={styles.founderStory}>
             <Reveal variant="section">
-              <h2 id="founder-title" className="font-serif">I built Burgama to be the marketing and creative department for growing businesses.</h2>
+              <h2 id="founder-title" className="font-serif">I built Burgama to be the creative and marketing department for growing businesses.</h2>
             </Reveal>
             {FOUNDER_STORY.map((chapter) => (
               <Reveal className={styles.chapter} key={chapter.title}>
