@@ -5,23 +5,50 @@ import { Reveal } from '@/components/reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { PageHero } from '@/components/page-hero'
 import { SectionRise } from '@/components/home/section-rise'
+import { FounderFilm } from '@/components/home/founder-film'
 import styles from './studio.module.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'About Burgama — Independent Creative & Marketing Studio' },
-  description: 'Meet the Burgama team and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.',
+  description: 'Meet founder Deniz Sipahi and the Burgama team, and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.',
   alternates: { canonical: '/studio' },
-  openGraph: { title: 'About Burgama — Independent Creative & Marketing Studio', description: 'Meet the Burgama team and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.', url: '/studio', type: 'website' },
+  openGraph: { title: 'About Burgama — Independent Creative & Marketing Studio', description: 'Meet founder Deniz Sipahi and the Burgama team, and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.', url: '/studio', type: 'website' },
 }
 
-const TEAM = [
+/* Founder story. First person, from Deniz. Philosophy first, then the background
+   that backs it up. Facts as he gave them (Jan 2027). Every line is weighed for
+   the impression it leaves of him and the agency: calm, established, client first. */
+const FOUNDER_STORY = [
   {
-    name: 'Deniz',
-    role: 'Founder & CMO',
-    description: 'Deniz sets the direction for Burgama and shapes the strategy behind each project. As founder, he stays involved from the first conversation through delivery, keeping the team focused on the problem to solve and the decisions that move the work forward.',
-    image: '/team/deniz.jpg',
-    alt: 'Deniz, founder of Burgama',
+    title: 'Why we work as one team',
+    body: [
+      'Most growing businesses piece their marketing together over time: a social media manager, an ads specialist, a web designer, each hired separately. They may all do good work, but they aren’t working as one team, so no one owns how it all fits together. Customers notice when a brand feels different from one place to the next.',
+      'I founded the agency, first as Cedar & Cactus, to fix that. We brought specialists in each discipline onto one in-house team, so your strategy, brand, website, content, ads and search all come from the same plan.',
+    ],
   },
+  {
+    title: 'Where our creative standard comes from',
+    body: [
+      'I’ve worked in marketing for more than ten years, and I started in music. From 18, I put on concerts in Houston, managed tours and helped run an independent label, working with artists like Selin and Hotel Ugly. We handled the full rollout for each release: branding, packaging, merchandise, advertising and web.',
+      'Releases we worked on were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. Josiah, who leads our design, has worked with me since those projects, and that attention to detail carries into everything we make.',
+    ],
+  },
+  {
+    title: 'What shaped how I lead',
+    body: [
+      'I honed my skills as a freelancer while studying business management at the University of Houston’s Bauer College of Business. I also grew up in the Houston Dynamo Academy and played NCAA Division I soccer at Xavier and Wright State.',
+      'Team sport still shapes how I lead. I set the direction, stay close to every account and make sure the people doing the work have what they need to do it well.',
+    ],
+  },
+]
+
+/* From our Google reviews. Quoted as written; do not edit the wording. */
+const FOUNDER_QUOTES = [
+  { body: 'Deniz and his team are fast, responsive and great to work with.', name: 'Micah Vinyard', role: 'Patent Earth' },
+  { body: 'Deniz was always very close to our account, and he always made sure we received everything on time.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+]
+
+const TEAM = [
   {
     name: 'Amanda',
     role: 'Marketing Coordinator',
@@ -55,7 +82,71 @@ const TEAM = [
 export default function StudioPage() {
   return (
     <div className="studio-page">
-      <PageHero variant="centered" wordmark="The people shaping your strategy are the ones bringing it to life." titleId="about-title" intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']} nextSurface="blue-slate" />
+      <PageHero
+        wordmark="The people shaping your strategy are the ones bringing it to life."
+        titleId="about-title"
+        intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']}
+        nextSurface="white"
+        panel={
+          /* Brand library image (Imagery Assets, Antiquity 01), recolored to the
+             guide's tonal map: navy shadows, blue midtones, powder highlights. */
+          <figure className={styles.heroFigure}>
+            <Image
+              src="/hero/about-pergamon-v-1440.webp"
+              alt="The columns and hillside ruins of Pergamon, the ancient city Burgama is named after"
+              width={1440}
+              height={1750}
+              sizes="(max-width: 899px) 100vw, 40vw"
+              priority
+            />
+          </figure>
+        }
+      />
+
+      <section className="studio-band" data-surface="white" aria-labelledby="founder-title">
+        <div className={`studio-width ${styles.founder}`}>
+          <div className={styles.founderStory}>
+            <div className={styles.founderLead}>
+              <Reveal variant="section">
+                <h2 id="founder-title" className="font-serif">I built Burgama to be the creative and marketing department for growing businesses.</h2>
+                <p className={styles.founderName}>
+                  <span>Deniz Sipahi</span>
+                  <span>Founder &amp; CMO</span>
+                </p>
+              </Reveal>
+              <Reveal variant="section" className={styles.founderFilm}>
+                <FounderFilm />
+              </Reveal>
+            </div>
+            <div className={styles.chapters}>
+              {FOUNDER_STORY.map((chapter) => (
+                <Reveal className={styles.chapter} key={chapter.title}>
+                  <h3>{chapter.title}</h3>
+                  {chapter.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </Reveal>
+              ))}
+            </div>
+            <p className={styles.signature}>Deniz Sipahi, founder</p>
+            <nav className={`studio-actions ${styles.founderActions}`} aria-label="Start a project">
+              <ModularButton href="#start-a-project">start a project</ModularButton>
+            </nav>
+
+            <ul className={styles.founderQuotes} aria-label="What clients say about working with Deniz">
+              {FOUNDER_QUOTES.map((quote) => (
+                <li key={quote.name}>
+                  <blockquote>
+                    <p>“{quote.body}”</p>
+                  </blockquote>
+                  <p className={styles.quoteSource}>{quote.name}, {quote.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <SectionRise surface="blue-slate" />
+      </section>
 
       <section className="studio-band" data-surface="blue-slate" aria-labelledby="team-title">
         <div className="studio-width">
