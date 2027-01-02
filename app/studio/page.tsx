@@ -9,19 +9,43 @@ import styles from './studio.module.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'About Burgama — Independent Creative & Marketing Studio' },
-  description: 'Meet the Burgama team and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.',
+  description: 'Meet founder Deniz Sipahi and the Burgama team, and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.',
   alternates: { canonical: '/studio' },
-  openGraph: { title: 'About Burgama — Independent Creative & Marketing Studio', description: 'Meet the Burgama team and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.', url: '/studio', type: 'website' },
+  openGraph: { title: 'About Burgama — Independent Creative & Marketing Studio', description: 'Meet founder Deniz Sipahi and the Burgama team, and how we bring strategy, design, digital, content, and growth together from the first conversation through launch.', url: '/studio', type: 'website' },
 }
 
-const TEAM = [
+/* Founder story. First person, from Deniz. Facts as he gave them (Jan 2027). */
+const FOUNDER_STORY = [
   {
-    name: 'Deniz',
-    role: 'Founder & CMO',
-    description: 'Deniz sets the direction for Burgama and shapes the strategy behind each project. As founder, he stays involved from the first conversation through delivery, keeping the team focused on the problem to solve and the decisions that move the work forward.',
-    image: '/team/deniz.jpg',
-    alt: 'Deniz, founder of Burgama',
+    title: 'Where the creative eye comes from',
+    body: [
+      'I started in marketing at 18, putting on concerts in Houston and managing tours for artists. A few of us ran a small independent label, which meant doing everything ourselves: the branding, the release plans, the packaging, the merch, the ads and the websites.',
+      'Those releases were featured on the front page of Apple Music, reached the iTunes top 50 albums and were covered by MTV News. That is still where our eye for creative comes from.',
+    ],
   },
+  {
+    title: 'What soccer left me with',
+    body: [
+      'For a long time I was on a different path. I grew up in the Houston Dynamo Academy and played NCAA Division I and semi-pro soccer, alongside players who went on to the Champions League and the World Cup. Injuries ended that path at 21.',
+      'What stayed is how I work. Prepare, know your role, and hold up your end for the people next to you. Today my job is closer to a captain’s: set the direction, stay close to every account and make sure the team has what it needs.',
+    ],
+  },
+  {
+    title: 'Why we built a team',
+    body: [
+      'I studied business management at the University of Houston and freelanced for years. I kept seeing the same problem. A freelancer can usually solve one or two things well, but a growing business needs its brand, website, content, ads and search to work together. Every gap between them costs trust, and trust is what turns attention into customers.',
+      'So in February 2025 we started the agency, then called Cedar & Cactus, and brought together former freelancers we knew and trusted, each strong in a different discipline. The aim is simple: be the marketing department for a business that is scaling, with the work handled in-house.',
+    ],
+  },
+]
+
+/* From our Google reviews. Quoted as written; do not edit the wording. */
+const FOUNDER_QUOTES = [
+  { body: 'Deniz and his team are fast, responsive and great to work with.', name: 'Micah Vinyard', role: 'Patent Earth' },
+  { body: 'Deniz was always very close to our account, and he always made sure we received everything on time.', name: 'Miguel Avendaño', role: 'Chief Marketing Officer, MatchDay' },
+]
+
+const TEAM = [
   {
     name: 'Amanda',
     role: 'Marketing Coordinator',
@@ -55,7 +79,54 @@ const TEAM = [
 export default function StudioPage() {
   return (
     <div className="studio-page">
-      <PageHero variant="centered" wordmark="The people shaping your strategy are the ones bringing it to life." titleId="about-title" intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']} nextSurface="blue-slate" />
+      <PageHero variant="centered" wordmark="The people shaping your strategy are the ones bringing it to life." titleId="about-title" intro={['Burgama brings strategy, design, digital, and growth into one close-knit team. You work directly with the people shaping and making the work. They ask the hard questions, turn ambition into a clear direction, and stay accountable from the first conversation to the final detail.']} nextSurface="white" />
+
+      <section className="studio-band" data-surface="white" aria-labelledby="founder-title">
+        <div className={`studio-width ${styles.founder}`}>
+          <Reveal variant="section" className={styles.founderAside}>
+            <figure className={styles.portrait}>
+              <Image
+                src="/team/deniz.jpg"
+                alt="Deniz Sipahi, founder of Burgama"
+                width={3712}
+                height={4608}
+                sizes="(max-width: 899px) 60vw, 28vw"
+              />
+            </figure>
+            <p className={styles.founderName}>
+              <span>Deniz Sipahi</span>
+              <span>Founder &amp; CMO</span>
+            </p>
+          </Reveal>
+
+          <div className={styles.founderStory}>
+            <Reveal variant="section">
+              <h2 id="founder-title" className="font-serif">I started Burgama to close the gaps I kept seeing as a freelancer.</h2>
+            </Reveal>
+            {FOUNDER_STORY.map((chapter) => (
+              <Reveal className={styles.chapter} key={chapter.title}>
+                <h3>{chapter.title}</h3>
+                {chapter.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </Reveal>
+            ))}
+            <p className={styles.signature}>Deniz Sipahi, founder</p>
+
+            <ul className={styles.founderQuotes} aria-label="What clients say about working with Deniz">
+              {FOUNDER_QUOTES.map((quote) => (
+                <li key={quote.name}>
+                  <blockquote>
+                    <p>“{quote.body}”</p>
+                  </blockquote>
+                  <p className={styles.quoteSource}>{quote.name}, {quote.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <SectionRise surface="blue-slate" />
+      </section>
 
       <section className="studio-band" data-surface="blue-slate" aria-labelledby="team-title">
         <div className="studio-width">

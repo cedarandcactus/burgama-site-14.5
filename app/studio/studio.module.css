@@ -25,3 +25,30 @@
   .person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 28px) / 2); }
   .smallSection { gap: 28px; }
 }
+
+/* Founder story. Text-led on soft white (navy on soft white is the brand guide's
+   reading pairing). The portrait is smaller than the team portraits below, so the
+   founder gets more words, not more space. Cenura once for the heading; chapter
+   titles and everything after it are Pangram. */
+.founder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.founderAside { width: min(100%, 300px); }
+.founderName { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.founderStory { min-width: 0; }
+.founderStory h2 { max-width: 17ch; margin: 0 0 clamp(32px, 4vw, 56px); font-size: clamp(34px, 4.4vw, 60px); font-weight: var(--type-heading-weight); line-height: 1.06; text-wrap: balance; }
+.chapter { max-width: 62ch; }
+.chapter + .chapter { margin-top: clamp(28px, 3vw, 40px); }
+.founderStory .chapter h3 { margin: 0 0 10px; font-family: var(--font-pangram), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+.chapter p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
+.chapter p + p { margin-top: 14px; }
+.signature { margin: clamp(28px, 3vw, 40px) 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.founderQuotes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 62ch; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(28px, 3vw, 40px) 0 0; border-top: 1px solid color-mix(in srgb, var(--studio-ink) 22%, transparent); list-style: none; }
+.founderQuotes blockquote { margin: 0; }
+.founderQuotes blockquote p { margin: 0; font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
+.quoteSource { margin: 10px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+@media (min-width: 700px) {
+  .founderQuotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; max-width: none; }
+}
+@media (min-width: 900px) {
+  .founder { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 112px); align-items: start; }
+  .founderAside { position: sticky; top: 120px; width: 100%; max-width: 340px; }
+}
