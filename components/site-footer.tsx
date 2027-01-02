@@ -11,7 +11,8 @@ import { ProjectEnquiryForm } from '@/components/nav-project-form'
 import { SectionRise } from '@/components/home/section-rise'
 import { gsap, ScrollTrigger } from '@/lib/motion'
 import { homeCurveExtensionLength, homeCurvePath } from '@/lib/home-curve'
-import { businessContact } from '@/lib/seo'
+import { googleRating } from '@/lib/ai-visibility'
+import { businessContact, googleProfileUrl } from '@/lib/seo'
 import styles from '@/components/site-footer.module.css'
 
 const headline = 'Ready for what comes next'
@@ -331,7 +332,18 @@ export function SiteFooter({ enquiryHeading, afterEnquiry }: { enquiryHeading?: 
             </div>
             <div className={styles.bottomRow}>
               <address className={styles.address}>
-                <span className={styles.addressLine}>Based in Texas. Borderless in practice.</span>
+                <span className={styles.addressLine}>
+            Based in Texas. Borderless in practice.
+            <span className={styles.reviewsSep} aria-hidden="true">{' · '}</span>
+            <a
+              href={googleProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${googleRating.score} from ${googleRating.count} Google reviews (opens in a new tab)`}
+            >
+              {googleRating.score} from {googleRating.count} Google reviews
+            </a>
+          </span>
                 <span className={styles.addressLine}>
                   {businessContact.streetAddress}, {businessContact.addressLocality}, {businessContact.addressRegion} {businessContact.postalCode}
                   {' · '}

@@ -13,6 +13,9 @@ export function jsonLd(data: Record<string, unknown>) {
 }
 
 // Name, address and phone must match the Google Business Profile exactly.
+/* The Burgama Google Business Profile: where the reviews live. */
+export const googleProfileUrl = 'https://www.google.com/maps?cid=7788675013204255024'
+
 export const businessContact = {
   telephone: '+1-713-724-3637',
   telephoneDisplay: '(713) 724-3637',
@@ -68,7 +71,7 @@ export const organizationJsonLd = {
     'https://www.tiktok.com/@byburgama',
     'https://www.linkedin.com/company/burgama/',
     'https://www.facebook.com/burgamacreativeandmarketing',
-    'https://www.google.com/maps?cid=7788675013204255024',
+    googleProfileUrl,
   ],
 }
 

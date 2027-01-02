@@ -129,8 +129,9 @@ export function siteLabel(value: string) {
   return site ? new URL(site).hostname.replace(/^www\./, '') : value.trim()
 }
 
-/* Shown above the fold. Checked on the Burgama Google Business Profile, Nov 12, 2026. */
-export const googleRating = { score: '5.0', count: 16 } as const
+/* Shown above the fold and in the site footer. Checked on the Burgama Google
+   Business Profile, Jan 1, 2027. Recheck the count before each release. */
+export const googleRating = { score: '5.0', count: 17 } as const
 
 /* Attribution fields read from the landing URL. Only these are kept. */
 export const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
